@@ -18,6 +18,6 @@ Tarayıcıda çalışan, klavye tuşlarından yapılmış 3D bir parkur oyunu (T
 
 - Açılış animasyonu: karnaval, VR gözlükle Blok Dünyası, göz doktoru, hilelerle dolu tuş yolu ve liminal bahçeli ev
 - Lobi, NPC'ler, melek gözler, Liminal Space, Anime odası, Göz Dünyası, Orman (Wendigo)
-- Tuşkent kasabası: bedava evler (içine girilebilir, sehpada tablet var), arabalar, kahveci, banka, uçak ve Mars'a giden uzay mekiği
+- Tuşkent kasabası: bedava evler (içine girilebilir; tablette ShadowX[TvO], MrBeast ve Shiloh & Bros seçenekleri), Kardeş TV stüdyosu, arabalar, kahveci, banka, uçak ve Mars'a giden uzay mekiği
 - Bölüm geçince çalan orijinal "Zafer" müziği, lobide "Son Veda"
 - 🎨 Gerçekçi grafik (gölgeler, gökyüzü, bulutlar, yüzey dokuları); telefonda kasarsa üstteki butondan kapatılabilir
