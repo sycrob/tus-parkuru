@@ -2205,7 +2205,7 @@ const STU={x:-50,z:-37};
   const wm=L(0x1f2937);add(15,.15,11,L(0x374151),0,.07,0);add(15,6,.4,wm,0,3,-5.5);add(.4,6,11,wm,-7.5,3,0);add(.4,6,11,wm,7.5,3,0);add(15.4,.4,11.4,L(0x111827),0,6.2,0);
   add(15.4,1.2,.4,L(0xdc2626),0,5.6,5.5);
   const bd=cvTex(512,256,(x,w,h)=>{const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#7c3aed');gr.addColorStop(.5,'#ec4899');gr.addColorStop(1,'#f59e0b');x.fillStyle=gr;x.fillRect(0,0,w,h);
-    x.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<24;i++){x.beginPath();x.arc(Math.random()*w,Math.random()*h,8+Math.random()*30,0,7);x.fill()}x.fillStyle='#fff';x.font='900 64px system-ui';x.textAlign='center';x.fillText('KARDEŞ TV',256,120);x.font='bold 28px system-ui';x.fillText('▶ abone ol · beğen · paylaş',256,175)});
+    x.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<24;i++){x.beginPath();x.arc(Math.random()*w,Math.random()*h,8+Math.random()*30,0,7);x.fill()}x.fillStyle='#fff';x.font='900 64px system-ui';x.textAlign='center';x.fillText('YILDIZ TV',256,120);x.font='bold 28px system-ui';x.fillText('▶ abone ol · beğen · paylaş',256,175)});
   const bp=new THREE.Mesh(new THREE.PlaneGeometry(12,5),new THREE.MeshBasicMaterial({map:bd}));bp.position.set(0,2.9,-5.25);g.add(bp);
   [-4.2,4.2].forEach(x=>{add(.08,2.4,.08,L(0x6b7280),x,1.2,-1.5);const r=new THREE.Mesh(new THREE.TorusGeometry(.6,.07,8,28),new THREE.MeshBasicMaterial({color:0xffffff}));r.position.set(x,2.6,-1.5);r.lookAt(x,2.6,4);g.add(r);
     const pl=new THREE.PointLight(0xffffff,.6,9,1.5);pl.position.set(x,2.6,-1.2);g.add(pl)});
@@ -2213,14 +2213,14 @@ const STU={x:-50,z:-37};
   const rec=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial({color:0xff0000}));rec.position.set(.2,1.78,2.3);g.add(rec);STU.rec=rec;
   add(3.2,.8,1.1,L(0xf8fafc),0,.4,-3.5);[[-2.6,0xf472b6],[2.6,0x38bdf8]].forEach(([x,c])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.6,12,10),L(c));s.scale.y=.6;s.position.set(x,.35,-2.6);g.add(s)});
   const live=signSpr('🔴 KAYITTA',2.4,.7,'rgba(220,38,38,.95)');live.position.set(0,5.1,-5);g.add(live);STU.live=live;
-  const sg=signSpr('🎬 KARDEŞ TV STÜDYOSU',5,1.3,'rgba(124,58,237,.95)');sg.position.set(0,7.2,5.6);g.add(sg);
+  const sg=signSpr('⭐ YILDIZ TV STÜDYOSU',5,1.3,'rgba(124,58,237,.95)');sg.position.set(0,7.2,5.6);g.add(sg);
   TBOX.push({x:STU.x,z:STU.z-5.5,w:7.9,d:.6},{x:STU.x-7.5,z:STU.z,w:.6,d:5.9},{x:STU.x+7.5,z:STU.z,w:.6,d:5.9},{x:STU.x,z:STU.z-3.5,w:2,d:.9})}
 const YTB=[
-  mkT({n:'🎬 Efe',col:0x16a34a,leg:0x1e3a8a,cap:0x111827,x:STU.x-2.2,z:STU.z-1.6,face:Math.PI,voice:300,lines:()=>['Selam! Kardeş TV\'ye hoş geldin! 🎬','Bugün yeni video çekiyoruz, sen de girer misin?','Kamera kayıtta, gülümse! 📸','Videonun sonunda abone olmayı unutmayın! 😄']}),
-  mkT({n:'🎬 Can',col:0xf59e0b,leg:0x374151,x:STU.x+2.2,z:STU.z-1.6,face:Math.PI,voice:260,lines:()=>['Ben kurguyu yapıyorum, efektler benden! ✨','Dün Mars\'a gidip anahtarlarla video çektik. 🔑🚀','Bir dahaki videoda Tuş Parkuru\'nda yarışacağız!']}),
-  mkT({n:'🎬 Duru',col:0xec4899,leg:0x7c3aed,skin:0xf5d0a9,x:STU.x,z:STU.z-2.4,face:Math.PI,voice:460,lines:()=>['Merhaba! Ben Duru, kanalın sunucusuyum! 🎤','Saçımı bugün yeni yaptım, nasıl olmuş? 💇‍♀️','Hadi beraber bir meydan okuma videosu çekelim! 🏆']})];
+  mkT({n:'🎬 Kuzey',col:0x16a34a,leg:0x1e3a8a,cap:0x111827,x:STU.x-2.2,z:STU.z-1.6,face:Math.PI,voice:300,lines:()=>['Selam! Yıldız TV\'ye hoş geldin! ⭐','Bugün yeni video çekiyoruz, sen de girer misin?','Kamera kayıtta, gülümse! 📸','Videonun sonunda abone olmayı unutmayın! 😄']}),
+  mkT({n:'🎬 Ege',col:0xf59e0b,leg:0x374151,x:STU.x+2.2,z:STU.z-1.6,face:Math.PI,voice:260,lines:()=>['Ben kurguyu yapıyorum, efektler benden! ✨','Dün Mars\'a gidip anahtarlarla video çektik. 🔑🚀','Bir dahaki videoda Tuş Parkuru\'nda yarışacağız!']}),
+  mkT({n:'🎬 Lara',col:0xec4899,leg:0x7c3aed,skin:0xf5d0a9,x:STU.x,z:STU.z-2.4,face:Math.PI,voice:460,lines:()=>['Merhaba! Ben Lara, kanalın sunucusuyum! 🎤','Saçımı bugün yeni yaptım, nasıl olmuş? 💇‍♀️','Hadi beraber bir meydan okuma videosu çekelim! 🏆']})];
 addHair(YTB[0],0x3f2a14,false);addHair(YTB[1],0x111111,false);addHair(YTB[2],0x6b3f1d,true);
-TINT.push({x:STU.x,z:STU.z+4,r:3,lab:()=>'🎬 Kardeş TV stüdyosu · içeri gir, T ile konuş',act:()=>{say('🎬 Stüdyoya hoş geldin! Efe, Can ve Duru video çekiyor. Yaklaşıp T ile konuş.')}});
+TINT.push({x:STU.x,z:STU.z+4,r:3,lab:()=>'⭐ Yıldız TV stüdyosu · içeri gir, T ile konuş',act:()=>{say('⭐ Stüdyoya hoş geldin! Kuzey, Ege ve Lara video çekiyor. Yaklaşıp T ile konuş.')}});
 // ---------- EV İÇİ + TABLET ----------
 var HOME={on:false,h:null,tab:false,near:null};
 const HMZ=TZ-1000,HMG=new THREE.Group();HMG.position.z=HMZ;HMG.visible=false;S.add(HMG);const HMP={x:0,y:0,z:HMZ,w:14,d:10,k:4};
@@ -2261,13 +2261,13 @@ function homeAct(){if(HOME.near==='tab')tabShow('home');else if(HOME.near==='doo
 // tablet ekranı
 const YTCH=[
   {n:'ShadowX[TvO]',h:'Kanal araması',ini:'SX',bg:'linear-gradient(135deg,#111827,#7c3aed)',ban:'linear-gradient(90deg,#111827,#4c1d95,#111827)',d:'ShadowX[TvO] kanalını YouTube\'da arayıp bulalım.',b:'🔍 YouTube\'da ara',u:'https://www.youtube.com/results?search_query=ShadowX%5BTvO%5D'},
-  {n:'MrBeast',h:'@MrBeast',ini:'MB',bg:'linear-gradient(135deg,#0ea5e9,#ec4899)',ban:'linear-gradient(90deg,#0ea5e9,#6366f1,#ec4899)',d:'Dev meydan okumalar ve kocaman ödüllü yarışmalar.',b:'▶ Videoları izle',u:'https://www.youtube.com/@MrBeast'},
-  {n:'Shiloh &amp; Bros',h:'@shilohandbros',ini:'S&amp;B',bg:'linear-gradient(135deg,#22c55e,#3b82f6)',ban:'linear-gradient(90deg,#16a34a,#2563eb,#9333ea)',d:'Kardeşlerin eğlenceli skeçleri, maceraları ve oyun videoları.',b:'▶ Videoları izle',u:'https://www.youtube.com/@shilohandbros'}];
-function tabShow(scr){let t=$('tab');if(!scr){if(t)t.style.display='none';HOME.tab=false;return}
+  {n:'MrBeast',h:'@MrBeast',pl:'UUX6OQ3DkcsbYNE6H8uQQuVA',ini:'MB',bg:'linear-gradient(135deg,#0ea5e9,#ec4899)',ban:'linear-gradient(90deg,#0ea5e9,#6366f1,#ec4899)',d:'Dev meydan okumalar ve kocaman ödüllü yarışmalar.',b:'▶ Videoları izle',u:'https://www.youtube.com/@MrBeast'},
+  {n:'Shiloh &amp; Bros',h:'@shilohandbros',pl:'UUn3AViOfcFN4zIICMC5hvPg',ini:'S&amp;B',bg:'linear-gradient(135deg,#22c55e,#3b82f6)',ban:'linear-gradient(90deg,#16a34a,#2563eb,#9333ea)',d:'Kardeşlerin eğlenceli skeçleri, maceraları ve oyun videoları.',b:'▶ Videoları izle',u:'https://www.youtube.com/@shilohandbros'}];
+function tabShow(scr){let t=$('tab');if(HOME.vid&&scr!=='play'){HOME.vid=0;const fr=t&&t.querySelector('iframe');if(fr)fr.remove();if(TOWN.on)music(5)}if(!scr){if(t)t.style.display='none';HOME.tab=false;return}
   if(!t){t=document.createElement('div');t.id='tab';t.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:92%;max-width:94%;aspect-ratio:4/3;background:#0b0b0f;border-radius:30px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.55);z-index:30;box-sizing:border-box';
     t.innerHTML='<div id="tabs" style="width:100%;height:100%;border-radius:16px;overflow:hidden;position:relative;font-family:system-ui;color:#fff"></div>';$('w').appendChild(t);
     t.addEventListener('pointerdown',e=>e.stopPropagation());t.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(ac)tick(900,'sine',.05,.05);
-      if(k==='x')tabShow(null);else if(k==='home')tabShow('home');else if(k==='yt')tabShow('yt');else if(/^c[0-2]$/.test(k)){HOME.chi=+k[1];tabShow('ch')}else if(k==='open'){const c=YTCH[HOME.chi||0];window.open(c.u,'_blank','noopener');say('▶️ '+c.n.replace('&amp;','&')+' YouTube\'da yeni sekmede açılıyor…')}else say('📱 Bu uygulama yakında!')})}
+      if(k==='x')tabShow(null);else if(k==='home')tabShow('home');else if(k==='yt')tabShow('yt');else if(/^c[0-2]$/.test(k)){HOME.chi=+k[1];tabShow('ch')}else if(k==='play'){tabShow('play')}else if(k==='open'){const c=YTCH[HOME.chi||0];window.open(c.u,'_blank','noopener');say('▶️ '+c.n.replace('&amp;','&')+' YouTube\'da yeni sekmede açılıyor…')}else say('📱 Bu uygulama yakında!')})}
   HOME.tab=true;t.style.display='block';if(document.pointerLockElement)document.exitPointerLock();const s=$('tabs'),d=new Date(),tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   const bar='<div style="display:flex;justify-content:space-between;padding:8px 16px;font-size:13px;font-weight:600;position:relative;z-index:2">'+tm+'<span>📶 🔋 87%</span></div>';
   const ytIcon=(sz)=>'<span style="display:inline-flex;align-items:center;justify-content:center;width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:#ef1c1c;color:#fff;font-size:'+(sz*.45)+'px;padding-left:'+(sz*.06)+'px;box-sizing:border-box">▶</span>';
@@ -2287,8 +2287,11 @@ function tabShow(scr){let t=$('tab');if(!scr){if(t)t.style.display='none';HOME.t
       '<div style="width:80px;height:80px;flex:none;border-radius:50%;background:'+c.bg+';display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:3px solid #0f0f0f;margin-top:-34px">'+c.ini+'</div>'+
       '<div><div style="font-size:22px;font-weight:800">'+c.n+'</div><div style="font-size:13px;color:#aaa">'+c.h+'</div></div></div>'+
       '<div style="padding:0 18px;font-size:14px;color:#ccc;line-height:1.45">'+c.d+'</div>'+
-      '<div style="padding:16px 18px;display:flex;gap:10px"><span data-a="open" style="cursor:pointer;background:#fff;color:#000;border-radius:20px;padding:10px 18px;font-weight:800">'+c.b+'</span></div>'+
-      '<div style="padding:0 18px;font-size:12px;color:#888">Gerçek YouTube yeni sekmede açılır.</div>'}}
+      '<div style="padding:16px 18px;display:flex;gap:10px;flex-wrap:wrap">'+(c.pl?'<span data-a="play" style="cursor:pointer;background:#fff;color:#000;border-radius:20px;padding:10px 18px;font-weight:800">▶ Tablette izle</span><span data-a="open" style="cursor:pointer;background:#272727;color:#fff;border-radius:20px;padding:10px 16px;font-weight:700">↗ YouTube\'da aç</span>':'<span data-a="open" style="cursor:pointer;background:#fff;color:#000;border-radius:20px;padding:10px 18px;font-weight:800">'+c.b+'</span>')+'</div>'+
+      '<div style="padding:0 18px;font-size:12px;color:#888">'+(c.pl?'Kanalın son videoları tablette oynar. ⏭ ile sonraki videoya geçebilirsin.':'Bu kanal YouTube\'da yeni sekmede aranır.')+'</div>'}
+  else if(scr==='play'){const c=YTCH[HOME.chi||0];s.style.background='#000';music(-1);HOME.vid=1;
+    s.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0f0f0f"><span data-a="ch" style="cursor:pointer;font-size:20px">‹</span>'+ytIcon(24)+'<b style="font-size:15px;flex:1">'+c.n+'</b><span data-a="open" style="cursor:pointer;font-size:13px;color:#aaa">↗ YouTube</span><span data-a="x" style="cursor:pointer;font-size:18px;margin-left:8px">✕</span></div>'+
+      '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yakınlaştırma ve sayfa kaydırma kapalı (iPad / telefon)
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
