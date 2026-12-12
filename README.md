@@ -25,6 +25,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Tuşkent kasabası: bedava evler (içine girilebilir; tablette ShadowX[TvO], MrBeast ve Shiloh & Bros seçenekleri, videolar tablette izlenebilir; internetsiz animasyonlu Osman Tuş ve Oyuncu Yiğit kanalları, skeçler ve Shorts), Yıldız TV stüdyosu (Kuzey, Ege ve Lara), halk havuzu (yüzme, tramplen, cankurtaran), derin büyükler havuzu (su altı), sevilebilen köpekler ve kediler, uçan kuşlar, saat ve gece-gündüz, saate bağlı kar yağışı, okula giden çocuklar, TuşBurger, Pofuduk Pizza (gece tuhaflaşan robotlar), şehrin ortasında hediyeli yılbaşı ağacı, Tuşkent İlkokulu (sınıf, öğretmen, bilgi yarışması), arabalar, kahveci, banka, uçak ve Mars'a giden uzay mekiği
 - Bölüm geçince çalan orijinal "Zafer" müziği, lobide "Son Veda"
 - Ev havuzlarında yüzme, kar yağınca ekrana konan kar taneleri, gece yanan sokak lambaları ve pencereler, kuş ve cırcır böceği sesleri, adım sesleri
+- Oyuncak makineleri (kolu yönlendir, tam üstüne gelirsen yakalar), 12 çocuk, gece kapanan havuzlar
+- Tuşland kapalı lunapark: binilen hız treni, VR gözlükle neon tuş avı, atlıkarınca
 - Oyun parkı (salıncak, kaydırak, dönme platform), malikanenin yanında yılbaşı pazarı, Naim Süleymanoğlu anıtı; çocuklar akşam 18:00'de eve gider
 - İş Bulma Merkezi (veteriner, aşçı, pizzacı, cankurtaran, öğretmen, bankacı) ve hasta hayvanların tedavi edildiği veteriner kliniği
 - 🎨 Gerçekçi grafik (gölgeler, gökyüzü, bulutlar, yüzey dokuları); telefonda kasarsa üstteki butondan kapatılabilir
