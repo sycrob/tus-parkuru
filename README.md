@@ -26,7 +26,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Bölüm geçince çalan orijinal "Zafer" müziği, lobide "Son Veda"
 - Ev havuzlarında yüzme, kar yağınca ekrana konan kar taneleri, gece yanan sokak lambaları ve pencereler, kuş ve cırcır böceği sesleri, adım sesleri
 - Oyuncak makineleri (kolu yönlendir, tam üstüne gelirsen yakalar), 12 çocuk, gece kapanan havuzlar
-- Tuşland kapalı lunapark: binilen hız treni, VR gözlükle neon tuş avı, atlıkarınca
-- Oyun parkı (salıncak, kaydırak, dönme platform), malikanenin yanında yılbaşı pazarı, Naim Süleymanoğlu anıtı; çocuklar akşam 18:00'de eve gider
+- Tuşland kapalı lunapark: binilen hız treni, VR gözlükle neon tuş avı, atlıkarınca, çarpışan arabalar, top havuzu ve konuşulabilen ziyaretçiler
+- Oyun parkı (salıncak, kaydırak, dönme platform, trambolin, yaylı hayvanlar, tırmanma kubbesi, oyun evi, dondurmacı; bankta anne-babalar, oyuncaklarda küçük çocuklar), malikanenin yanında yılbaşı pazarı, Naim Süleymanoğlu anıtı; çocuklar akşam 18:00'de eve gider
 - İş Bulma Merkezi (veteriner, aşçı, pizzacı, cankurtaran, öğretmen, bankacı) ve hasta hayvanların tedavi edildiği veteriner kliniği
 - 🎨 Gerçekçi grafik (gölgeler, gökyüzü, bulutlar, yüzey dokuları); telefonda kasarsa üstteki butondan kapatılabilir
