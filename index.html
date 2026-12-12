@@ -2856,6 +2856,89 @@ OTV.push(
    ['inek','Ben teneffüste kitap okuyacağım!'],
    ['ogretmen','Bu sınıftaki herkes… birbirine çok benziyor…'],
    ['osman','Çünkü hepsini ben oynadım! Siz hangisisiniz? Yorumlara yazın!','in:.86|wave|conf']]}]});
+// ---------- OYUNCU YİĞİT KANALI (hayali) ----------
+Object.assign(OTC,{yigit:{n:'Oyuncu Yiğit',l:'Y',c:'#ef4444',p:.95,r:1.15,f:0,acc:['head']},izl:{n:'💬 Sohbet',p:1.2,r:1.2,f:0}});
+const YGV=[
+ {t:'Tuş Parkuru\'nu Bitirmeye Çalıştım! ⌨️ (Elim Beynime Gitmiyor)',vw:'987 B',sc:[
+  {bg:'oyunodasi',cast:{yigit:.5},L:[
+   ['yigit','Selam millet! Oyuncu Yiğit burada! Bugün Tuş Parkuru\'nu bitirmeye çalışacağız!','wave'],
+   ['yigit','Kural basit: bir kere düşersem başa dönüyorum. Hazır mısınız?','jump'],
+   ['izl','Yapamazsın Yiğit 😂'],
+   ['yigit','Yaparım! Bakın, kameraya yemin ediyorum, bugün bitireceğim!'],
+   ['anl','Ve oyun başladı…']]},
+  {bg:'parkur',cast:{yigit:.25},L:[
+   ['yigit','İlk tuş Q, kolay! Zıpla… zıpla… süper gidiyorum!','jump'],
+   ['yigit','Şimdi hareketli tuşlar geliyor. Zamanlama önemli…','run:yigit:.45'],
+   ['yigit','Ve… DÜŞTÜM! Nasıl düştüm ya?!','shake|boom:DÜŞTÜ! 😱'],
+   ['yigit','Elim beynime gitmiyor! Basmak istiyorum, elim basmıyor!','shake'],
+   ['izl','Hahaha, ilk tuşta düştü 😂'],
+   ['yigit','Tamam, sakin. Bir daha deniyorum.','run:yigit:.25'],
+   ['yigit','Q… W… E… R… T… geçtim! Neon bölüme geldim!','jump|run:yigit:.6'],
+   ['yigit','Lazerler var! Yavaş… yavaş… eğil…','shake'],
+   ['anl','Bzzzt!','boom:LAZER! ⚡|shake'],
+   ['yigit','Lazere değdim! Ama bu sefer gerçekten elim beynime gitmedi, kanıtım var!'],
+   ['izl','Kanıt göster 😂'],
+   ['yigit','Kanıt… kanıt… tamam yok. Ama hissettim!']]},
+  {bg:'parkur',cast:{yigit:.3},L:[
+   ['anl','Kırk yedinci deneme…'],
+   ['yigit','Bu sefer olacak. Hissediyorum. Elim beynime gidiyor!','jump'],
+   ['yigit','Neon bölüm geçildi… şeker bölüm geçildi… dönme dolap…','run:yigit:.7|jump'],
+   ['yigit','Ve son tuş… ENTER! Basıyorum!','big'],
+   ['anl','Bölüm geçildi!','boom:BİTTİ! 🏆|conf'],
+   ['yigit','BİTİRDİM! BİTİRDİM MİLLET! Elim beynime GİTTİ!','all:jump'],
+   ['izl','Efsane! 🔥🔥🔥'],
+   ['yigit','Abone olmayı unutmayın! Bir sonraki videoda Mars\'a gidiyoruz!','wave']]}]},
+ {t:'Melek Gözlere Baktım… Pişman Oldum 👁️',vw:'1,5 Mn',sc:[
+  {bg:'oyunodasi',cast:{yigit:.5},L:[
+   ['yigit','Millet! Herkes diyor ki: Sakın melek gözlere bakma!'],
+   ['yigit','Ben de merak ettim. Bakarsam ne olur? Bugün deniyoruz!','jump'],
+   ['izl','YAPMA YİĞİT 😨'],
+   ['yigit','Korkmayın, ben profesyonelim. Elim beynime gidiyor… genelde.']]},
+  {bg:'gozler',cast:{yigit:.5},L:[
+   ['yigit','İşte lobi. Gökyüzünde bir sürü göz var. Bizi izliyorlar…'],
+   ['yigit','Selam gözler! Kameraya el sallayın!','wave'],
+   ['anl','Gözler ona döndü…','shake'],
+   ['yigit','Bir dakika… neden yükseliyorum?! Ayaklarım yerden kesildi!','float'],
+   ['izl','DEMİŞTİK 😭'],
+   ['yigit','Yukarı çıkıyorum! Kamerayı tutun! Elim beynime gitmiyor ama ayaklarım da yere gitmiyor!','float|shake'],
+   ['anl','Vuuuuş!','boom:UÇTU! 👁️|shake']]},
+  {bg:'oyunodasi',cast:{yigit:.5},L:[
+   ['yigit','Ve… lobiye geri düştüm. Her şey yolunda… galiba.','shake'],
+   ['yigit','Ders çıkardım millet: Tuhaf Adam haklıymış. Melek gözlere bakmayın!'],
+   ['izl','Tuhaf Adam her zaman haklıdır 😂'],
+   ['yigit','Beğenmeyi unutmayın! Ben şimdi bir badem suyu içip dinleneceğim.','wave|conf']]}]},
+ {t:'Osman Tuş ile 1v1 Kapıştık! 🎮',vw:'2,2 Mn',sc:[
+  {bg:'oyunodasi',cast:{yigit:.3,osman:.7},L:[
+   ['yigit','Millet bugün çok özel bir konuğum var! Osman Tuş!','jump'],
+   ['osman','Selam Yiğit\'in izleyicileri! Bugün Yiğit\'i yeneceğim!','wave'],
+   ['yigit','Rüyanda görürsün! Tuş Parkuru\'nda yarışıyoruz. Kim önce bitirirse kazanır!'],
+   ['osman','Kaybeden ne yapacak?'],
+   ['yigit','Kaybeden on bardak badem suyu içecek!'],
+   ['izl','Osman kazanır bence 👀']]},
+  {bg:'parkur',cast:{yigit:.15,osman:.3},L:[
+   ['anl','Üç… iki… bir… BAŞLA!','boom:BAŞLA! 🏁'],
+   ['yigit','Gidiyorum! Zıpla zıpla zıpla!','run:yigit:.55|jump'],
+   ['osman','Ben bir tuşum, tuşların üstünde yürümek benim işim!','run:osman:.7'],
+   ['yigit','Osman beni geçti! Nasıl bu kadar hızlı?!','shake'],
+   ['osman','Kardeşlerim yolu gösteriyor! Merhaba Q! Merhaba W!'],
+   ['yigit','Bu hile! Tuşlar Osman\'a yardım ediyor!','shake'],
+   ['yigit','Son atak! Elim beynime GİDİYOR!','run:yigit:.85|big'],
+   ['osman','Ve… bitiş!','run:osman:.92|jump'],
+   ['anl','Foto finiş…','boom:FOTO FİNİŞ! 📸']]},
+  {bg:'oyunodasi',cast:{yigit:.3,osman:.7},L:[
+   ['anl','Hakem kararı: Berabere!'],
+   ['yigit','Berabere mi?! O zaman ikimiz de beşer bardak badem suyu içiyoruz!'],
+   ['osman','Badem suyu mu? Ben bir tuşum, nasıl içeceğim?!','shake'],
+   ['yigit','Elim beynime gitmiyor ama bu çok komik oldu!','jump'],
+   ['osman','Yiğit, iyi yarıştın. Bir dahakine Mars\'ta kapışalım!'],
+   ['yigit','Anlaştık! Abone olun, bildirimleri açın! Görüşürüz!','all:jump|conf']]}]}];
+const YGS=[
+ {t:'Elim Beynime Gitmiyor Derlemesi 😂',lk:'120 B',bg:'parkur',cast:{yigit:.4},L:[['yigit','Zıpla! Ve… düştüm.','shake'],['yigit','Bas! Ve… basmadım.','shake'],['yigit','Kaç! Ve… kaçmadım.','shake'],['yigit','ELİM BEYNİME GİTMİYOR!','big|boom:😂']]},
+ {t:'Kemik Adam\'dan Kaçış 💀',lk:'88 B',bg:'gozler',cast:{yigit:.6},L:[['yigit','Arkamda biri mi var?'],['anl','Takır takır…','shake'],['yigit','KEMİK ADAM! Koşuyorum!','run:yigit:.95'],['yigit','Kurtuldum! Kalbim pır pır!','jump']]},
+ {t:'Badem Suyu Challenge 🥛',lk:'64 B',bg:'oyunodasi',cast:{yigit:.5},L:[['yigit','Bugün on bardak badem suyu içiyorum!'],['yigit','Bir… iki… üç…','jump'],['yigit','Akıl sağlığım yerine geldi!','big|conf'],['izl','Badem suyu satıcısı izliyor 👀']]},
+ {t:'Rage Anı 😤',lk:'73 B',bg:'oyunodasi',cast:{yigit:.5},L:[['yigit','Son tuştan düştüm. SON TUŞTAN!','shake'],['yigit','Sakin… nefes al… nefes ver…'],['yigit','Tamam ben iyiyim. Bir daha deniyoruz!','jump']]}];
+const YCH={osman:{n:'Osman Tuş',h:'@osmantus',sub:'3,1 Mn',av:'O',bg:'linear-gradient(135deg,#8b5cf6,#ec4899)',get V(){return OTV},get S(){return OTS}},
+  yigit:{n:'Oyuncu Yiğit',h:'@oyuncuyigit',sub:'1,4 Mn',av:'🎮',bg:'linear-gradient(135deg,#ef4444,#111827)',get V(){return YGV},get S(){return YGS}}};
 // --- animasyon motoru ---
 const OT={run:false,raf:0,v:null,cv:null,sh:0,pause:false,spk:false,st:{},si:0,li:-1,lt:0,boom:null,conf:[],vert:false,done:null};
 const otEst=L=>L.reduce((a,l)=>a+Math.max(2.2,1.4+l[1].length*.075)+.35,0);
@@ -2889,6 +2972,17 @@ function otBg(x,W,H,bg,t,o){const g=(a,b)=>{const q=x.createLinearGradient(0,0,0
   if(bg==='studyo'){x.fillStyle=g('#7c3aed','#db2777');x.fillRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.12)';for(let i=0;i<14;i++){x.beginPath();x.arc((i*97)%W,(i*53)%(H*.7),10+i%4*8,0,7);x.fill()}
     x.fillStyle='#fff';x.font='900 '+Math.round(H*.1)+'px system-ui';x.textAlign='center';x.fillText('OSMAN TUŞ',W/2,H*.2);x.fillStyle='#1f2937';x.fillRect(0,fl,W,H-fl);
     for(let i=0;i<2;i++){const lx=i?W*.92:W*.08;x.strokeStyle='#fff';x.lineWidth=5;x.beginPath();x.arc(lx,H*.35,H*.07,0,7);x.stroke()}return fl}
+  if(bg==='oyunodasi'){x.fillStyle=g('#1e1b4b','#312e81');x.fillRect(0,0,W,fl);const hu=(t*60)%360;x.fillStyle='hsl('+hu+',90%,60%)';x.fillRect(0,H*.06,W,6);x.fillStyle='hsl('+((hu+120)%360)+',90%,60%)';x.fillRect(0,fl-8,W,4);
+    x.fillStyle='#0f172a';otRR(x,W*.6,H*.14,W*.32,H*.3,8);x.fill();x.fillStyle='#4c1d95';x.fillRect(W*.62,H*.16,W*.28,H*.26);for(let i=0;i<6;i++){x.fillStyle=['#22d3ee','#a855f7','#22c55e','#f43f5e'][i%4];x.fillRect(W*(.64+i*.04),H*(.32-(i%3)*.04),W*.03,H*.025)}
+    x.fillStyle='#ef4444';x.font='bold '+Math.round(H*.035)+'px system-ui';x.textAlign='center';x.fillText('🔴 CANLI',W*.76,H*.13);x.fillStyle='#f472b6';x.fillRect(W*.08,H*.14,W*.14,H*.2);x.fillStyle='#fff';x.font='bold '+Math.round(H*.06)+'px system-ui';x.fillText('🎮',W*.15,H*.27);
+    x.fillStyle='#1f2937';x.fillRect(0,fl,W,H-fl);return fl}
+  if(bg==='parkur'){x.fillStyle=g('#1a1530','#4c1d95');x.fillRect(0,0,W,H);for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.3+.5*Math.abs(Math.sin(t+i)))+')';x.fillRect((i*97)%W,(i*53)%(H*.5),2,2)}
+    const L='QWERTYUIOPASDFGHJKL';for(let r=0;r<3;r++){const sp=(r+1)*40,yy=H*(.25+r*.12),sz=H*(.05+r*.025);for(let i=0;i<9;i++){const xx=((i*W/6-t*sp)%(W*1.5)+W*1.5)%(W*1.5)-W*.2;x.fillStyle='hsl('+((i*40+r*60)%360)+',60%,'+(35+r*8)+'%)';otRR(x,xx,yy,sz*1.3,sz,6);x.fill();x.fillStyle='#fff';x.font='bold '+Math.round(sz*.6)+'px system-ui';x.textAlign='center';x.fillText(L[(i+r*3)%L.length],xx+sz*.65,yy+sz*.7)}}
+    for(let i=0;i<8;i++){const xx=((i*W/7-t*120)%(W*1.15)+W*1.15)%(W*1.15)-W*.1;x.fillStyle=['#38bdf8','#a855f7','#22c55e','#f97316'][i%4];otRR(x,xx,fl,W*.12,H*.07,8);x.fill();x.fillStyle='#fff';x.font='bold '+Math.round(H*.045)+'px system-ui';x.textAlign='center';x.fillText(L[i],xx+W*.06,fl+H*.055)}
+    x.fillStyle='rgba(239,68,68,.35)';x.fillRect(0,H*.93,W,H*.07);return fl}
+  if(bg==='gozler'){x.fillStyle=g('#1a1530','#3b0764');x.fillRect(0,0,W,H);for(let i=0;i<7;i++){const ex=W*(.1+i*.13),ey=H*(.12+(i%3)*.08)+Math.sin(t+i)*4,r=H*.05;x.fillStyle='#fef3c7';x.beginPath();x.ellipse(ex,ey,r*1.4,r,0,0,7);x.fill();x.fillStyle='#7c3aed';x.beginPath();x.arc(ex+Math.sin(t*.7)*r*.4,ey,r*.55,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(ex+Math.sin(t*.7)*r*.4,ey,r*.25,0,7);x.fill();
+      x.strokeStyle='#facc15';x.lineWidth=3;x.beginPath();x.ellipse(ex,ey-r*1.4,r*.8,r*.25,0,0,7);x.stroke();x.fillStyle='#fff';[-1,1].forEach(q=>{x.beginPath();x.ellipse(ex+q*r*1.9,ey,r*.7,r*.3,q*.4,0,7);x.fill()})}
+    x.fillStyle='#4c1d95';x.fillRect(0,fl,W,H-fl);x.fillStyle='#6d28d9';for(let i=0;i<W;i+=W/8)otRR(x,i+4,fl+4,W/8-8,H*.08,6),x.fill();return fl}
   if(bg==='sinif'){x.fillStyle=g('#fef3c7','#fde68a');x.fillRect(0,0,W,fl);x.fillStyle='#14532d';otRR(x,W*.2,H*.08,W*.6,H*.32,8);x.fill();x.strokeStyle='#a16207';x.lineWidth=8;x.stroke();
     x.fillStyle='#e5e7eb';x.font='bold '+Math.round(H*.06)+'px system-ui';x.textAlign='center';x.fillText('2 + 2 = ?',W*.5,H*.2);x.font=Math.round(H*.04)+'px system-ui';x.fillText('SÜRPRİZ SINAV ✏️',W*.5,H*.31);
     x.fillStyle='#92400e';x.fillRect(0,fl,W,H-fl);x.fillStyle='#b45309';for(let i=0;i<4;i++)x.fillRect(W*(.32+i*.22)-W*.07,fl-H*.1,W*.14,H*.05);return fl}
@@ -2925,6 +3019,7 @@ function otChar(x,id,cx,fy,s,st,t){const c=OTC[id];if(!c)return;const talk=st.ta
     else if(a==='pizza'){x.fillStyle='#d97706';x.fillRect(bw*.35,top+bh*.5,s*.55,s*.12);x.fillStyle='#fde68a';x.font='bold '+Math.round(s*.09)+'px system-ui';x.fillText('PİZZA',bw*.38,top+bh*.5+s*.095)}
     else if(a==='bun'){x.fillStyle='#4b5563';x.beginPath();x.arc(0,top-s*.08,s*.16,0,7);x.fill();otRR(x,-bw*.44,top-s*.04,bw*.88,s*.12,s*.06);x.fill()}
     else if(a==='book'){x.fillStyle='#1d4ed8';x.fillRect(-bw*.75,top+bh*.45,s*.3,s*.36);x.fillStyle='#fff';x.fillRect(-bw*.72,top+bh*.48,s*.04,s*.3)}
+    else if(a==='head'){x.strokeStyle='#111827';x.lineWidth=s*.07;x.beginPath();x.arc(0,top+s*.1,bw*.5,Math.PI*1.08,Math.PI*1.92);x.stroke();x.fillStyle='#111827';[-1,1].forEach(q=>{otRR(x,q*bw*.5-s*.1,top+s*.22,s*.2,s*.3,s*.06);x.fill()});x.strokeStyle='#ef4444';x.lineWidth=s*.04;x.beginPath();x.moveTo(-bw*.5,top+s*.5);x.quadraticCurveTo(-bw*.35,my+s*.05,-s*.12,my);x.stroke()}
     else if(a==='night'){x.fillStyle='#60a5fa';x.beginPath();x.moveTo(-bw*.44,top+s*.04);x.quadraticCurveTo(0,top-s*.4,bw*.5,top+s*.1);x.lineTo(-bw*.44,top+s*.04);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(bw*.52,top+s*.12,s*.07,0,7);x.fill()}});
   if(c.acc&&c.acc.includes('night')&&!talk){x.fillStyle='rgba(30,41,59,.85)';x.font='bold '+Math.round(s*.18)+'px system-ui';x.fillText('z',bw*.3,top-s*.1-((t*20)%20))}
   x.restore()}
@@ -2974,32 +3069,32 @@ const otDur=v=>{const s=Math.round(v.sc?v.sc.reduce((a,q)=>a+otEst(q.L)+1,0):otE
 // --- Osman Tuş kanal ekranları (tablet) ---
 OT.th={};
 function otScreen(s,scr,bar,xb,ytIcon){s.style.background='#0f0f0f';
-  if(scr==='ot'){const tab=HOME.ott||'v',hd='<div style="display:flex;align-items:center;gap:10px;padding:2px 16px 6px"><span data-a="yt" style="cursor:pointer;font-size:20px">‹</span>'+ytIcon(24)+'<b style="font-size:16px">YouTube</b></div>';
-    const top='<div style="display:flex;align-items:center;gap:14px;padding:4px 16px 8px"><div style="width:54px;height:54px;flex:none;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)">O</div><div><div style="font-size:19px;font-weight:800">Osman Tuş</div><div style="font-size:12px;color:#aaa">@osmantus · 3,1 Mn abone · 📴 İnternetsiz izlenir</div></div></div>';
+  if(scr==='ot'){const C=YCH[HOME.chn||'osman'],tab=HOME.ott||'v',hd='<div style="display:flex;align-items:center;gap:10px;padding:2px 16px 6px"><span data-a="yt" style="cursor:pointer;font-size:20px">‹</span>'+ytIcon(24)+'<b style="font-size:16px">YouTube</b></div>';
+    const top='<div style="display:flex;align-items:center;gap:14px;padding:4px 16px 8px"><div style="width:54px;height:54px;flex:none;border-radius:14px;background:'+C.bg+';display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)">'+C.av+'</div><div><div style="font-size:19px;font-weight:800">'+C.n+'</div><div style="font-size:12px;color:#aaa">'+C.h+' · '+C.sub+' abone · 📴 İnternetsiz izlenir</div></div></div>';
     const tb=(k,l)=>'<span data-a="ott-'+k+'" style="cursor:pointer;padding:7px 14px;border-radius:16px;font-weight:700;font-size:14px;'+(tab===k?'background:#fff;color:#000':'background:#272727;color:#fff')+'">'+l+'</span>';
-    let body='';if(tab==='v'){body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 16px 16px">'+OTV.map((v,i)=>{if(!OT.th['v'+i])OT.th['v'+i]=otThumb(v);
-        return '<div data-a="ov'+i+'" style="cursor:pointer"><div style="position:relative"><img src="'+OT.th['v'+i]+'" style="width:100%;border-radius:10px;display:block"><span style="position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);font-size:11px;padding:1px 5px;border-radius:4px">'+otDur(v)+'</span></div><div style="font-size:13px;font-weight:700;margin-top:5px;line-height:1.25">'+v.t+'</div><div style="font-size:11px;color:#aaa">Osman Tuş · '+v.vw+' görüntüleme</div></div>'}).join('')+'</div>'}
-    else{body='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 16px 16px">'+OTS.map((v,i)=>{if(!OT.th['s'+i])OT.th['s'+i]=otThumb(v,1);
-        return '<div data-a="os'+i+'" style="cursor:pointer;position:relative"><img src="'+OT.th['s'+i]+'" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block"><div style="position:absolute;left:5px;right:5px;bottom:6px;font-size:11px;font-weight:700;text-shadow:0 1px 3px #000;line-height:1.2">'+v.t+'<br><span style="font-weight:400;color:#ddd">❤️ '+v.lk+'</span></div></div>'}).join('')+'</div>'}
+    let body='';if(tab==='v'){body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 16px 16px">'+C.V.map((v,i)=>{const tk=(HOME.chn||'osman')+'v'+i;if(!OT.th[tk])OT.th[tk]=otThumb(v);
+        return '<div data-a="ov'+i+'" style="cursor:pointer"><div style="position:relative"><img src="'+OT.th[tk]+'" style="width:100%;border-radius:10px;display:block"><span style="position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);font-size:11px;padding:1px 5px;border-radius:4px">'+otDur(v)+'</span></div><div style="font-size:13px;font-weight:700;margin-top:5px;line-height:1.25">'+v.t+'</div><div style="font-size:11px;color:#aaa">'+C.n+' · '+v.vw+' görüntüleme</div></div>'}).join('')+'</div>'}
+    else{body='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 16px 16px">'+C.S.map((v,i)=>{const tk=(HOME.chn||'osman')+'s'+i;if(!OT.th[tk])OT.th[tk]=otThumb(v,1);
+        return '<div data-a="os'+i+'" style="cursor:pointer;position:relative"><img src="'+OT.th[tk]+'" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block"><div style="position:absolute;left:5px;right:5px;bottom:6px;font-size:11px;font-weight:700;text-shadow:0 1px 3px #000;line-height:1.2">'+v.t+'<br><span style="font-weight:400;color:#ddd">❤️ '+v.lk+'</span></div></div>'}).join('')+'</div>'}
     s.innerHTML=bar+xb+hd+top+'<div style="display:flex;gap:8px;padding:0 16px">'+tb('v','▶ Videolar')+tb('s','⚡ Shorts')+'</div><div style="height:calc(100% - 175px);overflow-y:auto;touch-action:pan-y" id="otl">'+body+'</div>';
     const l=$('otl');if(l)l.addEventListener('touchmove',e=>e.stopPropagation(),{passive:true});return true}
-  if(scr==='otv'){const i=HOME.otv||0,v=OTV[i];s.style.background='#000';
+  if(scr==='otv'){const CV=YCH[HOME.chn||'osman'].V,i=HOME.otv||0,v=CV[i];s.style.background='#000';
     s.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:7px 14px;background:#0f0f0f"><span data-a="ott-v" style="cursor:pointer;font-size:20px">‹</span><b style="font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+v.t+'</b><span data-a="x" style="cursor:pointer;font-size:18px">✕</span></div>'+
       '<div style="position:relative;width:100%;height:calc(100% - 42px);display:flex;align-items:center;justify-content:center;background:#000"><canvas id="otc" data-a="otp" style="max-width:100%;max-height:100%;aspect-ratio:16/9;background:#000;border-radius:0;cursor:pointer"></canvas>'+
       '<div style="position:absolute;left:0;right:0;bottom:0;padding:6px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;align-items:center;gap:14px"><span data-a="otp" style="cursor:pointer;font-size:20px">⏯</span><span data-a="otr" style="cursor:pointer;font-size:18px">↺</span><span data-a="otn" style="cursor:pointer;font-size:18px">⏭</span>'+
       '<div style="flex:1;height:5px;background:rgba(255,255,255,.3);border-radius:3px;overflow:hidden"><div id="otpb" style="width:0;height:100%;background:#ef1c1c"></div></div><span style="font-size:12px;color:#ddd">'+otDur(v)+'</span></div></div>';
     const c=$('otc'),r=c.parentNode.getBoundingClientRect(),w=Math.min(r.width,r.height*16/9),dp=Math.min(2,devicePixelRatio||1);c.style.width=w+'px';c.width=Math.round(w*dp);c.height=Math.round(w*9/16*dp);
-    otStart(c,v,false,()=>{setTimeout(()=>{if(HOME.tab&&!OT.run){HOME.otv=(i+1)%OTV.length;tabShow('otv')}},1200)});return true}
-  if(scr==='ots'){const i=HOME.ots||0,v=OTS[i];s.style.background='#000';
+    otStart(c,v,false,()=>{setTimeout(()=>{if(HOME.tab&&!OT.run){HOME.otv=(i+1)%CV.length;tabShow('otv')}},1200)});return true}
+  if(scr==='ots'){const CS=YCH[HOME.chn||'osman'].S,i=HOME.ots||0,v=CS[i];s.style.background='#000';
     s.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:7px 14px;background:#0f0f0f"><span data-a="ott-s" style="cursor:pointer;font-size:20px">‹</span><b style="font-size:14px;flex:1">⚡ Shorts</b><span data-a="x" style="cursor:pointer;font-size:18px">✕</span></div>'+
       '<div style="position:relative;height:calc(100% - 42px);display:flex;align-items:center;justify-content:center;gap:14px"><div style="position:relative;height:100%;aspect-ratio:9/16"><canvas id="otc" data-a="otp" style="width:100%;height:100%;border-radius:12px;background:#000;cursor:pointer;display:block"></canvas>'+
-      '<div style="position:absolute;left:10px;right:10px;bottom:10px;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000">@osmantus<br><span style="font-weight:500">'+v.t+'</span><div style="height:3px;background:rgba(255,255,255,.3);margin-top:6px;border-radius:2px;overflow:hidden"><div id="otpb" style="width:0;height:100%;background:#fff"></div></div></div></div>'+
+      '<div style="position:absolute;left:10px;right:10px;bottom:10px;font-size:13px;font-weight:700;text-shadow:0 1px 3px #000">'+YCH[HOME.chn||'osman'].h+'<br><span style="font-weight:500">'+v.t+'</span><div style="height:3px;background:rgba(255,255,255,.3);margin-top:6px;border-radius:2px;overflow:hidden"><div id="otpb" style="width:0;height:100%;background:#fff"></div></div></div></div>'+
       '<div style="display:flex;flex-direction:column;gap:18px;align-items:center;font-size:12px"><span data-a="otl" style="cursor:pointer;text-align:center"><span style="font-size:26px">❤️</span><br>'+v.lk+'</span><span style="text-align:center"><span style="font-size:24px">💬</span><br>'+(i*37%90+12)+'</span><span data-a="otn" style="cursor:pointer;text-align:center"><span style="font-size:26px">⬇️</span><br>Sonraki</span></div></div>';
     const c=$('otc'),r=c.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);c.width=Math.round(r.width*dp);c.height=Math.round(r.height*dp);
-    otStart(c,v,true,()=>{setTimeout(()=>{if(HOME.tab&&!OT.run){HOME.ots=(i+1)%OTS.length;tabShow('ots')}},900)});return true}
+    otStart(c,v,true,()=>{setTimeout(()=>{if(HOME.tab&&!OT.run){HOME.ots=(i+1)%CS.length;tabShow('ots')}},900)});return true}
   return false}
 function otClick(k){if(k==='otp'){otToggle();return true}if(k==='otr'){tabShow(HOME.otIsS?'ots':'otv');return true}
-  if(k==='otn'){if(HOME.otIsS){HOME.ots=((HOME.ots||0)+1)%OTS.length;tabShow('ots')}else{HOME.otv=((HOME.otv||0)+1)%OTV.length;tabShow('otv')}return true}
+  if(k==='otn'){const C=YCH[HOME.chn||'osman'];if(HOME.otIsS){HOME.ots=((HOME.ots||0)+1)%C.S.length;tabShow('ots')}else{HOME.otv=((HOME.otv||0)+1)%C.V.length;tabShow('otv')}return true}
   if(k==='otl'){say('❤️ Beğendin!');if(ac)tick(880,'sine',.1,.05);return true}
   if(k.startsWith('ott-')){HOME.ott=k.slice(4);tabShow('ot');return true}
   if(/^ov\d+$/.test(k)){HOME.otv=+k.slice(2);HOME.otIsS=0;tabShow('otv');return true}
@@ -3043,7 +3138,8 @@ function homeUpd(dt){let x=clamp(P.x,-6.6,6.6),z=clamp(P.z-HMZ,-4.6,4.6);
 function homeAct(){if(HOME.near==='tab')tabShow('home');else if(HOME.near==='door')homeLeave()}
 // tablet ekranı
 const YTCH=[
-  {n:'Osman Tuş',h:'@osmantus · 📴 İnternetsiz',ini:'O',bg:'linear-gradient(135deg,#8b5cf6,#ec4899)',ot:1},
+  {n:'Osman Tuş',h:'@osmantus · 📴 İnternetsiz',ini:'O',bg:'linear-gradient(135deg,#8b5cf6,#ec4899)',ot:'osman'},
+  {n:'Oyuncu Yiğit',h:'@oyuncuyigit · 📴 İnternetsiz',ini:'🎮',bg:'linear-gradient(135deg,#ef4444,#111827)',ot:'yigit'},
   {n:'ShadowX[TvO]',h:'Kanal araması',ini:'SX',bg:'linear-gradient(135deg,#111827,#7c3aed)',ban:'linear-gradient(90deg,#111827,#4c1d95,#111827)',d:'ShadowX[TvO] kanalını YouTube\'da arayıp bulalım.',b:'🔍 YouTube\'da ara',u:'https://www.youtube.com/results?search_query=ShadowX%5BTvO%5D'},
   {n:'MrBeast',h:'@MrBeast',pl:'UUX6OQ3DkcsbYNE6H8uQQuVA',ini:'MB',bg:'linear-gradient(135deg,#0ea5e9,#ec4899)',ban:'linear-gradient(90deg,#0ea5e9,#6366f1,#ec4899)',d:'Dev meydan okumalar ve kocaman ödüllü yarışmalar.',b:'▶ Videoları izle',u:'https://www.youtube.com/@MrBeast'},
   {n:'Shiloh &amp; Bros',h:'@shilohandbros',pl:'UUn3AViOfcFN4zIICMC5hvPg',ini:'S&amp;B',bg:'linear-gradient(135deg,#22c55e,#3b82f6)',ban:'linear-gradient(90deg,#16a34a,#2563eb,#9333ea)',d:'Kardeşlerin eğlenceli skeçleri, maceraları ve oyun videoları.',b:'▶ Videoları izle',u:'https://www.youtube.com/@shilohandbros'}];
@@ -3051,7 +3147,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
   if(!t){t=document.createElement('div');t.id='tab';t.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:92%;max-width:94%;aspect-ratio:4/3;background:#0b0b0f;border-radius:30px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.55);z-index:30;box-sizing:border-box';
     t.innerHTML='<div id="tabs" style="width:100%;height:100%;border-radius:16px;overflow:hidden;position:relative;font-family:system-ui;color:#fff"></div>';$('w').appendChild(t);
     t.addEventListener('pointerdown',e=>e.stopPropagation());t.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;if(ac)tick(900,'sine',.05,.05);
-      if(k==='x')tabShow(null);else if(k==='home')tabShow('home');else if(k==='yt')tabShow('yt');else if(/^c\d$/.test(k)){HOME.chi=+k[1];tabShow(YTCH[HOME.chi].ot?'ot':'ch')}else if(otClick(k)){}else if(k==='play'){tabShow('play')}else if(k==='open'){const c=YTCH[HOME.chi||0];window.open(c.u,'_blank','noopener');say('▶️ '+c.n.replace('&amp;','&')+' YouTube\'da yeni sekmede açılıyor…')}else say('📱 Bu uygulama yakında!')})}
+      if(k==='x')tabShow(null);else if(k==='home')tabShow('home');else if(k==='yt')tabShow('yt');else if(/^c\d$/.test(k)){HOME.chi=+k[1];if(YTCH[HOME.chi].ot){HOME.chn=YTCH[HOME.chi].ot;HOME.ott='v'}tabShow(YTCH[HOME.chi].ot?'ot':'ch')}else if(otClick(k)){}else if(k==='play'){tabShow('play')}else if(k==='open'){const c=YTCH[HOME.chi||0];window.open(c.u,'_blank','noopener');say('▶️ '+c.n.replace('&amp;','&')+' YouTube\'da yeni sekmede açılıyor…')}else say('📱 Bu uygulama yakında!')})}
   HOME.tab=true;t.style.display='block';if(document.pointerLockElement)document.exitPointerLock();const s=$('tabs'),d=new Date(),tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   const bar='<div style="display:flex;justify-content:space-between;padding:8px 16px;font-size:13px;font-weight:600;position:relative;z-index:2">'+tm+'<span>📶 🔋 87%</span></div>';
   const ytIcon=(sz)=>'<span style="display:inline-flex;align-items:center;justify-content:center;width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:#ef1c1c;color:#fff;font-size:'+(sz*.45)+'px;padding-left:'+(sz*.06)+'px;box-sizing:border-box">▶</span>';
@@ -3080,7 +3176,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-12-2045';
+const VER='2026-12-12-2100';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
