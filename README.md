@@ -6,6 +6,10 @@ Tarayıcıda çalışan, klavye tuşlarından yapılmış 3D bir parkur oyunu (T
 
 `index.html` dosyasını tarayıcıda aç. GitHub Pages açıksa doğrudan site adresinden oynanabilir.
 
+**İnternetsiz oynamak:** Oyunun tamamı (Three.js dahil) `index.html` dosyasının içinde. Site bir kez internetle
+açılınca tablete/telefona kaydedilir ve sonra internet olmadan da açılır. iPad'de Safari'de **Paylaş → Ana Ekrana Ekle**
+ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için internet gerekir.
+
 - **W A S D** / sol joystick: koş
 - **Boşluk** / ZIPLA: zıpla
 - **Fare**: etrafa bak
