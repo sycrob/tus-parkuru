@@ -2428,7 +2428,7 @@ function kidsUpd(dt,px,pz){if(!KSEAT.length)[-4.5,0,4.5].forEach(x=>[-1.1,1.1].f
         if(TBOX.some(b=>Math.abs(nx-b.x)<b.w&&Math.abs(nz-b.z)<b.d)){k.x+=(Math.random()-.5)*2;k.z+=(Math.random()-.5)*2;return}}else{k.wait=.4;k.tx=k.x+(Math.random()-.5)*20;k.tz=k.z+(Math.random()-.5)*20;return}}
     k.x=nx;k.z=nz;k.ph+=dt*sp*4;k.b.g.position.set(k.x,0,k.z);k.b.g.rotation.y=Math.atan2(-tx,-tz);k.b.legs.forEach((g2,j)=>g2.rotation.x=Math.sin(k.ph+j*Math.PI)*.7);k.b.arms.forEach((g2,j)=>g2.rotation.x=Math.sin(k.ph+j*Math.PI+Math.PI)*.6)});_kn=best}
 // ---------- TUŞBURGER (fast food) ----------
-const TB={x:80,z:74};
+const TB={x:45,z:-20};
 {const g=new THREE.Group();g.position.set(TB.x,0,TB.z);TWN.add(g);const L=c=>new THREE.MeshLambertMaterial({color:c}),add=(w,h,d,m,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);k.position.set(x,y,z);g.add(k);return k};
   add(16,.1,12,L(0xd6d3d1),0,.05,0);add(16,5,.3,L(0xf97316),0,2.5,-6);add(.3,5,12,L(0xf97316),-8,2.5,0);add(.3,5,12,L(0xf97316),8,2.5,0);add(16.6,.5,12.6,L(0x15803d),0,5.25,0);add(16.6,1,.3,L(0x16a34a),0,4.4,6);
   [-5.5,5.5].forEach(x=>add(5,3.6,.08,new THREE.MeshLambertMaterial({color:0xbae6fd,transparent:true,opacity:.35}),x,2,6));
@@ -2445,7 +2445,7 @@ const TBM=[['🍔 Tuş Burger',10,'Hamm! Doydun, enerjin doldu! Bir süre hızl�
 TINT.push({x:TB.x,z:TB.z-1.9,r:2.4,lab:()=>'🍔 F · Sipariş ver: '+TBM[TB.sel||0][0]+' ('+TBM[TB.sel||0][1]+' 💵)',act:()=>{const it=TBM[TB.sel||0];TB.sel=((TB.sel||0)+1)%TBM.length;
   if(TS.m<it[1]){say('💵 '+it[0]+' '+it[1]+' 💵, paran yetmiyor! Bir dahaki menü: '+TBM[TB.sel][0]);return}TS.m-=it[1];tsave();TOWN.cf=Math.max(TOWN.cf,it[3]);nSay(KAS,'Afiyet olsun! 😋');say(it[0]+': '+it[2]);chime();ui()}});
 // ---------- POFUDUK PİZZA (özgün robot maskotlar) ----------
-const PZ={x:-86,z:84,bots:[]};
+const PZ={x:-48,z:-21,bots:[]};
 {const g=new THREE.Group();g.position.set(PZ.x,0,PZ.z);TWN.add(g);PZ.g=g;const L=c=>new THREE.MeshLambertMaterial({color:c}),add=(w,h,d,m,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);k.position.set(x,y,z);g.add(k);return k};
   const ck=cvTex(128,128,x=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#111':'#f5f5f4';x.fillRect(i*32,j*32,32,32)}});ck.wrapS=ck.wrapT=THREE.RepeatWrapping;ck.repeat.set(6,5);
   add(18,.1,14,new THREE.MeshLambertMaterial({map:ck}),0,.05,0);add(18,5.5,.3,L(0x7c3aed),0,2.75,-7);add(.3,5.5,14,L(0x7c3aed),-9,2.75,0);add(.3,5.5,14,L(0x7c3aed),9,2.75,0);add(18.6,.5,14.6,L(0x4c1d95),0,5.75,0);
@@ -3176,7 +3176,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-12-2100';
+const VER='2026-12-12-2115';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
