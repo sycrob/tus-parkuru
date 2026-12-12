@@ -1270,19 +1270,20 @@ HOUSES.forEach(h=>TINT.push({x:h.mx,z:h.mz,r:2.4,lab:()=>TS.home===h.id?'🏠 F 
     TS.home=h.id;tsave();HOUSES.forEach(drawHS);say('🎉 '+h.n+' artık senin evin! 🏠');if(ac)[0,4,7,12,16,19,24].forEach((k,j)=>setTimeout(()=>tick(523*Math.pow(2,k/12),'triangle',.25,.08),j*90))}}));
 function townAct(){if(SCH.on){schAct();return}if(HOME.on){homeAct();return}if(MR.on){if(MR.near)marsBack();return}if(FR.on){frAct();return}if(TOWN.on&&TOWN.near&&!FL.on)TOWN.near.act();TOWN.lab='';}
 function townNear(){let near=null,nd=3;TNPC.forEach(n=>{const d=Math.hypot(P.x-n.x,P.z-TZ-n.z);if(d<nd){nd=d;near=n}});return near}
-function townHud(){if(SCH.on)return '🏫 Tuşkent İlkokulu · sınıftasın<br>📝 Öğretmen Selin\'e yaklaş, F ile derse katıl · 🚪 kapıdan çık';if(HOME.on)return '🏠 '+HOME.h.n+' · evin içindesin<br>📱 Sehpadaki tableti aç · 🚪 kapıdan çık';return '🏙️ Tuşkent · 💵 <b>'+TS.m+'</b> · 🏆 '+tk+' kupa<br>🏠 Evin: '+((HOUSES.find(h=>h.id===TS.home)||{n:'yok'}).n)+(TOWN.cf>0?'<br>☕ Kahve: '+Math.ceil(TOWN.cf)+' sn':'')+'<br>💼 Maaş: '+Math.ceil(TOWN.sal)+' sn sonra +20 💵'+(DR.on?'<br>🚗 '+DR.t.n+' · W/S gaz-fren · A/D direksiyon · C ile in':'')}
+function townHud(){const ck='<br>🕗 '+tHM()+(TCK.snow>.3?' · ❄️ Kar yağıyor':TCK.cover>.3?' · ⛄ Yerde kar var':'')+(tH()>=8&&tH()<15?' · 🏫 Okul saati':'');if(SCH.on)return '🏫 Tuşkent İlkokulu · sınıftasın<br>📝 Öğretmen Selin\'e yaklaş, F ile derse katıl · 🚪 kapıdan çık';if(HOME.on)return '🏠 '+HOME.h.n+' · evin içindesin<br>📱 Sehpadaki tableti aç · 🚪 kapıdan çık';return '🏙️ Tuşkent · 💵 <b>'+TS.m+'</b> · 🏆 '+tk+' kupa<br>🏠 Evin: '+((HOUSES.find(h=>h.id===TS.home)||{n:'yok'}).n)+(TOWN.cf>0?'<br>☕ Kahve: '+Math.ceil(TOWN.cf)+' sn':'')+ck+'<br>💼 Maaş: '+Math.ceil(TOWN.sal)+' sn sonra +20 💵'+(DR.on?'<br>🚗 '+DR.t.n+' · W/S gaz-fren · A/D direksiyon · C ile in':'')}
 function townEnter(){TOWN.on=true;PIL.g.visible=true;TOWN.tt=0;TOWN.pol=0;POL.app=false;POL.ret=false;TWN.visible=true;if(!pl.includes(TPL))pl.push(TPL);
   const h=HOUSES.find(q=>q.id===TS.home)||null;
   P.x=h?h.mx:6;P.z=TZ+(h?h.mz-2.5:13.5);P.y=0;P.vy=0;P.g=TPL;P.cp=null;P.clm=null;P.npc=null;yaw=0;pitch=0;
   S.background.set(0x8fd0ff);S.fog.color.set(0x8fd0ff);S.fog.near=90;S.fog.far=320;music(5);P.mi=-1;fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;
   if(!TS.w){TS.w=1;TS.m+=150;tsave();say('🏙️ Tuşkent\'e hoş geldin! Hoş geldin hediyesi: 150 💵')}else say('🏙️ Tuşkent\'e hoş geldin!'+(h?' Evinin önündesin 🏠':''));
   $('qb').textContent='🎮 Tuş Parkuru\'na Dön';TOWN.lab='';ui();drBtn()}
-function townExit(){{const o=$('uw');if(o)o.style.display='none';BP.und=0}if(HOME.on)homeLeave(true);if(SCH.on)schLeave(true);if(TOWN.arr)arrEnd();drExit(true);carMenu(false);$('cb').style.display='none';TOWN.on=false;TWN.visible=false;pl=pl.filter(p=>p!==TPL);$('ab').style.display='none';TOWN.lab='';if(FL.on){FL.on=false;eng(false)}music(-1);P.mi=-1;
+function townExit(){clockReset();{const o=$('uw');if(o)o.style.display='none';BP.und=0}if(HOME.on)homeLeave(true);if(SCH.on)schLeave(true);if(TOWN.arr)arrEnd();drExit(true);carMenu(false);$('cb').style.display='none';TOWN.on=false;TWN.visible=false;pl=pl.filter(p=>p!==TPL);$('ab').style.display='none';TOWN.lab='';if(FL.on){FL.on=false;eng(false)}music(-1);P.mi=-1;
   S.background.set(0x1a1530);S.fog.color.set(0x1a1530);S.fog.near=60;S.fog.far=190;$('qb').textContent='🚪 Oyundan Çık'}
 function townUpd(dt){
+  if(!HOME.on&&!SCH.on)clockUpd(dt);else TCK.m=(TCK.m+dt*TCK.sp)%1440;
   if(HOME.on){homeUpd(dt);return}
   if(SCH.on){schUpd(dt);return}
-  poolUpd(dt,P.x,P.z-TZ);bpUpd(dt,P.x,P.z-TZ);petUpd(dt,P.x,P.z-TZ);xmUpd(dt);
+  poolUpd(dt,P.x,P.z-TZ);bpUpd(dt,P.x,P.z-TZ);petUpd(dt,P.x,P.z-TZ);xmUpd(dt);kidsUpd(dt,P.x,P.z-TZ);pzUpd(dt,P.x,P.z-TZ);
   const tq=performance.now()/1000;let x=clamp(P.x,-115,115),z=clamp(P.z-TZ,-115,115);
   TBOX.forEach(b=>{const dx=x-b.x,dz=z-b.z;if(Math.abs(dx)<b.w&&Math.abs(dz)<b.d){if(b.w-Math.abs(dx)<b.d-Math.abs(dz))x=b.x+Math.sign(dx||1)*b.w;else z=b.z+Math.sign(dz||1)*b.d}});
   if(TOWN.arr)arrUpd(dt);TOWN.tt=(TOWN.tt||0)+dt;if(!TOWN.pol&&TOWN.tt>5&&!FL.on){TOWN.pol=1;POL.app=true;POL.ret=false;say('🚨 Polis Polat sana doğru geliyor…')}
@@ -2378,6 +2379,93 @@ function petUpd(dt,px,pz){const t=performance.now()/1000;let best=null,bd=2.4;
     const sp=p.kind==='dog'?2.2:1.5;let nx=p.x+tx/l*sp*dt,nz2=p.z+tz/l*sp*dt;if(TBOX.some(b=>Math.abs(nx-b.x)<b.w&&Math.abs(nz2-b.z)<b.d)){p.wait=.5;p.tx=p.x+(Math.random()-.5)*20;p.tz=p.z+(Math.random()-.5)*20;return}
     p.x=nx;p.z=nz2;p.ph+=dt*sp*5;p.g.position.x=p.x;p.g.position.z=p.z;p.g.rotation.y=Math.atan2(-tx,-tz);p.legs.forEach((g2,i)=>g2.rotation.x=Math.sin(p.ph+(i%2?Math.PI:0)+(i>1?Math.PI:0))*.6);p.tl.rotation.y=Math.sin(t*4)*.3});_pn=best;
   BIRDS.forEach(b=>{b.a+=b.sp*dt;const x=b.cx+Math.cos(b.a)*b.r,z=b.cz+Math.sin(b.a)*b.r;b.g.position.set(x,b.y+Math.sin(t*.8+b.a)*1.5,z);b.g.rotation.y=-b.a+(b.sp>0?Math.PI:0);const f=Math.sin(t*9+b.r)*.7;b.w[0].rotation.z=f;b.w[1].rotation.z=-f})}
+// ---------- TUŞKENT SAATİ, GECE-GÜNDÜZ, KAR ----------
+const TCK={m:7*60+30,sp:2,snow:0,cover:0,was:''};try{const v=+localStorage.getItem('tusClock');if(v>0)TCK.m=v}catch(e){}
+const tHM=()=>{const m=Math.floor(TCK.m)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},tH=()=>(TCK.m%1440)/60;
+const SKYK=[[0,0x0b1026],[5,0x0b1026],[6.5,0xf6b38e],[8,0x8fd0ff],[17,0x8fd0ff],[18.5,0xf4a261],[19.8,0x3b2a5a],[21,0x0b1026],[24,0x0b1026]];
+function skyAt(h){for(let i=0;i<SKYK.length-1;i++){const [a,ca]=SKYK[i],[b,cb]=SKYK[i+1];if(h>=a&&h<=b)return new THREE.Color(ca).lerp(new THREE.Color(cb),(h-a)/(b-a))}return new THREE.Color(0x8fd0ff)}
+const dayAt=h=>h<5||h>21?0:h<8?(h-5)/3:h>17.5?Math.max(0,(21-h)/3.5):1;
+const SNW={};{const n=1400,pos=new Float32Array(n*3);for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*80;pos[i*3+1]=Math.random()*40;pos[i*3+2]=(Math.random()-.5)*80}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));SNW.p=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.22,transparent:true,opacity:.9,depthWrite:false}));SNW.p.visible=false;S.add(SNW.p);
+  SNW.cov=new THREE.Mesh(new THREE.PlaneGeometry(236,236),new THREE.MeshLambertMaterial({color:0xf8fafc,transparent:true,opacity:0,depthWrite:false}));SNW.cov.rotation.x=-Math.PI/2;SNW.cov.position.y=.1;SNW.cov.userData.ns=1;TWN.add(SNW.cov)}
+function clockUpd(dt){TCK.m=(TCK.m+dt*TCK.sp)%1440;const h=tH();if(((TCK.sv=(TCK.sv||0)+dt))>5){TCK.sv=0;try{localStorage.setItem('tusClock',String(Math.floor(TCK.m)))}catch(e){}}
+  const c=skyAt(h);S.background.copy(c);S.fog.color.copy(c);const d=dayAt(h);if(GFX.hi){sun.intensity=.25+.8*d;GFX.hemi.intensity=.3+.48*d}else{GFX.hemi.intensity=.45+.5*d}
+  const sn=(h>=16&&h<22)||(h>=2&&h<5);TCK.snow+=((sn?1:0)-TCK.snow)*Math.min(1,dt*.5);if(sn)TCK.cover=Math.min(1,TCK.cover+dt*.012);else if(h>=10&&h<15)TCK.cover=Math.max(0,TCK.cover-dt*.01);
+  SNW.cov.material.opacity=TCK.cover*.82;SNW.p.visible=TCK.snow>.05;if(SNW.p.visible){SNW.p.material.opacity=.9*TCK.snow;SNW.p.position.set(cam.position.x,0,cam.position.z);const a=SNW.p.geometry.attributes.position.array;
+    for(let i=1;i<a.length;i+=3){a[i]-=dt*(2.2+(i%7)*.15);a[i-1]+=Math.sin(i+performance.now()/900)*dt*.3;if(a[i]<0)a[i]=40}SNW.p.geometry.attributes.position.needsUpdate=true}
+  const ev=h>=8&&h<8.1?'okul':h>=15&&h<15.1?'cikis':h>=16&&h<16.1&&!sn?'':h>=16&&h<16.1?'kar':'';if(ev&&ev!==TCK.was){TCK.was=ev;say(ev==='okul'?'🔔 Saat 08:00! Okul zili çaldı, çocuklar okula gidiyor! 🎒':ev==='cikis'?'🔔 Saat 15:00! Okul bitti, çocuklar dışarı çıkıyor! 🎉':'❄️ Kar yağmaya başladı!')
+    if(ac&&ev!=='kar')[0,1,2,3].forEach(i=>setTimeout(()=>tick(i%2?1100:900,'square',.08,.05),i*140))}}
+function clockReset(){sun.intensity=GFX.hi?1.05:.6;GFX.hemi.intensity=GFX.hi?.78:.95;SNW.p.visible=false}
+// ---------- DIŞARIDA DOLAŞAN ÇOCUKLAR ----------
+const KIDS2=[];const KDL=['Hadi saklambaç oynayalım! 🙈','Okuldan sonra havuza gideceğim! 🏊','Kar yağarsa kardan adam yapacağız! ⛄','Yılbaşı ağacından hediye çıktı! 🎁','TuşBurger\'in dondurması çok güzel! 🍦','Köpek Karabaş benim en iyi arkadaşım! 🐶','Pofuduk Pizza\'daki robotlar gece tuhaflaşıyormuş… 👀'];
+[['Bulut',0x0ea5e9,-20,30],['Ela',0xf472b6,30,30],['Yağız',0x84cc16,-36,-8],['Su',0xa855f7,45,0],['Emir',0xf97316,0,40],['Mira',0xfacc15,-8,-24]].forEach(([n,c,x,z],i)=>{const b=mkBody({col:c,leg:0x1e3a8a,skin:[0xf1c27d,0xe8b88a,0xd4a373][i%3]});b.g.scale.setScalar(.72);if(i%2)addHair(b,[0x6b3f1d,0x111111,0xb45309][i%3],true);
+  const bag=new THREE.Mesh(new THREE.BoxGeometry(.6,.7,.3),new THREE.MeshLambertMaterial({color:[0xef4444,0x2563eb,0x16a34a][i%3]}));bag.position.set(0,1.25,.4);b.g.add(bag);
+  const ns=nameSpr('🧒 '+n);ns.position.y=2.75;b.g.add(ns);b.g.position.set(x,0,z);TWN.add(b.g);KIDS2.push({b,n,x,z,tx:x,tz:z,hx:x,hz:z,wait:Math.random()*2,ph:0,st:'out'})});
+let _kn=null;TINT.push({get x(){return _kn?_kn.x:9999},get z(){return _kn?_kn.z:9999},r:2.2,lab:()=>_kn?'🧒 F · '+_kn.n+' ile konuş':'',act:()=>{if(_kn)say('🧒 '+_kn.n+': '+KDL[(Math.random()*KDL.length)|0])}});
+function kidsUpd(dt,px,pz){const h=tH(),school=h>=8&&h<15,home=h>=20.5||h<7;let best=null,bd=2.3;
+  KIDS2.forEach((k,i)=>{const want=school?'school':home?'home':'out';
+    if(k.st==='going'&&(k.gt=(k.gt||0)+dt)>25){k.st='in';k.gt=0;k.x=k.tx;k.z=k.tz}
+    if(want!=='out'&&k.st==='out'){k.st='going';k.gt=0;k.tx=want==='school'?SCX+(i-2.5)*.5:k.hx;k.tz=want==='school'?SCZ+3.6:k.hz}
+    if(want==='out'&&(k.st==='in'||k.st==='going')){if(k.st==='in'){k.x=k.tx;k.z=k.tz}k.st='out';k.b.g.visible=true;k.wait=Math.random()*2}
+    if(k.st==='in'){k.b.g.visible=false;return}
+    const d=Math.hypot(px-k.x,pz-k.z);if(d<bd&&k.st==='out'){bd=d;best=k}
+    if(k.st==='out'&&d<2.2){k.b.g.rotation.y=Math.atan2(-(px-k.x),-(pz-k.z));k.b.legs.forEach(l=>l.rotation.x=0);k.b.arms[1].rotation.x=-2.6+Math.sin(performance.now()/150)*.3;return}
+    if(k.wait>0){k.wait-=dt;k.b.legs.forEach(l=>l.rotation.x=0);k.b.arms.forEach(a=>a.rotation.x=0);return}
+    const tx=k.tx-k.x,tz=k.tz-k.z,l=Math.hypot(tx,tz);
+    if(l<.5){if(k.st==='going'){k.st='in';k.b.g.visible=false;return}k.wait=1+Math.random()*4;k.tx=clamp(k.x+(Math.random()-.5)*36,-100,100);k.tz=clamp(k.z+(Math.random()-.5)*36,-100,100);return}
+    const sp=k.st==='going'?3.6:2.3;let nx=k.x+tx/l*sp*dt,nz=k.z+tz/l*sp*dt;
+    if(TBOX.some(b=>Math.abs(nx-b.x)<b.w+.2&&Math.abs(nz-b.z)<b.d+.2)){if(k.st==='going'){const s2=Math.sign(tx||1);nx=k.x+(tz>0?1:-1)*0+s2*0;nx=k.x+(Math.abs(tx)>Math.abs(tz)?0:Math.sign(tx||1))*sp*dt;nz=k.z+(Math.abs(tx)>Math.abs(tz)?Math.sign(tz||1):0)*sp*dt;
+        if(TBOX.some(b=>Math.abs(nx-b.x)<b.w&&Math.abs(nz-b.z)<b.d)){k.x+=(Math.random()-.5)*2;k.z+=(Math.random()-.5)*2;return}}else{k.wait=.4;k.tx=k.x+(Math.random()-.5)*20;k.tz=k.z+(Math.random()-.5)*20;return}}
+    k.x=nx;k.z=nz;k.ph+=dt*sp*4;k.b.g.position.set(k.x,0,k.z);k.b.g.rotation.y=Math.atan2(-tx,-tz);k.b.legs.forEach((g2,j)=>g2.rotation.x=Math.sin(k.ph+j*Math.PI)*.7);k.b.arms.forEach((g2,j)=>g2.rotation.x=Math.sin(k.ph+j*Math.PI+Math.PI)*.6)});_kn=best}
+// ---------- TUŞBURGER (fast food) ----------
+const TB={x:80,z:74};
+{const g=new THREE.Group();g.position.set(TB.x,0,TB.z);TWN.add(g);const L=c=>new THREE.MeshLambertMaterial({color:c}),add=(w,h,d,m,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);k.position.set(x,y,z);g.add(k);return k};
+  add(16,.1,12,L(0xd6d3d1),0,.05,0);add(16,5,.3,L(0xf97316),0,2.5,-6);add(.3,5,12,L(0xf97316),-8,2.5,0);add(.3,5,12,L(0xf97316),8,2.5,0);add(16.6,.5,12.6,L(0x15803d),0,5.25,0);add(16.6,1,.3,L(0x16a34a),0,4.4,6);
+  [-5.5,5.5].forEach(x=>add(5,3.6,.08,new THREE.MeshLambertMaterial({color:0xbae6fd,transparent:true,opacity:.35}),x,2,6));
+  add(8,1.1,1,L(0xfafafa),0,.55,-3.2);add(8.2,.12,1.2,L(0x111827),0,1.16,-3.2);
+  const mb=cvTex(512,192,(x,w,h)=>{x.fillStyle='#14532d';x.fillRect(0,0,w,h);x.fillStyle='#fde047';x.font='bold 34px system-ui';x.textAlign='center';x.fillText('MENÜ',256,40);x.fillStyle='#fff';x.font='bold 26px system-ui';
+    x.fillText('🍔 Tuş Burger ...... 10 💵',256,90);x.fillText('🍟 Çıtır Patates ... 6 💵',256,128);x.fillText('🍦 Dondurma ....... 4 💵',256,166)});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(6,2.25),new THREE.MeshBasicMaterial({map:mb}));m.position.set(0,3.2,-5.83);g.add(m);
+  for(let i=0;i<3;i++){const x=-4.5+i*4.5;add(1.4,.1,1.4,L(0xfacc15),x,1.05,2.4);add(.15,1,.15,L(0x374151),x,.5,2.4);[-1,1].forEach(q=>add(.6,.5,.6,L(0xef4444),x+q*1.1,.25,2.4))}
+  const sg=signSpr('🍔 TUŞBURGER',6,1.5,'rgba(22,101,52,.97)');sg.position.set(0,7,6.2);g.add(sg);
+  const pole=add(.3,8,.3,L(0x374151),9.6,4,6.4);const bs=signSpr('🍔 TB',2.4,1.6,'rgba(249,115,22,.97)');bs.position.set(9.6,8.6,6.4);g.add(bs);
+  TBOX.push({x:TB.x,z:TB.z-6,w:8.4,d:.6},{x:TB.x-8,z:TB.z,w:.6,d:6.4},{x:TB.x+8,z:TB.z,w:.6,d:6.4},{x:TB.x,z:TB.z-3.2,w:4.4,d:.9},{x:TB.x+9.6,z:TB.z+6.4,w:.5,d:.5})}
+const KAS=mkT({n:'🍔 Kasiyer Kerem',col:0x16a34a,cap:0xf97316,leg:0x1f2937,x:TB.x,z:TB.z-4.4,face:Math.PI,voice:330,lines:()=>['TuşBurger\'e hoş geldin! 🍔 Ne alırsın?','Tezgâhta F\'ye bas, menüden sipariş ver!','Dondurma makinemiz bugün çalışıyor, şanslısın! 🍦']});
+const TBM=[['🍔 Tuş Burger',10,'Hamm! Doydun, enerjin doldu! Bir süre hızlı koşarsın.',25],['🍟 Çıtır Patates',6,'Çıtır çıtır! Biraz hızlandın.',12],['🍦 Dondurma',4,'Brr, beynin dondu! Ama çok lezzetli! 🍦',6]];
+TINT.push({x:TB.x,z:TB.z-1.9,r:2.4,lab:()=>'🍔 F · Sipariş ver: '+TBM[TB.sel||0][0]+' ('+TBM[TB.sel||0][1]+' 💵)',act:()=>{const it=TBM[TB.sel||0];TB.sel=((TB.sel||0)+1)%TBM.length;
+  if(TS.m<it[1]){say('💵 '+it[0]+' '+it[1]+' 💵, paran yetmiyor! Bir dahaki menü: '+TBM[TB.sel][0]);return}TS.m-=it[1];tsave();TOWN.cf=Math.max(TOWN.cf,it[3]);nSay(KAS,'Afiyet olsun! 😋');say(it[0]+': '+it[2]);chime();ui()}});
+// ---------- POFUDUK PİZZA (özgün robot maskotlar) ----------
+const PZ={x:-86,z:84,bots:[]};
+{const g=new THREE.Group();g.position.set(PZ.x,0,PZ.z);TWN.add(g);PZ.g=g;const L=c=>new THREE.MeshLambertMaterial({color:c}),add=(w,h,d,m,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);k.position.set(x,y,z);g.add(k);return k};
+  const ck=cvTex(128,128,x=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){x.fillStyle=(i+j)%2?'#111':'#f5f5f4';x.fillRect(i*32,j*32,32,32)}});ck.wrapS=ck.wrapT=THREE.RepeatWrapping;ck.repeat.set(6,5);
+  add(18,.1,14,new THREE.MeshLambertMaterial({map:ck}),0,.05,0);add(18,5.5,.3,L(0x7c3aed),0,2.75,-7);add(.3,5.5,14,L(0x7c3aed),-9,2.75,0);add(.3,5.5,14,L(0x7c3aed),9,2.75,0);add(18.6,.5,14.6,L(0x4c1d95),0,5.75,0);
+  add(6.5,5.5,.3,L(0x7c3aed),-5.75,2.75,7);add(6.5,5.5,.3,L(0x7c3aed),5.75,2.75,7);add(5,1.5,.3,L(0x7c3aed),0,4.75,7);
+  add(12,1,3.4,L(0x1f2937),0,.5,-5);const cur=L(0xb91c1c);add(.6,4.4,.4,cur,-6.2,2.7,-6.6);add(.6,4.4,.4,cur,6.2,2.7,-6.6);add(13,.6,.4,cur,0,4.7,-6.6);
+  const ps=cvTex(256,128,(x,w,h)=>{x.fillStyle='#fde047';x.fillRect(0,0,w,h);x.fillStyle='#7c2d12';x.font='bold 30px system-ui';x.textAlign='center';x.fillText('🍕 Pofuduk Pizza',128,52);x.font='22px system-ui';x.fillText('Robot şov her gün! 🤖🎵',128,95)});
+  const pp=new THREE.Mesh(new THREE.PlaneGeometry(4,2),new THREE.MeshBasicMaterial({map:ps}));pp.position.set(-8.8,2.8,0);pp.rotation.y=Math.PI/2;g.add(pp);
+  add(4,1.1,1,L(0xfef3c7),5.5,.55,2);for(let i=0;i<4;i++){const x=-5+(i%2)*4,z=0+Math.floor(i/2)*3;add(2,.1,1.2,L(0xef4444),x,.95,z);add(.15,.9,.15,L(0x374151),x,.45,z)}
+  const sg=signSpr('🍕 POFUDUK PİZZA',6,1.5,'rgba(124,58,237,.97)');sg.position.set(0,7.2,7.3);g.add(sg);
+  const bot=(kind,x,col)=>{const b=new THREE.Group();b.position.set(x,1,-5);b.rotation.y=Math.PI;g.add(b);const m=L(col),dk=L(0x1f2937);const body=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.4,.8),m);body.position.y=.9;b.add(body);
+    const hd=new THREE.Group();hd.position.y=2.05;b.add(hd);let eyes=[];
+    if(kind==='peng'){const h=new THREE.Mesh(new THREE.SphereGeometry(.55,14,10),dk);hd.add(h);const bk=new THREE.Mesh(new THREE.ConeGeometry(.12,.35,8),L(0xf59e0b));bk.rotation.x=-Math.PI/2;bk.position.set(0,-.05,-.6);hd.add(bk);const bel=new THREE.Mesh(new THREE.BoxGeometry(.8,1,.1),L(0xffffff));bel.position.set(0,.85,-.42);b.add(bel)}
+    else if(kind==='zur'){const nk=new THREE.Mesh(new THREE.BoxGeometry(.35,1.4,.35),m);nk.position.y=.7;hd.add(nk);hd.position.y=1.9;const h=new THREE.Mesh(new THREE.BoxGeometry(.6,.45,.8),m);h.position.set(0,1.5,-.1);hd.add(h);[-1,1].forEach(q=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.3,6),dk);o.position.set(q*.18,1.85,0);hd.add(o)});
+      for(let i=0;i<6;i++){const sp=new THREE.Mesh(new THREE.BoxGeometry(.25,.25,.05),L(0x92400e));sp.position.set((i%2-.5)*.6,.4+i*.2,-.41);b.add(sp)}}
+    else{const h=new THREE.Mesh(new THREE.BoxGeometry(1,.9,.9),L(0x8b5cf6));hd.add(h);const tl=new THREE.Mesh(new THREE.BoxGeometry(.8,.12,.8),L(0xc4b5fd));tl.position.y=.5;hd.add(tl)}
+    const ey=kind==='zur'?1.58:kind==='peng'?.12:.1,ez=kind==='zur'?-.51:kind==='peng'?-.5:-.46;[-1,1].forEach(q=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffffff}));e.position.set(q*.18,ey,ez);hd.add(e);eyes.push(e)});
+    const arms=[-1,1].map(q=>{const a=new THREE.Group();a.position.set(q*.65,1.5,0);const am=new THREE.Mesh(new THREE.BoxGeometry(.2,.9,.2),m);am.position.y=-.45;a.add(am);b.add(a);return a});
+    const nm=nameSpr(kind==='peng'?'🤖 Robot Pengo':kind==='zur'?'🤖 Robot Zuzu':'🤖 Robot Tuşi');nm.position.y=kind==='zur'?4.2:3.2;b.add(nm);PZ.bots.push({b,hd,eyes,arms,ph:Math.random()*6})};
+  bot('peng',-3.5,0x60a5fa);bot('tus',0,0xa78bfa);bot('zur',3.5,0xfacc15);
+  const lp=new THREE.PointLight(0xffe4b5,.9,22,1.5);lp.position.set(0,4.6,-2);g.add(lp);PZ.lp=lp;
+  TBOX.push({x:PZ.x,z:PZ.z-7,w:9.4,d:.6},{x:PZ.x-9,z:PZ.z,w:.6,d:7.4},{x:PZ.x+9,z:PZ.z,w:.6,d:7.4},{x:PZ.x-5.75,z:PZ.z+7,w:3.6,d:.6},{x:PZ.x+5.75,z:PZ.z+7,w:3.6,d:.6},{x:PZ.x,z:PZ.z-5,w:6.3,d:2},{x:PZ.x+5.5,z:PZ.z+2,w:2.3,d:.8})}
+const PZC=mkT({n:'🍕 Pizzacı Pınar',col:0xdc2626,leg:0x1f2937,skin:0xf5d0a9,x:PZ.x+5.5,z:PZ.z+.8,face:Math.PI,voice:420,lines:()=>tH()>=21||tH()<6?['Gece burada kalma istersen… robotlar biraz tuhaflaşıyor. 😬','Işıkları kapatınca gözleri parlıyor, ama zararsızlar… herhalde.']:['Pofuduk Pizza\'ya hoş geldin! 🍕 Tezgâhta F ile pizza al!','Robot şovumuz her saat başı! Pengo, Tuşi ve Zuzu şarkı söylüyor! 🎵','Bizim robotlar çocukları çok sever!']});addHair(PZC,0x3f2a14,true);
+TINT.push({x:PZ.x+5.5,z:PZ.z+3.1,r:2.4,lab:()=>'🍕 F · Pizza dilimi al (8 💵)',act:()=>{if(TS.m<8){say('🍕 Pizza 8 💵, paran yetmiyor!');return}TS.m-=8;tsave();TOWN.cf=Math.max(TOWN.cf,18);nSay(PZC,'Sıcak sıcak! 🍕');say('🍕 Nefis! Enerjin doldu, bir süre hızlısın!');chime();ui()}});
+function pzUpd(dt,px,pz){const t=performance.now()/1000,h=tH(),night=h>=21||h<6,inside=Math.abs(px-PZ.x)<9&&Math.abs(pz-PZ.z)<7;PZ.lp.intensity=night?.25:.9;
+  if(inside&&!PZ.inS){PZ.inS=1;say(night?'🌙 Pofuduk Pizza gece çok sessiz… robotlar seni izliyor 👀':'🍕 Pofuduk Pizza! Robot şovu izle, tezgâhtan pizza al.')}if(!inside)PZ.inS=0;
+  const show=!night&&inside;PZ.bots.forEach((b,i)=>{b.ph+=dt;b.eyes.forEach(e=>e.material.color.setHex(night?0xff2020:0xffffff));
+    if(night){const wx=PZ.x+b.b.position.x,wz=PZ.z+b.b.position.z,yaw2=Math.atan2(-(px-wx),-(pz-wz));let df=yaw2-Math.PI-b.hd.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));b.hd.rotation.y+=df*Math.min(1,dt*2);b.arms.forEach(a=>a.rotation.x=0);
+      if(inside&&Math.hypot(px-wx,pz-wz)<3&&!(PZ.cd>0)){PZ.cd=8;if(ac){nz(ac.currentTime,1500,.5,.6,.35,'bandpass');tick(140,'sawtooth',.4,.08)}$('fd').style.background='#7f1d1d';$('fd').style.opacity=.4;fdIn=.4;say('🤖 '+(i==0?'Pengo':i==1?'Tuşi':'Zuzu')+': Bİİİ-BOP! Çok geç oldu, eve git! 😱')}}
+    else{b.hd.rotation.y=Math.sin(b.ph*(show?2:.6)+i)*.5;b.arms.forEach((a,j)=>a.rotation.x=show?Math.sin(b.ph*4+j*Math.PI+i)*.9-.6:0);b.b.position.y=1+(show?Math.abs(Math.sin(b.ph*4+i))*.12:0)}});
+  if(PZ.cd>0)PZ.cd-=dt;if(show&&ac&&(PZ.mt=(PZ.mt||0)-dt)<=0){PZ.mt=.32;const sc=[0,4,7,9,7,4,2,0],k=(PZ.mi=(PZ.mi||0)+1)%8;tick(392*Math.pow(2,sc[k]/12),'square',.18,.035)}}
 // gökyüzünde bulutlar (Tuşkent)
 {const ct=cvTex(256,128,(x,w,h)=>{for(let i=0;i<14;i++){const cx=40+Math.random()*176,cy=55+Math.random()*30,r=20+Math.random()*28,g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.6,'rgba(250,250,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}});
   GFX.clouds=[];for(let i=0;i<22;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:ct,transparent:true,depthWrite:false,fog:false,opacity:.9}));const sc=40+Math.random()*50;s.scale.set(sc,sc*.45,1);s.position.set((Math.random()-.5)*520,75+Math.random()*45,(Math.random()-.5)*520);s.userData.ns=1;TWN.add(s);GFX.clouds.push(s)}}
@@ -2982,7 +3070,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-12-2015';
+const VER='2026-12-12-2030';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
