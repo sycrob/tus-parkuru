@@ -15,7 +15,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - **Fare**: etrafa bak
 - **F**: koşu bandında hız kazan, etkileşim
 - **T**: karakterlerle konuş
-- **L**: lobiye dön
+- **L**: lobiye dön · **V**: kamerayı karakterin arkasına al
 - **G**: yumruk · **P**: Bilinmeyen Adam'ı polise götür · **C**: araba menüsü (Tuşkent)
 
 ## Neler var?
@@ -29,4 +29,5 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Tuşland kapalı lunapark: binilen hız treni, VR gözlükle neon tuş avı, atlıkarınca, çarpışan arabalar, top havuzu ve konuşulabilen ziyaretçiler
 - Oyun parkı (salıncak, kaydırak, dönme platform, trambolin, yaylı hayvanlar, tırmanma kubbesi, oyun evi, dondurmacı; bankta anne-babalar, oyuncaklarda küçük çocuklar), malikanenin yanında yılbaşı pazarı, Naim Süleymanoğlu anıtı; çocuklar akşam 18:00'de eve gider
 - İş Bulma Merkezi (veteriner, aşçı, pizzacı, cankurtaran, öğretmen, bankacı) ve hasta hayvanların tedavi edildiği veteriner kliniği
+- ✨ Stil Dükkânı / 👕 Karakterim: yüz, saç, şapka, üst, alt, kanat (melek, gökkuşağı, ateş, buz, kelebek, yarasa, neon, altın, ejderha), pelerin, jetpack, aura ve elde tutulan itemlarla karakter yapma; NPC'ler de itemlı
 - 🎨 Gerçekçi grafik (gölgeler, gökyüzü, bulutlar, yüzey dokuları); telefonda kasarsa üstteki butondan kapatılabilir
