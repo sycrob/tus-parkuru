@@ -31,3 +31,9 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - İş Bulma Merkezi (veteriner, aşçı, pizzacı, cankurtaran, öğretmen, bankacı) ve hasta hayvanların tedavi edildiği veteriner kliniği
 - ✨ Stil Dükkânı / 👕 Karakterim: yüz, saç, şapka, üst, alt, kanat (melek, gökkuşağı, ateş, buz, kelebek, yarasa, neon, altın, ejderha), pelerin, jetpack, aura ve elde tutulan itemlarla karakter yapma; NPC'ler de itemlı
 - 🎨 Gerçekçi grafik (gölgeler, gökyüzü, bulutlar, yüzey dokuları); telefonda kasarsa üstteki butondan kapatılabilir
+
+### 🏨 Otel, dolu evler ve hırsızlar
+- Bazı evlerde aileler yaşıyor (🔒 kırmızı işaret): Yılmaz, Kaya, Öztürk ve Demir aileleri. Boş evler yeşil işaretli.
+- Evler artık farklı: gerçek iki katlı ev, kocaman havuzlu ev (teraslı, büyük havuz), ahşap kulübe, garajlı mavi ev.
+- 🏨 Tuş Otel: 30 💵'ye oda kirala. Gece kalırsan sabah 07:00'ye uyanırsın.
+- 🦹 Gece 20:00'den sonra hırsızlar çıkar. Dokunup yakala, ödül kazan! Evine giderse para çalabilir.
