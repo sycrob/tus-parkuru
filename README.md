@@ -36,4 +36,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Bazı evlerde aileler yaşıyor (🔒 kırmızı işaret): Yılmaz, Kaya, Öztürk ve Demir aileleri. Boş evler yeşil işaretli.
 - Evler artık farklı: gerçek iki katlı ev, kocaman havuzlu ev (teraslı, büyük havuz), ahşap kulübe, garajlı mavi ev.
 - 🏨 Tuş Otel: 30 💵'ye oda kirala. Gece kalırsan sabah 07:00'ye uyanırsın.
-- 🦹 Gece 20:00'den sonra hırsızlar çıkar. Dokunup yakala, ödül kazan! Evine giderse para çalabilir.
+- 🦹 Gündüz 3, gece 6 hırsız dolaşır (sol üstte sayısı yazar). Dokunup yakala, ödül kazan! Evine giderse para çalabilir.
