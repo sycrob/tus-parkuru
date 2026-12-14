@@ -37,3 +37,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Evler artık farklı: gerçek iki katlı ev, kocaman havuzlu ev (teraslı, büyük havuz), ahşap kulübe, garajlı mavi ev.
 - 🏨 Tuş Otel: 30 💵'ye oda kirala. Gece kalırsan sabah 07:00'ye uyanırsın.
 - 🦹 Gündüz 3, gece 6 hırsız dolaşır (sol üstte sayısı yazar). Dokunup yakala, ödül kazan! Evine giderse para çalabilir.
+
+### 🛋️ Her evin içi farklı
+- Küçük Ev: şömine, sallanan sandalye · İki Katlı Ev: merdiven, yemek masası · Havuzlu Ev: havuz manzarası, akvaryum · Dört Katlı Ev: mutfak, şehir manzarası · Malikane: avize, piyano, satranç zemin · Modern Villa: neon ışıklar, atari · Tuş Otel: Oda 204, bavullar, minibar
