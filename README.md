@@ -40,3 +40,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 🛋️ Her evin içi farklı
 - Küçük Ev: şömine, sallanan sandalye · İki Katlı Ev: merdiven, yemek masası · Havuzlu Ev: havuz manzarası, akvaryum · Dört Katlı Ev: mutfak, şehir manzarası · Malikane: avize, piyano, satranç zemin · Modern Villa: neon ışıklar, atari · Tuş Otel: Oda 204, bavullar, minibar
+
+### 🏢 Tuş Apartmanı
+- Dört katlı ev artık içine girilen bir apartman. Lobide Kapıcı Kemal var.
+- 🪜 Merdivenlere yürü, ileri basarak üst katlara tırman (3 kat, 9 daire).
+- Yeşil kapılar boş (2, 4, 7, 9), kırmızı kapılarda aileler yaşıyor. Boş daireyi alıp evin yapabilirsin.
