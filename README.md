@@ -50,3 +50,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Tuşkent'in batısındaki istasyondan trene bin: vagon göz adamlarla dolu 👀
 - Tren durur, kapı açılır, soldaki beyaz ışığa koş… ama orası HİLE BÖLÜMÜ!
 - Göz Kral ile savaş: F / SALDIR ile ışık topu at, lazerden kaç, halkadan zıpla. Savaşta orijinal "Gece Yarısı Funk'ı" çalar. Kazanınca +150 💵.
+- Yeni: sinema girişleri (GECE EKSPRESİ / GÖZ KRAL / 2. EVRE / ZAFER), ritimle yanan disko ışıkları, hasar sayıları. İstasyon yolun kuzeyine taşındı, arabalar artık trenin içinden geçmiyor.
