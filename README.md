@@ -45,3 +45,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Dört katlı ev artık içine girilen bir apartman. Lobide Kapıcı Kemal var.
 - 🪜 Merdivenlere yürü, ileri basarak üst katlara tırman (3 kat, 9 daire).
 - Yeşil kapılar boş (2, 4, 7, 9), kırmızı kapılarda aileler yaşıyor. Boş daireyi alıp evin yapabilirsin.
+
+### 🚆 Gece Ekspresi ve Göz Kral
+- Tuşkent'in batısındaki istasyondan trene bin: vagon göz adamlarla dolu 👀
+- Tren durur, kapı açılır, soldaki beyaz ışığa koş… ama orası HİLE BÖLÜMÜ!
+- Göz Kral ile savaş: F / SALDIR ile ışık topu at, lazerden kaç, halkadan zıpla. Savaşta orijinal "Gece Yarısı Funk'ı" çalar. Kazanınca +150 💵.
