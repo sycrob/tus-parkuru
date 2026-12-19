@@ -3197,7 +3197,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-19-1930';
+const VER='2026-12-19-2000';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -4111,7 +4111,8 @@ function eyeBuild(){if(EYE.built)return;EYE.built=true;const g=EYE.g,L=c=>new TH
  EYE.tent=[];for(let i=0;i<6;i++){const tg=new THREE.Group();const a=i/6*Math.PI*2;tg.position.set(Math.cos(a)*2,-1.8,Math.sin(a)*2);B.add(tg);const segs=[];let par=tg;for(let k=0;k<6;k++){const s=new THREE.Group();s.position.y=k?-.7:0;const m=new THREE.Mesh(new THREE.SphereGeometry(.45-k*.05,10,8),L(0x581c87));s.add(m);par.add(s);segs.push(s);par=s}EYE.tent.push(segs)}
  EYE.aura=new THREE.Mesh(new THREE.SphereGeometry(3.6,20,14),new THREE.MeshBasicMaterial({color:0xa855f7,transparent:true,opacity:0,depthWrite:false}));B.add(EYE.aura);
  EYE.spots=[];for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(3.2,22,20,1,true),new THREE.MeshBasicMaterial({color:[0xe879f9,0x22d3ee,0xfacc15,0x4ade80,0xf43f5e][i],transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));c.geometry.translate(0,-11,0);c.position.set(0,22,AZ0);g.add(c);EYE.spots.push(c)}
- EYE.flm=fm.material;EYE.rim=rim;EYE.bl=new THREE.PointLight(0xff3b6b,1.4,40,1.2);EYE.bl.position.set(0,6,AZ0);g.add(EYE.bl);
+ EYE.flm=fm.material;if(!cam.parent)S.add(cam);{const h=new THREE.Group();const arm=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.7),new THREE.MeshBasicMaterial({color:0x312e81}));arm.position.z=.25;h.add(arm);const fist=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),new THREE.MeshBasicMaterial({color:0x67e8f9}));h.add(fist);
+  const gl2=new THREE.Sprite(new THREE.SpriteMaterial({map:EYE.glow.material.map,color:0x22d3ee,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));gl2.scale.set(.7,.7,1);h.add(gl2);h.position.set(.42,-.38,-.75);h.visible=false;cam.add(h);EYE.hand=h;EYE.hgl=gl2;EYE.fist=fist}EYE.rim=rim;EYE.bl=new THREE.PointLight(0xff3b6b,1.4,40,1.2);EYE.bl.position.set(0,6,AZ0);g.add(EYE.bl);
 }
 // UI
 {const d=document.createElement('div');d.id='eyeui';d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:40;display:none;font-family:system-ui;color:#fff';
@@ -4121,11 +4122,13 @@ function eyeBuild(){if(EYE.built)return;EYE.built=true;const g=EYE.g,L=c=>new TH
  +'<div id="eyhp" style="display:none;position:absolute;left:16px;top:112px;font-size:28px;text-shadow:0 2px 6px #000"></div>'
  +'<div id="eyflash" style="position:absolute;inset:0;background:#fff;opacity:0"></div><div id="eyvig" style="position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(220,20,60,.75))"></div>'+'<div id="eytit" style="position:absolute;left:0;right:0;top:34%;text-align:center;opacity:0"><div id="eytt" style="font-size:64px;font-weight:1000;letter-spacing:4px;-webkit-text-stroke:2px #000;text-shadow:4px 0 #f0f,-4px 0 #0ff,0 6px 18px #000"></div><div id="eyts" style="font-size:24px;font-weight:800;text-shadow:0 2px 8px #000;margin-top:6px"></div></div>'
  +'<button id="eyatk" style="display:none;pointer-events:auto;position:absolute;right:130px;bottom:40px;width:96px;height:96px;border-radius:50%;border:4px solid #fff;background:radial-gradient(#22d3ee,#7c3aed);color:#fff;font-weight:900;font-size:15px;box-shadow:0 0 24px #22d3ee">⚡<br>SALDIR</button>'
- +'<button id="eyrun" style="pointer-events:auto;position:absolute;right:14px;top:160px;padding:8px 12px;border-radius:12px;border:0;background:#0009;color:#fff;font-weight:700">🏃 Tuşkent\'e dön</button>';
+ +'<div id="eycombo" style="position:absolute;right:70px;top:40%;font-size:34px;transform-origin:right center;font-weight:1000;color:#fde047;-webkit-text-stroke:2px #000;text-shadow:0 4px 12px #000;opacity:0;transition:opacity .3s"></div>'+'<div id="eyspd" style="position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0deg 1.5deg,transparent 1.5deg 9deg);-webkit-mask:radial-gradient(circle,transparent 38%,#000 75%);mask:radial-gradient(circle,transparent 38%,#000 75%)"></div>'+'<button id="eydash" style="display:none;pointer-events:auto;position:absolute;right:240px;bottom:34px;width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:radial-gradient(#f472b6,#be185d);color:#fff;font-weight:900;font-size:13px">💨<br>KAÇ</button>'+'<button id="eyrun" style="pointer-events:auto;position:absolute;right:14px;top:160px;padding:8px 12px;border-radius:12px;border:0;background:#0009;color:#fff;font-weight:700">🏃 Tuşkent\'e dön</button>';
  document.body.appendChild(d);
  const ab=$('eyatk');ab.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wake();EYE.atkHold=1;eyeShoot()});['pointerup','pointercancel','pointerleave'].forEach(v=>ab.addEventListener(v,()=>EYE.atkHold=0));
+ {const db=$('eydash');db.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wake();eyDash()})}
  $('eyrun').onclick=e=>{e.stopPropagation();$('eyrun').blur();eyeEnd(false)}}
 addEventListener('keydown',e=>{if(!EYE.on)return;if(e.code==='KeyF'||e.code==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){EYE.atkHold=1;eyeShoot()}}},true);
+addEventListener('keydown',e=>{if(EYE.on&&(e.code==='ShiftLeft'||e.code==='ShiftRight'||e.code==='KeyX')&&!e.repeat)eyDash()},true);
 addEventListener('keyup',e=>{if(EYE.on&&(e.code==='KeyF'||e.code==='Enter'))EYE.atkHold=0},true);
 const eySub=t=>{$('eysub').textContent=t};
 {const st=document.createElement('style');st.textContent='@keyframes eyslam{0%{transform:scale(3.2) rotate(-6deg);opacity:0;filter:blur(8px)}14%{transform:scale(.92) rotate(1deg);opacity:1;filter:none}20%{transform:scale(1.06)}26%{transform:scale(1)}30%{transform:translateX(-6px)}32%{transform:translateX(6px)}34%{transform:none}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}.eyslam{animation:eyslam 2.6s ease-out forwards}';document.head.appendChild(st)}
@@ -4138,25 +4141,26 @@ function efkHit(t,f0,f1,dur,v,ty,flt,fq){const s=ac.createBufferSource();s.buffe
 function efkOsc(t,f,dur,v,ty,cut0,cut1,q,det){const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type=ty;o.frequency.value=f;if(det)o.detune.value=det;b.type='lowpass';b.Q.value=q||1;b.frequency.setValueAtTime(cut0,t);b.frequency.exponentialRampToValueAtTime(Math.max(60,cut1),t+dur*.8);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.setValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(b);b.connect(g);g.connect(EFK.g||out);o.start(t);o.stop(t+dur+.03)}
 const mf=n=>440*Math.pow(2,(n-69)/12);
-function efkStep(t,s){const q=60/104/4,st=s%32,bar=(s>>4)%4,L=EFK.lvl;
-  // davul
+// Melodi: "Dağ Kralının Salonunda" (Edvard Grieg, 1875 — telifsiz, herkesin bildiği klasik) · funk düzenlemesi
+const EMK=[59,61,62,64,66,62,66,0, 65,61,65,0,64,60,64,0, 59,61,62,64,66,62,66,71, 69,66,62,66,69,0,0,0];
+function efkStep(t,s){const q=60/EFK.bpm/4,st=s%32,e8=(s>>1)%32,half=(s>>6)%2,L=EFK.lvl,bar=(s>>4)%4,up=half?7:0;
   const K='x.....x...x.....x..x..x...x..x..';if(K[st]==='x'){EFK.kt=t;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);g.gain.setValueAtTime(.95,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.34)}
-  if(st%8===4){efkHit(t,0,0,.18,.5,'bandpass',1900,.9);efkOsc(t,185,.1,.18,'triangle',3000,800)}
+  if(st%8===4){efkHit(t,0,0,.18,.5,'bandpass',1900,.9);efkOsc(t,185,.1,.18,'triangle',3000,800);EFK.st=t}
   if(st===7||st===15||st===23||st===30)efkHit(t,0,0,.06,.12,'bandpass',2100,1);
   if(st===14||st===30)efkHit(t,0,0,.22,.13,'highpass',7000);else efkHit(t,0,0,.03,st%2?.11:.06,'highpass',8500);
-  // slap bas (Mi minör dorian)
-  const BS=[40,0,52,0,40,40,0,43,0,45,0,47,0,50,48,47, 40,0,52,40,0,40,43,0,45,0,52,0,50,0,47,45],PR=[0,0,5,3][bar];const bn=BS[st];
-  if(bn){const pop=bn>=50;efkOsc(t,mf(bn+PR),pop?q*.9:q*1.6,pop?.32:.42,'sawtooth',pop?3200:2200,pop?500:240,6)}
-  // clav "wah" akorlar
-  const CH=[[64,67,71,74,78],[69,73,76,79],[64,67,71,74],[67,71,74,77]][bar];
-  if([2,6,9,13,18,22,25,29].includes(st)){CH.forEach(n=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type='square';o.frequency.value=mf(n-12+(bar==1?-7+12:0)*0);b.type='bandpass';b.Q.value=7;b.frequency.setValueAtTime(500,t);b.frequency.exponentialRampToValueAtTime(2600,t+.09);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(b);b.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.14)})}
-  // nefesli vuruşlar (her 2 ölçüde)
-  if(st===0&&(s>>5)%2===1){[71,74,76].forEach((n,k)=>{efkOsc(t,mf(n),q*1.2,.07,'sawtooth',600,2400,1,-8);efkOsc(t,mf(n),q*1.2,.07,'sawtooth',600,2400,1,8)})}
-  if(st===3&&(s>>5)%2===1)[74,78,79].forEach(n=>{efkOsc(t,mf(n),q*2.5,.06,'sawtooth',800,2600,1,-6);efkOsc(t,mf(n),q*2.5,.06,'sawtooth',800,2600,1,6)});
-  // savaş 2. evre: synth melodisi
-  if(L>1){const ML=[76,0,79,0,81,79,76,0,74,0,76,0,0,71,74,0, 76,0,79,0,83,81,79,76,0,74,0,79,0,76,0,0];const mn2=ML[st];if(mn2)efkOsc(t,mf(mn2),q*1.4,.09,'square',2800,900,2)}}
-function efkPlay(on){if(!ac)return;if(on===EFK.on)return;EFK.on=on;if(on){if(typeof mus!=='undefined'&&mus){EFK.prev=mus.i;music(-1)}EFK.g=ac.createGain();EFK.g.gain.value=.5;EFK.g.connect(out);EFK.s=0;EFK.next=ac.currentTime+.08;
-  EFK.id=setInterval(()=>{while(EFK.next<ac.currentTime+.15){efkStep(EFK.next,EFK.s);EFK.next+=60/104/4;EFK.s++}},25)}
+  // slap bas: Si minör
+  const RT=[47,49,47,54][bar]+up,BP=[0,0,12,0,0,0,7,0,0,0,12,0,10,0,7,5];const bo=BP[s%16];
+  if(s%16!==1&&s%16!==3&&s%16!==5&&s%16!==9&&s%16!==11){const pop=bo>=10;efkOsc(t,mf(RT+bo),pop?q*.9:q*1.5,pop?.3:.42,'sawtooth',pop?3200:2200,pop?500:240,6)}
+  // clav wah
+  const CH=[[59,62,66],[61,65,68],[59,62,66],[62,66,69]][bar];if([2,6,10,13].includes(s%16))CH.forEach(n=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type='square';o.frequency.value=mf(n+up);b.type='bandpass';b.Q.value=7;b.frequency.setValueAtTime(500,t);b.frequency.exponentialRampToValueAtTime(2600,t+.09);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(b);b.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.14)});
+  // melodi (sekizlik), 2. evrede bir oktav yukarıda ikinci ses
+  if(s%2===0){const n=EMK[e8];if(n){const dur=EMK[(e8+1)%32]===0?q*3.6:q*1.7;efkOsc(t,mf(n+up+12),dur,.1,'square',3200,1100,2);efkOsc(t,mf(n+up),dur,.07,'sawtooth',2200,800,1,7);if(L>1)efkOsc(t,mf(n+up+24),dur,.05,'triangle',5000,2000,1)}}
+  // nefesli vuruş
+  if(st===0&&bar===3)[66,69,74].forEach(n=>{efkOsc(t,mf(n+up),q*2,.06,'sawtooth',800,2600,1,-6);efkOsc(t,mf(n+up),q*2,.06,'sawtooth',800,2600,1,6)});
+  // ünlü hızlanma: her döngüde biraz hızlanır (2. evrede daha çok)
+  if(s%64===63)EFK.bpm=Math.min(L>1?168:132,EFK.bpm+(L>1?8:4))}
+function efkPlay(on){if(!ac)return;if(on===EFK.on)return;EFK.on=on;if(on){if(typeof mus!=='undefined'&&mus){EFK.prev=mus.i;music(-1)}EFK.bpm=112;EFK.g=ac.createGain();EFK.g.gain.value=.5;EFK.g.connect(out);EFK.s=0;EFK.next=ac.currentTime+.08;
+  EFK.id=setInterval(()=>{while(EFK.next<ac.currentTime+.15){efkStep(EFK.next,EFK.s);EFK.next+=60/EFK.bpm/4;EFK.s++}},25)}
  else{clearInterval(EFK.id);const g=EFK.g;g.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>g.disconnect(),900)}}
 // ürkütücü tren sesi
 function eyeHum(on){if(!ac)return;if(on&&!EYE.hum){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=48;o2.type='sine';o2.frequency.value=97;const b=ac.createBiquadFilter();b.type='lowpass';b.frequency.value=260;g.gain.value=.12;o.connect(b);o2.connect(b);b.connect(g);g.connect(out);o.start();o2.start();EYE.hum={o,o2,g}}
@@ -4164,14 +4168,15 @@ function eyeHum(on){if(!ac)return;if(on&&!EYE.hum){const o=ac.createOscillator()
 function eyeStart(){if(DR.on){say('🚗 Önce arabadan in (C)!');return}eyeBuild();carMenu(false);$('cb').style.display='none';$('ab').style.display='none';
   EYE.on=true;EYE.g.visible=true;TWN.visible=false;EYE.fog=[S.fog.near,S.fog.far];EYE.ph='board';EYE.it=EYE.wt=0;eyBars(1);setTimeout(()=>eyTitle('GECE EKSPRESİ','🚆 son sefer… sakın gözlerine bakma','#c4b5fd'),400);EYE.t=0;EYE.y=0;EYE.vy=0;EYE.hp=5;EYE.bhp=EYE.bmax;EYE.hits=0;EYE.won=false;EYE.lvl=1;EFK.lvl=1;
   EYE.door.position.z=0;EYE.door.visible=true;EYE.men.forEach(m=>{m.b.g.position.set(m.x,m.sit?-.35:0,m.z);m.b.g.visible=true;m.walk=false});EYE.boss.visible=true;EYE.boss.scale.set(1,1,1);
-  P.x=0;P.z=GTZ+10.5;P.y=0;yaw=0;pitch=0;S.background.set(0x05030a);S.fog.color.set(0x05030a);S.fog.near=6;S.fog.far=40;$('eyeui').style.display='block';$('hud').style.visibility='hidden';$('eyatk').style.display='none';$('eyboss').style.display='none';$('eyhp').style.display='none';
+  P.x=0;P.z=GTZ+10.5;P.y=0;yaw=0;pitch=0;S.background.set(0x05030a);S.fog.color.set(0x05030a);S.fog.near=6;S.fog.far=40;$('eyeui').style.display='block';$('hud').style.visibility='hidden';$('eyatk').style.display='none';$('eydash').style.display='none';$('eyboss').style.display='none';$('eyhp').style.display='none';
   fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;eyeHum(true);say('🚆 Gece Ekspresi kalkıyor… Bir dakika… bu yolcular neden sana bakıyor? 👀');eySub('')}
-function eyeEnd(won){EYE.on=false;EYE.g.visible=false;TWN.visible=true;efkPlay(false);eyeHum(false);$('eyeui').style.display='none';$('eyvig').style.opacity=0;$('hud').style.visibility='';eyBars(0);EYE.orbs.forEach(o=>EYE.g.remove(o.m));EYE.orbs=[];EYE.atk.forEach(a=>a.m&&EYE.g.remove(a.m));EYE.atk=[];EYE.parts.forEach(p=>EYE.g.remove(p.m));EYE.parts=[];
+function eyeEnd(won){EYE.on=false;if(EYE.hand)EYE.hand.visible=false;EYE.by=0;EYE.dash=0;cam.fov=75;cam.updateProjectionMatrix();$('eyspd').style.opacity=0;$('eycombo').style.opacity=0;EYE.g.visible=false;TWN.visible=true;efkPlay(false);eyeHum(false);$('eyeui').style.display='none';$('eyvig').style.opacity=0;$('hud').style.visibility='';eyBars(0);EYE.orbs.forEach(o=>EYE.g.remove(o.m));EYE.orbs=[];EYE.atk.forEach(a=>a.m&&EYE.g.remove(a.m));EYE.atk=[];EYE.parts.forEach(p=>EYE.g.remove(p.m));EYE.parts=[];
   S.fog.near=EYE.fog[0];S.fog.far=EYE.fog[1];if(EFK.prev!==undefined){music(EFK.prev);EFK.prev=undefined}
   P.x=-107.5;P.z=TZ-27;P.y=0;P.vy=0;P.g=TPL;yaw=-Math.PI/2;pitch=0;fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;
   if(won){TS.m+=150;tsave();say('🏆 Göz Kral\'ı yendin! Hile ustası oldun! +150 💵')}else say('🏙️ Tuşkent\'e döndün. Gece Ekspresi seni tekrar bekliyor… 👀');ui()}
-function eyeShoot(){if(!EYE.on||EYE.ph!=='fight'||EYE.scd>0)return;EYE.scd=.22;EYE.hits++;const big=EYE.hits%10===0;const m=new THREE.Mesh(new THREE.SphereGeometry(big?.9:.35,12,10),new THREE.MeshBasicMaterial({color:big?0xfacc15:0x22d3ee}));
+function eyeShoot(){if(!EYE.on||EYE.ph!=='fight'||EYE.scd>0)return;EYE.scd=.22;EYE.hits++;EYE.punch=1;EYE.hside=-(EYE.hside||1);const big=EYE.hits%10===0;if(big){EYE.fovk=1}const m=new THREE.Mesh(new THREE.SphereGeometry(big?.9:.35,12,10),new THREE.MeshBasicMaterial({color:big?0xfacc15:0x22d3ee}));
   m.position.set(P.x-Math.sin(yaw)*.8+Math.cos(yaw)*.4,P.y+1.4,P.z-GTZ-Math.cos(yaw)*.8-Math.sin(yaw)*.4);EYE.g.add(m);EYE.orbs.push({m,d:big?25:6,big,l:3});if(ac){tick(big?660:880+Math.random()*200,'square',.08,.05);if(big)tick(330,'sawtooth',.25,.06)}}
+function eyDash(){if(!EYE.on||EYE.ph!=='fight'||(EYE.dcd||0)>0)return;EYE.dcd=.9;EYE.dash=.28;EYE.inv=Math.max(EYE.inv,.4);const f=Math.max(-1,Math.min(1,(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-J.y)),s2=Math.max(-1,Math.min(1,(K.KeyD?1:0)-(K.KeyA?1:0)+J.x));let dx=-Math.sin(yaw)*f+Math.cos(yaw)*s2,dz=-Math.cos(yaw)*f-Math.sin(yaw)*s2;if(Math.hypot(dx,dz)<.1){dx=Math.cos(yaw);dz=-Math.sin(yaw)}const l=Math.hypot(dx,dz);EYE.ddx=dx/l;EYE.ddz=dz/l;if(ac)efkHit(ac.currentTime,0,0,.25,.25,'bandpass',1200,.6)}
 function eyPart(x,y,z,c,n,sp){for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.18),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);EYE.g.add(m);EYE.parts.push({m,vx:(Math.random()-.5)*sp,vy:Math.random()*sp*.8,vz:(Math.random()-.5)*sp,l:.8+Math.random()*.6})}}
 function eyHurt(){if(EYE.inv>0||EYE.ph!=='fight')return;EYE.hp--;EYE.inv=1.1;EYE.shk=.4;$('eyvig').style.opacity=.9;setTimeout(()=>{if(EYE.ph!=='p2cut')$('eyvig').style.opacity=0},350);$('eyflash').style.background='#f43f5e';$('eyflash').style.opacity=.5;if(ac){tick(140,'sawtooth',.3,.08)}
   if(EYE.hp<=0){EYE.ph='down';EYE.t=0;eySub('💫 Bayıldın… ama pes etmek yok!')}}
@@ -4216,37 +4221,45 @@ function eyeUpd(dt){const t=performance.now()/1000,az=EYE.az;EYE.t+=dt;if(fdIn>0
   if(ph==='intro'){fl.style.opacity=Math.max(0,1-EYE.t);const c=EYE.t,o=c*.7;cam.position.set(Math.sin(o)*16,3+c*.8,GTZ+az-6+Math.cos(o)*16);cam.lookAt(EYE.boss.position.x,EYE.boss.position.y,GTZ+EYE.boss.position.z);
     if(c>2.2&&!EYE.it){EYE.it=1;eyTitle('GÖZ KRAL','👁️ Hile Bölümü\'nün sahibi','#fb7185');fl.style.background='#fff';fl.style.opacity=.8}if(Math.random()<.04){fl.style.background='#e0e7ff';fl.style.opacity=.5}
     if(c>3.3)eySub('🎶 Savaş başlasın!');if(c>1.4)efkPlay(true);
-    if(c>5){EYE.ph='fight';EYE.t=0;EYE.it=0;eyBars(0);eySub('');$('eyatk').style.display='block';$('eyboss').style.display='block';$('eyhp').style.display='block';EYE.acd=2;say('⚡ F veya SALDIR ile ışık topu at! Lazerden kaç, halkadan ZIPLA! 🕺')}}
+    if(c>5){EYE.ph='fight';EYE.t=0;EYE.it=0;eyBars(0);eySub('');$('eyatk').style.display='block';$('eydash').style.display='block';$('eyboss').style.display='block';$('eyhp').style.display='block';EYE.acd=2;say('⚡ F veya SALDIR ile ışık topu at! Lazerden kaç, halkadan ZIPLA! 🕺')}}
   // boss & savaş
   if(ph==='intro'||ph==='fight'||ph==='down'||ph==='win'||ph==='p2cut'){const B=EYE.boss,p2=EYE.bhp<EYE.bmax/2;
     if(ph==='intro'){B.position.set(0,Math.min(4.5,-6+EYE.t*4.2),az-8);B.rotation.y=EYE.t*2}else if(ph==='p2cut'){B.rotation.y+=dt*12;B.scale.setScalar(1+Math.sin(EYE.t*20)*.06+Math.min(.35,EYE.t*.25))}
-    if(ph!=='win'&&ph!=='intro'&&ph!=='p2cut'){B.rotation.y*=.9;B.position.set(Math.sin(t*(p2?.55:.35))*9,4.5+Math.sin(t*1.6)*.7,az-4+Math.cos(t*(p2?.42:.28))*7);EYE.be.lookAt(new THREE.Vector3(lx,P.y+1.4,P.z));EYE.be.scale.y=(t%5)<.12?.15:1;}
+    if(ph!=='win'&&ph!=='intro'&&ph!=='p2cut'){if((EYE.bsp||0)>0){EYE.bsp-=dt;B.rotation.y+=dt*16}else B.rotation.y*=.9;B.position.set(Math.sin(t*(p2?.55:.35))*9,4.5+Math.sin(t*1.6)*.7+(EYE.by||0),az-4+Math.cos(t*(p2?.42:.28))*7);
+      EYE.bk=Math.max(0,(EYE.bk||0)-dt);const sq=EYE.bk*1.3,bs=p2?1.3:1;B.scale.set(bs*(1+sq*.5),bs*(1-sq*.6),bs*(1+sq*.5));EYE.be.lookAt(new THREE.Vector3(lx,P.y+1.4,P.z));EYE.be.scale.y=(t%5)<.12?.15:1;}
     EYE.tent.forEach((sg,i)=>sg.forEach((s,k)=>{s.rotation.x=Math.sin(t*2+i+k*.6)*.35;s.rotation.z=Math.cos(t*1.7+i*2+k*.5)*.35}));
     EYE.aura.material.opacity=p2?.18+Math.sin(t*6)*.08:0;const bp=ac&&EFK.kt?Math.exp(-Math.max(0,ac.currentTime-EFK.kt)*7):0;EYE.flm.color.setScalar(.65+bp*.6);EYE.rim.scale.setScalar(1+bp*.03);EYE.bl.intensity=1.2+bp*1.6;
     EYE.spots.forEach((c,i)=>{c.rotation.z=Math.sin(t*(.7+i*.13)+i)*.55;c.rotation.x=Math.cos(t*(.6+i*.11)+i*2)*.55;c.material.opacity=.08+bp*.12});EYE.cubes.forEach((c,i)=>{c.rotation.x+=dt*(.5+i%3*.3);c.rotation.y+=dt*.7;c.visible=Math.random()>.02});
     if(p2&&EFK.lvl===1&&ph==='fight'){EFK.lvl=2;EYE.ph='p2cut';EYE.t=0;eyBars(1);$('eyatk').style.display='none';EYE.atk.forEach(a=>{EYE.g.remove(a.m);if(a.e)EYE.g.remove(a.e)});EYE.atk=[];eyTitle('2. EVRE!','😡 Göz Kral çok sinirlendi!','#f43f5e');$('eyvig').style.opacity=1}
     $('eyhp').textContent='❤️'.repeat(Math.max(0,EYE.hp))+'🖤'.repeat(5-Math.max(0,EYE.hp));$('eybhp').style.width=Math.max(0,EYE.bhp/EYE.bmax*100)+'%'}
+  {const fp=ph==='fight'&&!AV.tp;if(EYE.hand){EYE.hand.visible=fp;EYE.punch=Math.max(0,(EYE.punch||0)-dt*7);const pu=EYE.punch;EYE.hand.position.set(.42*(EYE.hside||1)+Math.sin(P.run*1.2)*.03,-.38+Math.abs(Math.cos(P.run*1.2))*.03+pu*.08,-.75-pu*.35);EYE.hand.rotation.x=-pu*.3;EYE.hgl.scale.setScalar(.35+pu*.55+Math.sin(t*10)*.05)}
+   EYE.ct=(EYE.ct||0)-dt;if(EYE.ct<=0&&EYE.combo){EYE.combo=0;$('eycombo').style.opacity=0}EYE.dcd=(EYE.dcd||0)-dt;
+   if(EYE.dash>0){EYE.dash-=dt;P.x+=EYE.ddx*24*dt;P.z+=EYE.ddz*24*dt;lx=P.x;lz=P.z-GTZ;const dd=Math.hypot(lx,lz-az);if(dd>25){lx=lx/dd*25;lz=az+(lz-az)/dd*25;P.x=lx;P.z=GTZ+lz}if(Math.random()<.7)eyPart(lx,P.y+1,lz,0xf9a8d4,2,2)}
+   $('eyspd').style.opacity=EYE.dash>0?.9:Math.max(0,(+$('eyspd').style.opacity||0)-dt*4);EYE.fovk=Math.max(0,(EYE.fovk||0)-dt*2.5);const tf=75+(EYE.dash>0?14:0)+EYE.fovk*10;if(Math.abs(cam.fov-tf)>.1){cam.fov+=(tf-cam.fov)*Math.min(1,dt*12);cam.updateProjectionMatrix()}}
   if(ph==='fight'){let sh=EYE.shk>0?(Math.random()-.5)*EYE.shk*.6:0;EYE.shk-=dt;cam.position.set(lx+sh,P.y+1.7+sh,P.z);
     if(EYE.atkHold&&EYE.scd<=0)eyeShoot();
     const B=EYE.boss.position,p2=EYE.bhp<EYE.bmax/2;EYE.acd-=dt;
     if(EYE.acd<=0){const r=Math.random();EYE.acd=p2?1.6:2.6;
-      if(r<.4){const tg=new THREE.Vector3(lx,.9,lz);const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1,6),new THREE.MeshBasicMaterial({color:0xff2244,transparent:true,opacity:.5}));EYE.g.add(m);EYE.atk.push({k:'las',m,tg,t:0});eySub('🔴 LAZER!')}
+      if(r<.4){const tg=new THREE.Vector3(lx,.9,lz);const m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1,6),new THREE.MeshBasicMaterial({color:0xff2244,transparent:true,opacity:.5}));EYE.g.add(m);EYE.atk.push({k:'las',m,tg,t:0});eySub('🔴 LAZER!');EYE.bk=0}
       else if(r<.72){for(let i=0;i<(p2?7:5);i++){const a=Math.random()*Math.PI*2,rr=Math.random()*5;const x=lx+Math.cos(a)*rr,z=lz+Math.sin(a)*rr;const mk=new THREE.Mesh(new THREE.RingGeometry(1.2,1.6,20),new THREE.MeshBasicMaterial({color:0xff2244,side:THREE.DoubleSide,transparent:true,opacity:.7}));mk.rotation.x=-Math.PI/2;mk.position.set(x,.05,z);EYE.g.add(mk);
-          const e=EYE.eyeHead(.6,0xdc2626);e.position.set(x,16+i,z);EYE.g.add(e);EYE.atk.push({k:'rain',m:mk,e,x,z,t:-i*.12})}eySub('👁️ Göz yağmuru!')}
-      else{const m=new THREE.Mesh(new THREE.TorusGeometry(1,.18,6,48),new THREE.MeshBasicMaterial({color:0xe879f9}));m.rotation.x=Math.PI/2;m.position.set(B.x,.3,B.z);EYE.g.add(m);EYE.atk.push({k:'ring',m,x:B.x,z:B.z,r:1});eySub('🟣 Halka geliyor: ZIPLA!')}
+          const e=EYE.eyeHead(.6,0xdc2626);e.position.set(x,16+i,z);EYE.g.add(e);EYE.atk.push({k:'rain',m:mk,e,x,z,t:-i*.12-.4})}EYE.bsp=.7;eySub('👁️ Göz yağmuru!')}
+      else{EYE.atk.push({k:'slam',t:0});eySub('🟣 Göz Kral zıplıyor… HALKA gelecek: ZIPLA!')}
       setTimeout(()=>{if(EYE.ph==='fight')eySub('')},1300)}
-    EYE.atk=EYE.atk.filter(a=>{a.t+=dt;
-      if(a.k==='las'){const E=EYE.boss.position.clone();E.z-=0;const dir=a.tg.clone().sub(E);const len=dir.length()*1.7;const mid=E.clone().add(dir.clone().normalize().multiplyScalar(len/2));a.m.position.copy(mid);a.m.scale.set(a.t>1?8:1,len,a.t>1?8:1);a.m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+    EYE.na=[];EYE.atk=EYE.atk.filter(a=>{a.t+=dt;
+      if(a.k==='slam'){const c=a.t;EYE.by=c<.55?Math.sin(c/.55*Math.PI/2)*4:c<.75?4-(c-.55)/.2*7.6:Math.min(0,-3.6+(c-.75)*6);
+        if(c>=.75&&!a.done){a.done=1;const B3=EYE.boss.position;const m=new THREE.Mesh(new THREE.TorusGeometry(1,.18,6,48),new THREE.MeshBasicMaterial({color:0xe879f9}));m.rotation.x=Math.PI/2;m.position.set(B3.x,.3,B3.z);EYE.g.add(m);EYE.na.push({k:'ring',m,x:B3.x,z:B3.z,r:1,t:0});EYE.shk=.5;eyPart(B3.x,.5,B3.z,0xe879f9,24,14);if(ac){efkHit(ac.currentTime,0,0,.6,.5,'lowpass',300);tick(55,'sine',.5,.2)}}
+        if(c>1.4){EYE.by=0;return false}return true}
+      if(a.k==='las'){const pu=EYE.be.children[2];pu.scale.setScalar(a.t<1?1+a.t*1.4:.5);if(a.t<1)EYE.boss.position.z-=a.t*.6;const E=EYE.boss.position.clone();E.z-=0;const dir=a.tg.clone().sub(E);const len=dir.length()*1.7;const mid=E.clone().add(dir.clone().normalize().multiplyScalar(len/2));a.m.position.copy(mid);a.m.scale.set(a.t>1?8:1,len,a.t>1?8:1);a.m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
         if(a.t<1){a.tg.lerp(new THREE.Vector3(lx,.9,lz),dt*1.5);a.m.material.opacity=.25+Math.sin(a.t*30)*.15}else{a.m.material.opacity=.9;if(!a.snd){a.snd=1;if(ac)efkHit(ac.currentTime,0,0,.4,.25,'lowpass',900)}
           const Pp=new THREE.Vector3(lx,P.y+.9,lz),d=dir.clone().normalize(),w=Pp.clone().sub(E),pr=Math.max(0,w.dot(d)),cl=E.clone().add(d.multiplyScalar(pr));if(cl.distanceTo(Pp)<.9)eyHurt()}
-        if(a.t>1.45){EYE.g.remove(a.m);return false}return true}
+        if(a.t>1.45){EYE.g.remove(a.m);EYE.be.children[2].scale.setScalar(1);return false}return true}
       if(a.k==='rain'){if(a.t>0){a.e.position.y=Math.max(.6,16-a.t*a.t*9);a.e.rotation.x+=dt*8;if(a.e.position.y<=.6){if(Math.hypot(lx-a.x,lz-a.z)<1.7&&P.y<1.4)eyHurt();eyPart(a.x,.6,a.z,0xffffff,10,7);if(ac)tick(200,'triangle',.1,.05);EYE.g.remove(a.e);EYE.g.remove(a.m);return false}}return true}
       if(a.k==='ring'){a.r+=dt*(p2?11:8.5);a.m.scale.set(a.r,a.r,1);const d=Math.hypot(lx-a.x,lz-a.z);if(Math.abs(d-a.r)<.55&&P.y<.7)eyHurt();if(a.r>30){EYE.g.remove(a.m);return false}return true}
-      return true});
+      return true}).concat(EYE.na);
     EYE.orbs=EYE.orbs.filter(o=>{o.l-=dt;const B2=EYE.boss.position,v=B2.clone().sub(o.m.position);const d=v.length();o.m.position.add(v.normalize().multiplyScalar(Math.min(d,30*dt)));
       if(EYE.ph==='fight'&&Math.random()<.6)eyPart(o.m.position.x,o.m.position.y,o.m.position.z,o.big?0xfde047:0x67e8f9,1,1);
-      if(d<3.3){EYE.bhp-=o.d;eyNum(o.m.position.x,o.m.position.y+1,o.m.position.z,'-'+o.d,o.big?'#fde047':'#67e8f9');eyPart(o.m.position.x,o.m.position.y,o.m.position.z,o.big?0xfacc15:0x22d3ee,o.big?24:8,o.big?12:6);EYE.be.children[0].material.color.set(0xfca5a5);setTimeout(()=>EYE.be.children[0].material.color.set(0xfafafa),90);if(o.big){EYE.shk=.3;say('💥 SÜPER ATIŞ! -25')}EYE.g.remove(o.m);
-        if(EYE.bhp<=0&&EYE.ph==='fight'){EYE.ph='win';EYE.t=0;eyBars(1);$('eyatk').style.display='none';eySub('💥 GÖZ KRAL YENİLDİ! 💥');EYE.atk.forEach(a=>{EYE.g.remove(a.m);if(a.e)EYE.g.remove(a.e)});EYE.atk=[];if(ac)[0,4,7,12,16,19,24].forEach((k,j)=>setTimeout(()=>tick(392*Math.pow(2,k/12),'square',.25,.07),j*110))}return false}
+      if(d<3.3){EYE.bhp-=o.d;EYE.combo=(EYE.ct>0?EYE.combo||0:0)+1;EYE.ct=1.6;EYE.bk=.22;if(EYE.combo>=3){const c=$('eycombo');c.textContent='COMBO x'+EYE.combo+'!';c.style.opacity=1;c.style.transform='scale(1.35) rotate(-6deg)';setTimeout(()=>c.style.transform='scale(1)',90)}eyNum(o.m.position.x,o.m.position.y+1,o.m.position.z,'-'+o.d,o.big?'#fde047':'#67e8f9');eyPart(o.m.position.x,o.m.position.y,o.m.position.z,o.big?0xfacc15:0x22d3ee,o.big?24:8,o.big?12:6);EYE.be.children[0].material.color.set(0xfca5a5);setTimeout(()=>EYE.be.children[0].material.color.set(0xfafafa),90);if(o.big){EYE.shk=.3;say('💥 SÜPER ATIŞ! -25')}EYE.g.remove(o.m);
+        if(EYE.bhp<=0&&EYE.ph==='fight'){EYE.ph='win';EYE.t=0;eyBars(1);$('eyatk').style.display='none';$('eydash').style.display='none';eySub('💥 GÖZ KRAL YENİLDİ! 💥');EYE.atk.forEach(a=>{EYE.g.remove(a.m);if(a.e)EYE.g.remove(a.e)});EYE.atk=[];if(ac)[0,4,7,12,16,19,24].forEach((k,j)=>setTimeout(()=>tick(392*Math.pow(2,k/12),'square',.25,.07),j*110))}return false}
       if(o.l<=0){EYE.g.remove(o.m);return false}return true})}
   if(ph==='p2cut'){const B=EYE.boss.position;const c=EYE.t;cam.position.set(lx+(Math.random()-.5)*.25,P.y+1.7+(Math.random()-.5)*.25,P.z);cam.lookAt(B.x,B.y,GTZ+B.z);$('eyvig').style.opacity=.6+Math.sin(c*14)*.3;
     if(Math.random()<.15)eyPart(B.x,B.y,B.z,0xa855f7,3,14);if(c>2.8){EYE.ph='fight';EYE.t=0;eyBars(0);$('eyatk').style.display='block';$('eyvig').style.opacity=0;EYE.acd=1;EYE.boss.scale.setScalar(1.3);const d=Math.atan2(-(B.x-lx),-(B.z-lz));yaw=d;pitch=.1;say('⚡ Son hamle! Müzik coştu, sen de coş! 🕺')}}
