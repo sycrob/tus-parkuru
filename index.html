@@ -3197,7 +3197,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-19-2045';
+const VER='2026-12-19-2100';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -4173,14 +4173,27 @@ const UFC=[[62,65,69,72,76],[59,64,65,69],[62,65,69,70],[61,64,67,71]],UFR=[38,4
 const UFM1=[81,0,77,0,76,74,0,72, 74,0,0,76,77,0,79,0, 81,0,79,77,0,74,0,77, 76,0,73,0,76,0,0,0];
 const UFM2=[81,0,77,0,76,74,0,72, 74,0,0,76,77,0,79,0, 84,0,81,0,79,77,0,81, 79,76,0,73,69,0,0,0];
 const UFB=[0,-1,0,-1,0,12,-1,10, -1,7,-1,0,-1,3,-1,5];
-function efkStep(t,s){if(EFK.song==='mk')return efkStepMK(t,s);const q=60/EFK.bpm/4,st=s%16,bar=(s>>4)%4,L=EFK.lvl,sw=s%2?q*.17:0;t+=sw;
-  // davul: yumuşak ama oturaklı
-  const K=L>1?'x..x..x...x..x..':'x.....x...x.....';if(K[st]==='x'){EFK.kt=t;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.42)}
-  if(st===4||st===12){efkHit(t,0,0,.32,.36,'bandpass',1500,.7);efkOsc(t,170,.12,.14,'triangle',2500,700);if(EFK.dl)efkHit(t,0,0,.3,.18,'bandpass',1500,.7)}
-  if(st===7||st===15)efkHit(t,0,0,.05,.07,'bandpass',2000,1);
-  efkHit(t,0,0,st===14?.25:.035,st%4===2?.09:.045,'highpass',st===14?6500:9000);if(s%2)efkHit(t,0,0,.06,.035,'bandpass',6000,2);
-  // bas
-  const r=UFR[bar],bo=UFB[st];if(bo>=0)ufBass(t,r+bo,bo===12?q*1.1:q*2.2,.5,bo===12?r:0);
+function uf808(t,n,dur,v,from){const o=ac.createOscillator(),sh=ac.createWaveShaper(),g=ac.createGain();o.type='sine';const f=mf(n);
+  if(from){o.frequency.setValueAtTime(mf(from),t);o.frequency.exponentialRampToValueAtTime(f,t+.12)}else{o.frequency.setValueAtTime(f*2.2,t);o.frequency.exponentialRampToValueAtTime(f,t+.04)}
+  if(!EFK.cv){EFK.cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;EFK.cv[i]=Math.tanh(x*2.4)}}sh.curve=EFK.cv;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.setValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(sh);sh.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+dur+.05)}
+function ufBell808(t,n,dur,v){[[1,'square'],[1.48,'square']].forEach(([m,ty])=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type=ty;o.frequency.value=mf(n)*m;b.type='bandpass';b.frequency.value=mf(n)*1.4;b.Q.value=2.5;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(v*.3,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(b);b.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+dur+.03)})}
+// Brezilya funk / phonk ritmi (tamborzão) — 2 ölçülük kalıp
+const UFK='x..x..x.x..x..x.x..x..x...x.x...',UFS='....x.......x.......x..x....x.x.',UFT='..x....x..x..x....x....x..x..x..',UFBL=[0,12,0,7,0,12,0,10,0,12,0,7,3,5,7,12];
+function efkStep(t,s){if(EFK.song==='mk')return efkStepMK(t,s);const q=60/EFK.bpm/4,st=s%16,s32=s%32,bar=(s>>4)%4,L=EFK.lvl,sw=s%2?q*.07:0;t+=sw;
+  // kick
+  if(UFK[s32]==='x'){EFK.kt=t;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(45,t+.09);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.24)}
+  // el çırpma + trampet
+  if(UFS[s32]==='x'){[0,.012,.024].forEach(d=>efkHit(t+d,0,0,.09,.22,'bandpass',1300,1.2));efkHit(t,0,0,.22,.16,'bandpass',2200,.6);if(EFK.dl)efkHit(t,0,0,.15,.12,'bandpass',1300,1)}
+  // tamborzão tom
+  if(UFT[s32]==='x'){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(130,t+.12);g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.18)}
+  // hi-hat: 8'lik, ölçü sonunda hızlı dönüş (roll)
+  if(s%2===0)efkHit(t,0,0,.035,.07,'highpass',9000);
+  if(bar===3&&st>=12){efkHit(t,0,0,.025,.06,'highpass',9500);efkHit(t+q/3,0,0,.025,.05,'highpass',9500);efkHit(t+q*2/3,0,0,.025,.05,'highpass',9500)}
+  // 808 bas (kayarak)
+  const r=UFR[bar];if(UFK[s32]==='x'){const n=r+(st===0?0:UFBL[st]>7?12:0);uf808(t,n,st===0||st===8?q*3.2:q*2,.55,st===0&&bar?UFR[(bar+3)%4]:0)}
+  // inek zili (phonk) — kendi ritmimiz
+  if(L>1||bar>=2){const CB=[1,0,1,1,0,1,0,1,1,0,1,0,1,1,0,0],CN=[0,7,12,7,10,12,7,3];if(CB[st])ufBell808(t,r+36+CN[(st+bar)%8]%12,.12,.06)}
   // elektrik piyano (Rhodes gibi) senkoplu akorlar
   if(st===0)ufPad(t,UFC[bar].slice(0,3).map(n=>n-12),q*16,.025);
   if([3,6,11,14].includes(st))ufKeys(t,UFC[bar],q*(st===6?3:1.6),.045);
@@ -4189,8 +4202,8 @@ function efkStep(t,s){if(EFK.song==='mk')return efkStepMK(t,s);const q=60/EFK.bp
   // 2. evre: funk gitar "çık" vuruşları + nefesli
   if(L>1){if([2,5,10,13].includes(st))UFC[bar].slice(1,4).forEach(n=>{const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain();o.type='square';o.frequency.value=mf(n);b.type='bandpass';b.Q.value=6;b.frequency.setValueAtTime(700,t);b.frequency.exponentialRampToValueAtTime(2400,t+.08);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(b);b.connect(g);g.connect(EFK.g);o.start(t);o.stop(t+.12)});
     if(st===0&&bar%2===1)UFC[bar].slice(2).forEach(n=>{efkOsc(t,mf(n),q*1.5,.05,'sawtooth',700,2400,1,-6);efkOsc(t,mf(n),q*1.5,.05,'sawtooth',700,2400,1,6)})}
-  if(s%64===63)EFK.bpm=Math.min(L>1?124:100,EFK.bpm+(L>1?6:2))}
-function efkPlay(on){if(!ac)return;if(on===EFK.on)return;EFK.on=on;if(on){if(typeof mus!=='undefined'&&mus){EFK.prev=mus.i;music(-1)}EFK.song=EFK.song||'uyku';EFK.bpm=EFK.song==='mk'?112:92;EFK.g=ac.createGain();EFK.g.gain.value=EFK.song==='mk'?.5:.36;{const d=ac.createDelay(1.5),fb=ac.createGain(),lp=ac.createBiquadFilter();d.delayTime.value=60/92*.75;fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=2600;d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(EFK.g);EFK.dl=d}EFK.g.connect(out);EFK.s=0;EFK.next=ac.currentTime+.08;
+  if(s%64===63)EFK.bpm=Math.min(L>1?148:132,EFK.bpm+(L>1?4:2))}
+function efkPlay(on){if(!ac)return;if(on===EFK.on)return;EFK.on=on;if(on){if(typeof mus!=='undefined'&&mus){EFK.prev=mus.i;music(-1)}EFK.song=EFK.song||'uyku';EFK.bpm=EFK.song==='mk'?112:126;EFK.g=ac.createGain();EFK.g.gain.value=EFK.song==='mk'?.5:.36;{const d=ac.createDelay(1.5),fb=ac.createGain(),lp=ac.createBiquadFilter();d.delayTime.value=60/126*.75;fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=2600;d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(EFK.g);EFK.dl=d}EFK.g.connect(out);EFK.s=0;EFK.next=ac.currentTime+.08;
   EFK.id=setInterval(()=>{while(EFK.next<ac.currentTime+.15){efkStep(EFK.next,EFK.s);EFK.next+=60/EFK.bpm/4;EFK.s++}},25)}
  else{clearInterval(EFK.id);EFK.dl=null;const g=EFK.g;g.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>g.disconnect(),900)}}
 // ürkütücü tren sesi
@@ -4261,7 +4274,7 @@ function eyeUpd(dt){const t=performance.now()/1000,az=EYE.az;EYE.t+=dt;if(fdIn>0
     EYE.tent.forEach((sg,i)=>sg.forEach((s,k)=>{s.rotation.x=Math.sin(t*2+i+k*.6)*.35;s.rotation.z=Math.cos(t*1.7+i*2+k*.5)*.35}));
     EYE.aura.material.opacity=p2?.18+Math.sin(t*6)*.08:0;const bp=ac&&EFK.kt?Math.exp(-Math.max(0,ac.currentTime-EFK.kt)*7):0;EYE.flm.color.setScalar(.65+bp*.6);EYE.rim.scale.setScalar(1+bp*.03);EYE.bl.intensity=1.2+bp*1.6;
     EYE.spots.forEach((c,i)=>{c.rotation.z=Math.sin(t*(.7+i*.13)+i)*.55;c.rotation.x=Math.cos(t*(.6+i*.11)+i*2)*.55;c.material.opacity=.08+bp*.12});EYE.cubes.forEach((c,i)=>{c.rotation.x+=dt*(.5+i%3*.3);c.rotation.y+=dt*.7;c.visible=Math.random()>.02});
-    if(p2&&EFK.lvl===1&&ph==='fight'){EFK.lvl=2;if(EFK.song!=='mk')EFK.bpm=Math.max(EFK.bpm,108);EYE.ph='p2cut';EYE.t=0;eyBars(1);$('eyatk').style.display='none';EYE.atk.forEach(a=>{EYE.g.remove(a.m);if(a.e)EYE.g.remove(a.e)});EYE.atk=[];eyTitle('2. EVRE!','😡 Göz Kral çok sinirlendi!','#f43f5e');$('eyvig').style.opacity=1}
+    if(p2&&EFK.lvl===1&&ph==='fight'){EFK.lvl=2;if(EFK.song!=='mk')EFK.bpm=Math.max(EFK.bpm,138);EYE.ph='p2cut';EYE.t=0;eyBars(1);$('eyatk').style.display='none';EYE.atk.forEach(a=>{EYE.g.remove(a.m);if(a.e)EYE.g.remove(a.e)});EYE.atk=[];eyTitle('2. EVRE!','😡 Göz Kral çok sinirlendi!','#f43f5e');$('eyvig').style.opacity=1}
     $('eyhp').textContent='❤️'.repeat(Math.max(0,EYE.hp))+'🖤'.repeat(5-Math.max(0,EYE.hp));$('eybhp').style.width=Math.max(0,EYE.bhp/EYE.bmax*100)+'%'}
   {const fp=ph==='fight'&&!AV.tp;if(EYE.hand){EYE.hand.visible=fp;EYE.punch=Math.max(0,(EYE.punch||0)-dt*7);const pu=EYE.punch;EYE.hand.position.set(.42*(EYE.hside||1)+Math.sin(P.run*1.2)*.03,-.38+Math.abs(Math.cos(P.run*1.2))*.03+pu*.08,-.75-pu*.35);EYE.hand.rotation.x=-pu*.3;EYE.hgl.scale.setScalar(.35+pu*.55+Math.sin(t*10)*.05)}
    EYE.ct=(EYE.ct||0)-dt;if(EYE.ct<=0&&EYE.combo){EYE.combo=0;$('eycombo').style.opacity=0}EYE.dcd=(EYE.dcd||0)-dt;

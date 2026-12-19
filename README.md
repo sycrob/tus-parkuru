@@ -53,3 +53,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Yeni: sinema girişleri (GECE EKSPRESİ / GÖZ KRAL / 2. EVRE / ZAFER), ritimle yanan disko ışıkları, hasar sayıları. İstasyon yolun kuzeyine taşındı, arabalar artık trenin içinden geçmiyor.
 - Savaş animasyonları: ışık saçan el, combo sayacı, 💨 KAÇ (Shift) atılması, Göz Kral'ın zıplayıp yere vurması, lazer öncesi göz bebeği büyümesi. Savaş müziği: "Dağ Kralının Salonunda" (Grieg, telifsiz) funk düzenlemesi, giderek hızlanır.
 - Savaş müziği artık tamamen orijinal "Uyku Funk'ı": yavaş sallantılı ritim, müzik kutusu melodisi, Rhodes piyano, kalın bas; 2. evrede hızlanır, funk gitar ve nefesliler eklenir.
+- Uyku Funk'ı yeni ritim: Brezilya funk / phonk (tamborzão davul, kayan 808 bas, inek zili), 126 BPM'den başlar.
