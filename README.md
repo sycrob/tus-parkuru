@@ -52,3 +52,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Göz Kral ile savaş: F / SALDIR ile ışık topu at, lazerden kaç, halkadan zıpla. Savaşta orijinal "Gece Yarısı Funk'ı" çalar. Kazanınca +150 💵.
 - Yeni: sinema girişleri (GECE EKSPRESİ / GÖZ KRAL / 2. EVRE / ZAFER), ritimle yanan disko ışıkları, hasar sayıları. İstasyon yolun kuzeyine taşındı, arabalar artık trenin içinden geçmiyor.
 - Savaş animasyonları: ışık saçan el, combo sayacı, 💨 KAÇ (Shift) atılması, Göz Kral'ın zıplayıp yere vurması, lazer öncesi göz bebeği büyümesi. Savaş müziği: "Dağ Kralının Salonunda" (Grieg, telifsiz) funk düzenlemesi, giderek hızlanır.
+- Savaş müziği artık tamamen orijinal "Uyku Funk'ı": yavaş sallantılı ritim, müzik kutusu melodisi, Rhodes piyano, kalın bas; 2. evrede hızlanır, funk gitar ve nefesliler eklenir.
