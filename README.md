@@ -69,3 +69,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 📚 Tuş Kütüphanesi ve 📕 Kırmızı Şeytan
 - Kasabanın güneybatısında kütüphane. En dipteki kürsüde parlayan 📕 Kırmızı Şeytan kitabı var.
 - Kitaba dokunup uçağa binersen uçak seni uçurup götürür. Dokunmadan binersen uçak yere çakılır ve Tuşkent'te kalırsın (herkes kurtulur).
+
+### 🏥 Hastane, dev olma ve ergen arkadaşlar
+- Kasabanın doğusunda Tuşkent Hastanesi: girince animasyon başlar (Dr. Şifa, röntgende hamam böceği, HIK!, böcek büyür, LÜLÜLÜLÜ, pencereden kaçar).
+- Dev Hamam Böceği Hakkı zıplayınca yakınındaysan sen de 8 saniyeliğine DEV olur ve zıplarsın.
+- Gece sahnesinde "Yapmayın!" dersen ergenler özür diler ve arkadaşın olur: gündüz basketbol sahasında takılırlar, F ile çağırınca 2 dakika peşinden gelirler.
