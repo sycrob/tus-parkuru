@@ -57,3 +57,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 🎬 Başlangıç animasyonu isteğe bağlı
 - Oyun açılınca "Animasyonu izlemek ister misin?" sorusu çıkar: ✅ İstiyorum / ❌ İstemiyorum.
+
+### 🏀 Basketbol sahası ve gece sahnesi
+- Tuşkent'in doğusunda basketbol sahası: Hus topu iki eli arasında V şeklinde sektiriyor (gündüz).
+- Geceleri (21:00–06:00) sokaklar bomboş, herkes evinde.
+- 20:00'den sonra sahada 3 ergen Burak'a zorbalık yapıyor. Yanlarına gidince dışarıdan çekilmiş bir animasyon başlar ve sen seçersin: "İyi iş çıkartıyorsunuz. Dövmeye devam edin." ya da "Yapmayın!". Doğru seçim Burak'ı kurtarır (+30 💵).
