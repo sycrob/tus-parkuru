@@ -63,7 +63,7 @@ const $=id=>document.getElementById(id),cv=$('c');
 const LET="QWERTYUIOPASDFGHJKLZXCVBNM";
 // ---------- SES ----------
 let ac=null,out=null,nb=null;
-const wake=()=>{$('h').style.display='none';if(typeof IN!=='undefined'&&!IN.done&&!IN.on)introStart();if(window.speechSynthesis&&!wake.su){wake.su=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();
+const wake=()=>{$('h').style.display='none';if(typeof IN!=='undefined'&&!IN.done&&!IN.on&&!IN.ask)introAsk();if(window.speechSynthesis&&!wake.su){wake.su=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();
   const c=ac.createDynamicsCompressor(),g=ac.createGain();g.gain.value=.9;out=c;c.connect(g);g.connect(ac.destination)}if(ac.state=='suspended')ac.resume()};
 function nz(t,f,q,dur,v,ty,d){const s=ac.createBufferSource();
   if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.3|0,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
@@ -2022,6 +2022,13 @@ function chtUpd(dt,tq){const cz=CHT.cz;
   if(ac&&cz>-30&&Math.random()<dt*1.4)tick(600+Math.random()*900,'square',.04,.022)}
 
 function walkAnim(b,on,dt){b.ph=(b.ph||0)+(on?dt*9:0);poseB(b,on?Math.sin(b.ph)*.7:0,dt)}
+function introAsk(){IN.ask=1;const d=document.createElement('div');d.id='iask';d.style.cssText='position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,5,25,.82);font-family:system-ui';
+  d.innerHTML='<div style="background:linear-gradient(160deg,#4c1d95,#1e1b4b);border:3px solid #a78bfa;border-radius:24px;padding:28px 26px;max-width:min(460px,88vw);text-align:center;color:#fff;box-shadow:0 10px 40px #000a">'
+  +'<div style="font-size:54px">🎬</div><div style="font-size:26px;font-weight:900;margin:8px 0 6px">Animasyonu izlemek ister misin?</div><div style="font-size:16px;opacity:.85;margin-bottom:22px">Oyunun başındaki hikâyeyi izleyebilir ya da hemen oynamaya başlayabilirsin.</div>'
+  +'<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><button id="iaY" style="width:auto;display:inline-block;margin:0;text-align:center;font-size:20px;font-weight:800;padding:14px 22px;border-radius:16px;border:0;background:#22c55e;color:#fff;min-width:150px">✅ İstiyorum</button><button id="iaN" style="width:auto;display:inline-block;margin:0;text-align:center;font-size:20px;font-weight:800;padding:14px 22px;border-radius:16px;border:0;background:#ef4444;color:#fff;min-width:150px">❌ İstemiyorum</button></div></div>';
+  document.body.appendChild(d);const ul=()=>{try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}};ul();setTimeout(ul,60);setTimeout(ul,300);['pointerdown','touchstart','mousedown'].forEach(v=>d.addEventListener(v,e=>e.stopPropagation()));
+  const go=w=>{d.remove();if(IN.done||IN.on)return;if(w)introStart();else{introEnd();if(ac)chime()}};
+  $('iaY').onclick=e=>{e.stopPropagation();go(1)};$('iaN').onclick=e=>{e.stopPropagation();go(0)}}
 function introStart(){IN.on=true;IN.t=0;IN.f={};IG.visible=true;IN.br=new Set();IN.cx=8;IN.cy=0;drawScr(0);
   PM.g.visible=true;PM.g.scale.setScalar(.8);PM.arms.forEach(a=>a.rotation.set(0,0,0));PM.legs.forEach(a=>a.rotation.set(0,0,0));PM.hd.rotation.set(0,0,0);
   S.background.set(0x4c2a6e);S.fog.color.set(0x4c2a6e);S.fog.near=30;S.fog.far=130;$('skp').style.display='block';$('fd').style.background='#000';$('fd').style.opacity=1;music(7);crowdSnd(true);['hud','js','jb'].forEach(i=>$(i).style.visibility='hidden')}
@@ -3197,7 +3204,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-19-2100';
+const VER='2026-12-20-1200';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);

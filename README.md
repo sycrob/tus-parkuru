@@ -54,3 +54,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Savaş animasyonları: ışık saçan el, combo sayacı, 💨 KAÇ (Shift) atılması, Göz Kral'ın zıplayıp yere vurması, lazer öncesi göz bebeği büyümesi. Savaş müziği: "Dağ Kralının Salonunda" (Grieg, telifsiz) funk düzenlemesi, giderek hızlanır.
 - Savaş müziği artık tamamen orijinal "Uyku Funk'ı": yavaş sallantılı ritim, müzik kutusu melodisi, Rhodes piyano, kalın bas; 2. evrede hızlanır, funk gitar ve nefesliler eklenir.
 - Uyku Funk'ı yeni ritim: Brezilya funk / phonk (tamborzão davul, kayan 808 bas, inek zili), 126 BPM'den başlar.
+
+### 🎬 Başlangıç animasyonu isteğe bağlı
+- Oyun açılınca "Animasyonu izlemek ister misin?" sorusu çıkar: ✅ İstiyorum / ❌ İstemiyorum.
