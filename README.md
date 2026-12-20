@@ -65,3 +65,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 🪳 Dev Hamam Böceği Hakkı ve Dev Adam
 - Otelin önünde, kasabanın doğu ucunda: ayakta duran 7 metrelik hamam böceği ve 6 metrelik Dev Adam. Birkaç saniyede bir "LÜLÜLÜLÜ!" diye bağırıyorlar.
+
+### 📚 Tuş Kütüphanesi ve 📕 Kırmızı Şeytan
+- Kasabanın güneybatısında kütüphane. En dipteki kürsüde parlayan 📕 Kırmızı Şeytan kitabı var.
+- Kitaba dokunup uçağa binersen uçak seni uçurup götürür. Dokunmadan binersen uçak yere çakılır ve Tuşkent'te kalırsın (herkes kurtulur).
