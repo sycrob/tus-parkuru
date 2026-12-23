@@ -77,3 +77,9 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 🫧 Slime canlı yayını
 - Yolun kuzeyinde, merkeze yakın pembe stüdyoda Slimeci Su ve Slimeci Efe canlı yayında slime esnetiyor: halka ışık, kamera, izleyici sayacı, akan sohbet ve uçan kalpler.
+
+### 🥽 VR Salonu · GILLA
+- Kasabanın ortasına yakın mor VR Salonu: F ile VR gözlüğü tak, GILLA'yı oyna.
+- Sen bir gorilsin: bacak yok, ellerinle yere vurarak ilerle (ileri bas), ZIPLA ile büyük sıçra, duvar/kütüklere doğru giderek tırman.
+- Ebe kaçmaca: 1 goril ebe (turuncu). Ebelenen herkes ebe olur. 90 saniye kaçarsan ya da sen ebeyken herkesi ebelersen kazanırsın (+15 💵).
+- Slime stüdyosu artık camlı: dışarıdan içeriyi izleyebilirsin. Orman ve Karakterim düğmeleri kaldırıldı.
