@@ -83,3 +83,9 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Sen bir gorilsin: bacak yok, ellerinle yere vurarak ilerle (ileri bas), ZIPLA ile büyük sıçra, duvar/kütüklere doğru giderek tırman.
 - Ebe kaçmaca: 1 goril ebe (turuncu). Ebelenen herkes ebe olur. 90 saniye kaçarsan ya da sen ebeyken herkesi ebelersen kazanırsın (+15 💵).
 - Slime stüdyosu artık camlı: dışarıdan içeriyi izleyebilirsin. Orman ve Karakterim düğmeleri kaldırıldı.
+
+### 📺 Dev ekran, 🔨 BONK ve 🛏️ uyku kuralı
+- Yolun kenarındaki dev TUŞ TV ekranında slime canlı yayını gerçekten canlı oynar.
+- GILLA'da ebe birini yakalayınca kocaman tokmakla BONK! diye kafasına vurur: yamyassı olur, başında yıldızlar döner.
+- Her gece uyumak zorunlu: 22:00 ve 23:30'da uyarı gelir. Gece yarısı dışarıdaysan hırsızlar seni bayıltır, paranın yarısını alır. Evdeki yatağa F ile yat, sabah 07:00'de uyan.
+- Her gece bir arkadaşın evinde kalır ve sık sık "AGAHHH!" diye bağırır.
