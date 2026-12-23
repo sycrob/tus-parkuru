@@ -3208,7 +3208,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-23-2300';
+const VER='2026-12-23-2310';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -4358,9 +4358,10 @@ function bulAh(px,pz,loud){const d=Math.hypot(px-BUL.burak.g.position.x,pz-BUL.b
   const o=ac.createOscillator(),b=ac.createBiquadFilter(),b2=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(460+Math.random()*60,t);o.frequency.exponentialRampToValueAtTime(300,t+.35);
   b.type='bandpass';b.frequency.value=800;b.Q.value=5;b2.type='bandpass';b2.frequency.value=1200;b2.Q.value=6;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.4);
   o.connect(b);o.connect(b2);b.connect(g);b2.connect(g);g.connect(out);o.start(t);o.stop(t+.42);tick(130,'triangle',.06,v*.7)}
+function bulNames(){BUL.nm=TS.erk?['Tolga','Berk','Sarp']:['Kaan','Emir','Arda'];BUL.men.forEach((m,i)=>{const sp=m.g.children.find(c=>c.isSprite);if(sp){sp.material.map=cvTex(256,64,(x,w,h)=>{x.fillStyle='rgba(0,0,0,.55)';x.beginPath();x.roundRect(4,4,w-8,h-8,18);x.fill();x.fillStyle='#fff';x.font='bold 28px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('😠 Ergen '+BUL.nm[i],w/2,h/2)});sp.material.needsUpdate=true}})}
 function bulPose(b,cr){b.legs.forEach(l=>l.rotation.x=cr?1.25:0);b.g.position.y=cr?-.42*b.g.scale.x:0;b.arms.forEach(a=>{a.rotation.x=cr?2.5:0;a.rotation.z=0})}
 function bulUpd(dt,px,pz){const h=tH(),t=performance.now()/1000;if(h>=8&&h<19)BUL.done=false;
-  const want=h>=20&&!BUL.done&&!TS.erk;if(want!==BUL.on){BUL.on=want;[BUL.burak,...BUL.men].forEach(b=>b.g.visible=want);if(want){bulPose(BUL.burak,1);BUL.men.forEach(m=>{m.g.position.set(BUL.burak.g.position.x+Math.cos(m.a)*1.5,0,BKC.z+Math.sin(m.a)*1.5)})}}
+  const want=h>=20&&!BUL.done;if(want!==BUL.on){BUL.on=want;[BUL.burak,...BUL.men].forEach(b=>b.g.visible=want);if(want){bulNames();bulPose(BUL.burak,1);BUL.men.forEach(m=>{m.g.position.set(BUL.burak.g.position.x+Math.cos(m.a)*1.5,0,BKC.z+Math.sin(m.a)*1.5)})}}
   if(!BUL.on)return;const B=BUL.burak.g.position;if(BUL.ahT>0){BUL.ahT-=dt;if(BUL.ahT<=0)BUL.ah.visible=false}
   bulBeat(dt,px,pz,.85,0);BUL.burak.g.rotation.y=Math.sin(t*.7)*.2;
   if(!BUL.cut&&Math.hypot(px-B.x,pz-B.z)<7.5&&!DR.on)bulStart(px,pz)}
@@ -4412,9 +4413,9 @@ function bulCut(dt){BUL.t+=dt;const c=BUL.t,t=performance.now()/1000,B=BUL.burak
     if(c<1.4)beat();else BUL.men.forEach(m=>{faceP(m);m.arms.forEach(a=>a.rotation.x*=.8);m.legs.forEach(l=>l.rotation.x*=.8)});
     if(c>2.6){BUL.ph='say1';BUL.t=0;buSub('Sen','Ne oluyor? 😨');if(ac)[0,3].forEach((k,j)=>setTimeout(()=>tick(330+k*20,'triangle',.12,.05),j*140))}}
   else if(BUL.ph==='say1'){const m=(S.x+B.x)/2,n=(S.z+B.z)/2;look(S.x-D.x*.4+sd.x*4.2,2.1,S.z-D.z*.4+sd.z*4.2,S.x,1.7,S.z);BUL.men.forEach(faceP);
-    if(c>2.4){BUL.ph='say2';BUL.t=0;buSub('😠 Ergen Kaan','Burak sana "panda şişman mal" dedi!');if(ac)tick(150,'sawtooth',.25,.05)}}
+    if(c>2.4){BUL.ph='say2';BUL.t=0;buSub('😠 Ergen '+BUL.nm[0],'Burak sana "panda şişman mal" dedi!');if(ac)tick(150,'sawtooth',.25,.05)}}
   else if(BUL.ph==='say2'){const L=BUL.men[0].g.position;look(L.x+D.x*3.4+sd.x*1.6,1.9,L.z+D.z*3.4+sd.z*1.6,L.x,2,L.z);BUL.men.forEach(faceP);BUL.men[0].arms[0].rotation.x=1.2+Math.sin(c*6)*.3;
-    if(c>1.6&&c<1.7)BUL.men.forEach((m,i)=>{if(i)m.hd.rotation.z=.2});if(c>2.2&&!BUL.l1){BUL.l1=1;buSub('😠 Ergen Emir','Hı hı hı! Hak etti! 😏')}
+    if(c>1.6&&c<1.7)BUL.men.forEach((m,i)=>{if(i)m.hd.rotation.z=.2});if(c>2.2&&!BUL.l1){BUL.l1=1;buSub('😠 Ergen '+BUL.nm[1],'Hı hı hı! Hak etti! 😏')}
     if(c>4.4){BUL.l1=0;BUL.ph='choice';BUL.t=0;buSub('','Ne yapacaksın?');$('buch').style.display='flex'}}
   else if(BUL.ph==='choice'){const a=Math.atan2(sd.x,sd.z);look((S.x+B.x)/2+sd.x*9,4,(S.z+B.z)/2+sd.z*9,(S.x+B.x)/2,1.2,(S.z+B.z)/2);BUL.men.forEach(faceP)}
   else if(BUL.ph==='A'){look((S.x+B.x)/2+sd.x*8,3.5,(S.z+B.z)/2+sd.z*8,B.x,1,B.z);
@@ -4424,11 +4425,11 @@ function bulCut(dt){BUL.t+=dt;const c=BUL.t,t=performance.now()/1000,B=BUL.burak
     if(c>6.6&&!BUL.l3){BUL.l3=1;buSub('👮 Polis Polat','Zorbalığı alkışlamak da zorbalıktır! Bir dahaki sefere "yapmayın" de. Burak\'a da bir özür borçlusun.')}
     if(c>11){BUL.l1=BUL.l2=BUL.l3=0;say('😔 Burak üzgün… Bir dahaki sefere zorbalığa dur de!');bulEnd()}}
   else if(BUL.ph==='B'){look((S.x+B.x)/2+sd.x*7,3,(S.z+B.z)/2+sd.z*7,(S.x+B.x)/2,1.3,(S.z+B.z)/2);
-    if(c>1.5&&!BUL.l1){BUL.l1=1;buSub('😠 Ergen Kaan','Of… Tamam tamam, gidiyoruz. 😒')}
+    if(c>1.5&&!BUL.l1){BUL.l1=1;buSub('😠 Ergen '+BUL.nm[0],'Of… Tamam tamam, gidiyoruz. 😒')}
     if(c>2.6)BUL.men.forEach(m=>{const a=m.a+.4;m.g.position.x+=Math.cos(a)*3*dt;m.g.position.z+=Math.sin(a)*3*dt;m.g.rotation.y=Math.atan2(-Math.cos(a),-Math.sin(a));m.legs.forEach((l,k)=>l.rotation.x=Math.sin(t*9+k*Math.PI)*.6)});
     if(c>4.4){bulPose(BUL.burak,0);BUL.burak.g.rotation.y=Math.atan2(-(S.x-B.x),-(S.z-B.z));if(!BUL.l2){BUL.l2=1;buSub('🧒 Burak','Teşekkür ederim! 🙏 Ben öyle bir şey demedim zaten. Sen gerçek bir kahramansın!');if(ac)[0,4,7,12].forEach((k,j)=>setTimeout(()=>tick(523*Math.pow(2,k/12),'triangle',.25,.07),j*120))}
       look(B.x-D.x*-3+sd.x*1.5,1.6,B.z+D.z*3+sd.z*1.5,B.x,1.4,B.z);BUL.burak.arms[1].rotation.x=-2.6+Math.sin(c*8)*.3}
-    if(c>9){BUL.l1=BUL.l2=0;TS.m+=30;TS.erk=1;tsave();say('🦸 Burak\'ı korudun! +30 💵 Ergenler özür diledi, artık ARKADAŞIN! Gündüz basketbol sahasında takılıyorlar 😎');bulEnd()}}}
+    if(c>9){BUL.l1=BUL.l2=0;TS.m+=30;const yeni=!TS.erk;TS.erk=1;tsave();say(yeni?'🦸 Burak\'ı korudun! +30 💵 Ergenler özür diledi, artık ARKADAŞIN! Gündüz basketbol sahasında takılıyorlar 😎':'🦸 Burak\'ı yine korudun! +30 💵 '+BUL.nm.join(', ')+' kaçıp gitti!');bulEnd()}}}
 
 // geceleri sokakta kimse yok (21:00–06:00)
 const NHL={list:null};
