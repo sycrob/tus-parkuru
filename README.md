@@ -74,3 +74,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Kasabanın doğusunda Tuşkent Hastanesi: girince animasyon başlar (Dr. Şifa, röntgende hamam böceği, HIK!, böcek büyür, LÜLÜLÜLÜ, pencereden kaçar).
 - Dev Hamam Böceği Hakkı zıplayınca yakınındaysan sen de 8 saniyeliğine DEV olur ve zıplarsın.
 - Gece sahnesinde "Yapmayın!" dersen ergenler özür diler ve arkadaşın olur: gündüz basketbol sahasında takılırlar, F ile çağırınca 2 dakika peşinden gelirler.
+
+### 🫧 Slime canlı yayını
+- Yolun kuzeyinde, merkeze yakın pembe stüdyoda Slimeci Su ve Slimeci Efe canlı yayında slime esnetiyor: halka ışık, kamera, izleyici sayacı, akan sohbet ve uçan kalpler.
