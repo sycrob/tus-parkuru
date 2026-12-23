@@ -89,3 +89,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - GILLA'da ebe birini yakalayınca kocaman tokmakla BONK! diye kafasına vurur: yamyassı olur, başında yıldızlar döner.
 - Her gece uyumak zorunlu: 22:00 ve 23:30'da uyarı gelir. Gece yarısı dışarıdaysan hırsızlar seni bayıltır, paranın yarısını alır. Evdeki yatağa F ile yat, sabah 07:00'de uyan.
 - Her gece bir arkadaşın evinde kalır ve sık sık "AGAHHH!" diye bağırır.
+
+### 🟨 GILLA: Backrooms + sesli komutlar
+- VR Salonu'nda harita seç: 🌳 Orman ya da 🟨 Backrooms (dev sarı labirent, 🏫 sınıf, 🏀 yüksek tavanlı spor salonu ve tırmanma duvarı, 🌇 balkonlu atriyum).
+- 🎤 Konuş düğmesiyle mikrofondan konuş: "dur", "gel", "kaçın", "zıplayın", "selam" dediklerini goriller duyar ve yapar. Mikrofon yoksa alttaki düğmeler aynı işi yapar.
