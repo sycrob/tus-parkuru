@@ -3208,7 +3208,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-23-2310';
+const VER='2026-12-23-2320';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -4707,7 +4707,7 @@ function gilStart(mp){if(DR.on){say('🚗 Önce arabadan in (C)!');return}gilBui
   GIL.msg=(t,d)=>{$('gilmsg').textContent=t;GIL.mt=d};{const sp=GIL.map==='b'?[0,6]:[0,20];P.x=GIL.ox+sp[0];P.z=GLZ+sp[1]}P.y=0;GIL.vx=GIL.vz=GIL.vy=0;yaw=0;pitch=-.05;GIL.hands.forEach(h=>h.visible=true);
   $('gilmask').style.opacity=.9;setTimeout(()=>{$('gilmask').style.opacity=0},900);fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;
   say((GIL.map==='b'?'🟨 BACKROOMS! Sarı labirentte sınıfı, spor salonunu ve balkonu bul! ':'')+'🎤 Konuş düğmesiyle gorillere "dur", "gel" diyebilirsin! 🥽 GILLA: Sen bir gorilsin! İleri bas = ellerinle yere vurup ilerle, ZIPLA = büyük sıçrayış, duvara doğru gidersen tırmanırsın!');gilRound();if(ac)[0,5,7,12].forEach((k,j)=>setTimeout(()=>tick(330*Math.pow(2,k/12),'triangle',.2,.06),j*110))}
-function gilEnd(){GIL.on=false;if(GIL.mic){GIL.mic=false;try{GIL.sr.stop()}catch(e){}}GIL.g.visible=false;TWN.visible=true;GIL.hands.forEach(h=>h.visible=false);$('gilui').style.display='none';$('hud').style.visibility='';
+function gilEnd(){GIL.on=false;if(GIL.mic){GIL.mic=false;try{GIL.sr.stop()}catch(e){}}gilLevel(false);if($('gilmic'))$('gilmic').style.background='#0009';GIL.g.visible=false;TWN.visible=true;GIL.hands.forEach(h=>h.visible=false);$('gilui').style.display='none';$('hud').style.visibility='';
   S.fog.near=GIL.fog[0];S.fog.far=GIL.fog[1];S.fog.color.set(GIL.fog[2]);S.background.set(GIL.fog[3]);P.x=25;P.z=TZ-30+6.5;P.y=0;P.vy=0;P.g=TPL;yaw=Math.PI;pitch=0;fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;say('🥽 Gözlüğü çıkardın. Tuşkent\'e döndün!');ui()}
 function gilGround(x,z,y){let gy=0,wall=null;for(const c of GIL.col){let inside,nx,nz;if(c.k==='c'){const dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz);inside=d<c.r+.35;if(inside){nx=dx/(d||1);nz=dz/(d||1)}}else{const ax=x-c.x,az=z-c.z;inside=Math.abs(ax)<c.w+.35&&Math.abs(az)<c.d+.35}
     if(!inside)continue;const bot=c.y0||0;if(y>=c.h-.45){gy=Math.max(gy,c.h)}else if(y+1.4>bot){wall=c}}return{gy,wall}}
@@ -4725,7 +4725,7 @@ function gilUpd(dt){const t=performance.now()/1000;if(fdIn>0){fdIn-=dt;$('fd').s
   GIL.vy-=22*dt;x+=GIL.vx*dt;z+=GIL.vz*dt;y+=GIL.vy*dt;
   for(const c of GIL.col){const top=c.h,bot=c.y0||0;let inside;if(c.k==='c')inside=Math.hypot(x-c.x,z-c.z)<c.r+.35;else inside=Math.abs(x-c.x)<c.w+.35&&Math.abs(z-c.z)<c.d+.35;if(inside&&y<top-.45&&y+1.4>bot){[x,z]=gilPush(c,x,z)}}
   const G2=gilGround(x,z,y);if(y<G2.gy){y=G2.gy;if(GIL.vy<-6&&ac)tick(110,'sine',.1,.08);GIL.vy=0}[x,z]=GIL.clamp(x,z,38);{const cy=GIL.ceil(x,z);if(y>cy-1.5){y=cy-1.5;if(GIL.vy>0)GIL.vy=0}}
-  P.x=x+GIL.ox;P.z=GLZ+z;P.y=y;cam.position.set(x+GIL.ox,y+1.25,GLZ+z);cam.rotation.set(pitch,yaw,0);gilBonkUpd(dt,x,y,z);
+  gilListen(dt);P.x=x+GIL.ox;P.z=GLZ+z;P.y=y;cam.position.set(x+GIL.ox,y+1.25,GLZ+z);cam.rotation.set(pitch,yaw,0);gilBonkUpd(dt,x,y,z);
   // el animasyonu: yere vurma
   const sl=GIL.sl||0;GIL.hands.forEach((h,i)=>{const ph=sl+i*Math.PI,hit=Math.sin(ph);h.position.set(h.s*.42,-.55+(onG||GIL.cl?Math.max(0,hit)*.25:.15),-.7-(onG||GIL.cl?Math.max(0,-hit)*.3:.1));h.rotation.x=-.25+(onG?hit*.3:-.4)});
   const ss=Math.floor(sl/Math.PI);if(ss!==GIL.ls){GIL.ls=ss;if(ac&&(onG||GIL.cl))nz(ac.currentTime,500,.8,.06,.05,'bandpass')}
@@ -4879,8 +4879,14 @@ function gilVoiceUI(){if($('gilmic'))return;const d=$('gilui');const row=documen
   row.innerHTML=['🎤 Konuş|mic','✋ Dur|dur','👋 Selam|selam','🫵 Gel|gel','🏃 Kaçın|kac','⬆️ Zıplayın|zipla'].map(t=>{const[a,b]=t.split('|');return'<button data-c="'+b+'" '+(b==='mic'?'id="gilmic" ':'')+'style="width:auto;margin:0;padding:8px 10px;border-radius:12px;border:2px solid #fff;background:#0009;color:#fff;font-weight:800;font-size:14px">'+a+'</button>'}).join('');
   d.appendChild(row);row.querySelectorAll('button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();const c=b.dataset.c;if(c==='mic')gilMic();else gilHeard({dur:'dur',selam:'selam',gel:'gel buraya',kac:'kaçın',zipla:'zıplayın'}[c])})});
   const sub=document.createElement('div');sub.id='gilsay';sub.style.cssText='position:absolute;left:0;right:0;bottom:66px;text-align:center;font-size:22px;font-weight:800;text-shadow:0 2px 8px #000';d.appendChild(sub)}
-function gilMic(){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc){GIL.msg('🎤 Bu cihaz sesi tanımıyor. Alttaki düğmeleri kullan!',2.5);return}
-  if(GIL.mic){GIL.mic=false;try{GIL.sr.stop()}catch(e){}$('gilmic').style.background='#0009';GIL.msg('🎤 Mikrofon kapandı',1.2);return}
+function gilLevel(on){if(on&&!GIL.an&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&ac){navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(st=>{GIL.ms=st;const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);GIL.an=an;GIL.abuf=new Float32Array(an.fftSize);$('gilmic').style.background='#16a34a';GIL.msg('🎤 Mikrofon açık! Konuşunca goriller seni duyup gelir 👂',2.5)}).catch(()=>{GIL.msg('🎤 Mikrofon açılamadı. Alttaki düğmeleri kullan!',2.5)})}
+  if(!on&&GIL.ms){GIL.ms.getTracks().forEach(t=>t.stop());GIL.ms=null;GIL.an=null}}
+function gilListen(dt){if(!GIL.an)return;GIL.an.getFloatTimeDomainData(GIL.abuf);let r=0;for(let i=0;i<GIL.abuf.length;i++)r+=GIL.abuf[i]*GIL.abuf[i];r=Math.sqrt(r/GIL.abuf.length);GIL.lv=(GIL.lv||0)*.8+r*.2;
+  GIL.lcd=(GIL.lcd||0)-dt;if(GIL.lv>.035&&GIL.lcd<=0){GIL.lcd=1.2;const rad=Math.min(45,18+GIL.lv*400),px=P.x-GIL.ox,pz=P.z-GLZ;const near=GIL.bots.filter(b=>Math.hypot(b.x-px,b.z-pz)<rad&&!b.inf);
+    if(near.length){if(!GIL.cmd||GIL.cmd.k==='gel')GIL.cmd={k:'gel',t:3};if(Math.random()<.5){const b=near[Math.floor(Math.random()*near.length)];gilBub(b,['Seni duydum! 👂','Geliyorum! 🦍','Ne dedin?','Uuh uuh!'][Math.floor(Math.random()*4)],1.6)}if(!GIL.lvm){GIL.lvm=1;GIL.msg('👂 Goriller sesini duydu, sana geliyor!',1.6)}}}
+  const m=$('gilmic');if(m)m.style.boxShadow=GIL.lv>.035?'0 0 18px #4ade80':'none'}
+function gilMic(){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!GIL.mic&&!GIL.an&&!SRc){gilLevel(true);GIL.mic=true;return}if(!SRc){GIL.mic=!GIL.mic;gilLevel(GIL.mic);if(!GIL.mic){$('gilmic').style.background='#0009';GIL.msg('🎤 Mikrofon kapandı',1.2)}return}
+  if(GIL.mic){GIL.mic=false;try{GIL.sr.stop()}catch(e){}gilLevel(false);$('gilmic').style.background='#0009';GIL.msg('🎤 Mikrofon kapandı',1.2);return}gilLevel(true);
   const r=new SRc();r.lang='tr-TR';r.continuous=true;r.interimResults=false;r.onresult=e=>{const t=e.results[e.results.length-1][0].transcript;gilHeard(t)};
   r.onend=()=>{if(GIL.mic&&GIL.on)try{r.start()}catch(e){}};r.onerror=e=>{if(e.error==='not-allowed'){GIL.mic=false;$('gilmic').style.background='#0009';GIL.msg('🎤 Mikrofon izni verilmedi',2)}};
   GIL.sr=r;GIL.mic=true;try{r.start();$('gilmic').style.background='#16a34a';GIL.msg('🎤 Dinliyorum! "Dur", "gel", "kaçın", "zıplayın", "selam" de!',2.5)}catch(e){GIL.mic=false}}
@@ -4888,14 +4894,14 @@ function gilBub(b,txt,d){if(!b.bub){b.bub=new THREE.Sprite(new THREE.SpriteMater
   b.bub.material.map=cvTex(512,128,(x,w,h)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(4,4,w-8,h-30,26);x.fill();x.beginPath();x.moveTo(w/2-14,h-27);x.lineTo(w/2,h-4);x.lineTo(w/2+14,h-27);x.fill();x.fillStyle='#111';x.font='bold 40px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,(h-26)/2+2)});b.bub.material.needsUpdate=true;b.bub.visible=true;b.bt=d||2.2}
 function gilHeard(t){const s=(t||'').toLocaleLowerCase('tr-TR');$('gilsay').textContent='🗣️ Sen: "'+t+'"';GIL.sayT=2.5;const px=P.x-GIL.ox,pz=P.z-GLZ;const near=GIL.bots.filter(b=>Math.hypot(b.x-px,b.z-pz)<26);
   let k=null;if(/\bdur|durun|stop|bekle/.test(s))k='dur';else if(/gel|buraya/.test(s))k='gel';else if(/kaç|git|uzaklaş/.test(s))k='kac';else if(/zıpla|zipla|atla/.test(s))k='zip';else if(/selam|merhaba|naber|hey/.test(s))k='selam';
-  const R={dur:['Tamam, durdum! ✋','Dondum! 🧊','Durdum kanka!'],gel:['Geliyorum! 🦍','Hemen!','Koşuyorum!'],kac:['Kaaaç! 🏃','Tamam tamam!','Gidiyorum!'],zip:['Hop! ⬆️','Zıp zıp!','Yükseeek!'],selam:['Selam! 👋','Merhaba! 🍌','Naber kanka!'],x:['Ne dedin? 🤔','Duyamadım!','Hı? 🦍','Uuh uuh! 🦍']}[k||'x'];
+  const R={dur:['Tamam, durdum! ✋','Dondum! 🧊','Durdum kanka!'],gel:['Geliyorum! 🦍','Hemen!','Koşuyorum!'],kac:['Kaaaç! 🏃','Tamam tamam!','Gidiyorum!'],zip:['Hop! ⬆️','Zıp zıp!','Yükseeek!'],selam:['Selam! 👋','Merhaba! 🍌','Naber kanka!'],x:['Geliyorum! 🦍','Seni duydum! 👂','Ne dedin? Geliyorum!','Uuh uuh! Geldim! 🦍']}[k||'x'];
   if(!near.length){GIL.msg('🙉 Yakında kimse yok, seni duyamadılar',1.4);return}
-  near.forEach((b,i)=>{setTimeout(()=>gilBub(b,R[(i+Math.floor(Math.random()*3))%R.length]),i*120)});if(k){GIL.cmd={k,t:k==='dur'?4:3.5};if(k==='zip')near.forEach(b=>{if(b.y<=.05){b.vy=10;b.hop=1}})}if(ac)tick(k?520:300,'triangle',.1,.05)}
+  near.forEach((b,i)=>{setTimeout(()=>gilBub(b,R[(i+Math.floor(Math.random()*3))%R.length]),i*120)});if(!k)k='gel';if(k){GIL.cmd={k,t:k==='dur'?4:3.5};if(k==='zip')near.forEach(b=>{if(b.y<=.05){b.vy=10;b.hop=1}})}if(ac)tick(k?520:300,'triangle',.1,.05)}
 function gilPick(){let d=$('gilpick');if(!d){d=document.createElement('div');d.id='gilpick';d.style.cssText='position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,5,25,.78);font-family:system-ui';
   d.innerHTML='<div style="background:linear-gradient(160deg,#4c1d95,#1e1b4b);border:3px solid #a78bfa;border-radius:22px;padding:24px;text-align:center;color:#fff;max-width:min(460px,88vw)"><div style="font-size:46px">🦍</div><div style="font-size:24px;font-weight:900;margin:6px 0 16px">GILLA · Harita seç</div><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">'
    +'<button id="gpF" style="width:auto;margin:0;font-size:18px;font-weight:800;padding:14px 18px;border-radius:14px;border:0;background:#16a34a;color:#fff">🌳 Orman</button><button id="gpB" style="width:auto;margin:0;font-size:18px;font-weight:800;padding:14px 18px;border-radius:14px;border:0;background:#ca8a04;color:#fff">🟨 Backrooms</button></div>'
    +'<div style="margin-top:12px;font-size:14px;opacity:.85">Backrooms: dev sarı labirent · 🏫 sınıf · 🏀 spor salonu · 🌇 balkon</div></div>';document.body.appendChild(d);
-  ['pointerdown','touchstart','mousedown'].forEach(v=>d.addEventListener(v,e=>e.stopPropagation()));$('gpF').onclick=e=>{e.stopPropagation();d.style.display='none';gilStart('f')};$('gpB').onclick=e=>{e.stopPropagation();d.style.display='none';gilStart('b')}}
+  ['pointerdown','touchstart','mousedown'].forEach(v=>d.addEventListener(v,e=>e.stopPropagation()));$('gpF').onclick=e=>{e.stopPropagation();d.style.display='none';gilStart('f');if(!GIL.mic)gilMic()};$('gpB').onclick=e=>{e.stopPropagation();d.style.display='none';gilStart('b');if(!GIL.mic)gilMic()}}
   d.style.display='flex';try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}}
 
 // ---------- GİRDİ ----------
