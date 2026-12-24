@@ -93,3 +93,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 🟨 GILLA: Backrooms + sesli komutlar
 - VR Salonu'nda harita seç: 🌳 Orman ya da 🟨 Backrooms (dev sarı labirent, 🏫 sınıf, 🏀 yüksek tavanlı spor salonu ve tırmanma duvarı, 🌇 balkonlu atriyum).
 - 🎤 Konuş düğmesiyle mikrofondan konuş: "dur", "gel", "kaçın", "zıplayın", "selam" dediklerini goriller duyar ve yapar. Mikrofon yoksa alttaki düğmeler aynı işi yapar.
+
+### 🧓 Ahmet Amca, 😎 Keko Kemal, 🖨️ 3D yazıcı
+- Ana yolun kuzey kaldırımında Ahmet Amca oturuyor: F ile 5 💵 bağışla.
+- Güney kaldırımda Keko Kemal: jöleli saç, siyah gözlük, altın zincir, kırmızı scooter ve bas bas çalan hoparlör.
+- Kütüphanede 3D yazıcı: 10 💵'ye ördek, roket, kupa, goril, Hamam Böceği Hakkı ya da basket topu yazdır; katman katman basılıp rafa konur.
