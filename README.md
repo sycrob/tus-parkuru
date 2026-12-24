@@ -112,3 +112,11 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Şehir eski düzeninde (yokuş yok, her şey düz). Evlerin yanında Rıza Amca Bakkalı (simit, ayran, çikolata…).
 - Sokaklarda yürüyen insanlar var.
 - Halk havuzunda atlama kulesi: merdivenden W ile tırman, sağa dön, tahtadan suya atla — 💦 ŞLAP!
+
+### 📷 Kamera ile oyna
+- Üstteki "📷 Kamera ile oyna" düğmesine bas, kameraya izin ver (ilk açılışta internet lazım). Geri çekil, bütün vücudun görünsün.
+- Yerinde yürü → karakter yürür · hızlı koş → koşar · kolları kaldır → karakter de kaldırır · kolları hızla yukarı savur (ya da zıpla) → zıplar · sağa/sola eğil → döner.
+
+### 📚 Günlük okul görevi · 😎 Keko Cemil
+- Her gün okulda boş sıraya otur (F), 1 dakika dersi dinle → +15 💵.
+- Okuldan çıkınca çömelmiş Keko Cemil telefonundan şarkı açar ve 1 lira ister.

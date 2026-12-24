@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-2140';
+const VER='2026-12-24-2210';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5131,6 +5131,43 @@ function kzUpd(dt){if(!KZ.on)return;if(SCH.on||HOME.on||BLD.on||LIB.on||DGN.on||
   // telefondan şarkı (özgün arabesk-trap ezgisi)
   if(ac&&d<24){const bt=60/100/2,k=Math.floor(t/bt);if(k!==KZ.lb){KZ.lb=k;const v=.1*(1-d/24),s=k%16;if(s%4===0)tick(55,'sine',.2,v*1.8);if(s%4===2)nz(ac.currentTime,3000,.8,.05,v*.5,'highpass');if(s===12||s===14)tick(70,'sine',.15,v*1.2);tick(KZM[s],'square',.1,v*.45)}}}
 
+// ---------- 📷 KAMERA İLE OYNA (vücut hareketi: yürü, koş, kollar havaya, zıpla) ----------
+var CMV={on:false,f:0,turn:0,up:[0,0],st:'',lm:null,cr:[],ls:0,bh:[],jc:0,pw:null,pt:0};
+{const b=document.createElement('button');b.id='cmb';b.textContent='📷 Kamera ile oyna';const tp=$('tpb');tp.parentNode.insertBefore(b,tp.nextSibling);b.onclick=()=>{b.blur();CMV.on?cmvStop():cmvStart()};
+ const w=document.createElement('div');w.id='cmw';w.style.cssText='position:absolute;right:10px;top:10px;width:150px;z-index:20;display:none;background:rgba(15,23,42,.75);border-radius:12px;padding:5px;color:#fff;font:600 11px system-ui;text-align:center;pointer-events:none';
+ w.innerHTML='<video id="cmv" playsinline muted autoplay style="width:140px;border-radius:9px;transform:scaleX(-1);display:block"></video><div id="cms" style="margin-top:4px;line-height:1.3">📷 Hazırlanıyor…</div>';($('w')||document.body).appendChild(w)}
+async function cmvStart(){if(CMV.busy)return;CMV.busy=1;const s=$('cms');$('cmw').style.display='block';s.textContent='📷 Kamera açılıyor…';
+  try{CMV.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false})}catch(e){CMV.busy=0;s.textContent='🚫 Kameraya izin verilmedi';say('🚫 Kamera açılamadı. Tarayıcıda kamera izni vermen lazım.');setTimeout(()=>{if(!CMV.on)$('cmw').style.display='none'},4000);return}
+  const v=$('cmv');v.srcObject=CMV.stream;try{await v.play()}catch(e){}
+  if(!CMV.pl){s.textContent='🧠 Hareket algılayıcı yükleniyor… (internet lazım)';
+    try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+      const mk=d=>m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1});
+      try{CMV.pl=await mk('GPU')}catch(e){CMV.pl=await mk('CPU')}}
+    catch(e){CMV.busy=0;s.textContent='⚠️ Algılayıcı yüklenemedi (internet?)';say('⚠️ Kamera hareket algılayıcısı yüklenemedi. İnternete bağlı olman lazım.');cmvStop(1);return}}
+  CMV.busy=0;CMV.on=true;CMV.cr=[];CMV.bh=[];$('cmb').textContent='📷 Kamerayı kapat';if(!AV.tp)camToggle();
+  say('📷 Kamera açık! Geri çekil, bütün vücudun görünsün. Yerinde yürü → yürür · hızlı koş → koşar · kollar yukarı → kollar yukarı · kolları hızla yukarı savur → zıplar · sağa/sola eğil → döner');cmvLoop()}
+function cmvStop(keep){CMV.on=false;CMV.f=0;CMV.turn=0;CMV.up=[0,0];K.Space=0;if(CMV.stream)CMV.stream.getTracks().forEach(t=>t.stop());CMV.stream=null;$('cmb').textContent='📷 Kamera ile oyna';if(!keep)$('cmw').style.display='none'}
+function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('cmv'),now=performance.now();if(!CMV.pl||v.readyState<2||now-CMV.pt<55)return;CMV.pt=now;
+  let r;try{r=CMV.pl.detectForVideo(v,now)}catch(e){return}const L=r&&r.landmarks&&r.landmarks[0];const s=$('cms');
+  if(!L){CMV.lm=null;CMV.f=0;CMV.turn=0;s.textContent='🙈 Seni göremiyorum';return}
+  const p=i=>L[i],vis=i=>(L[i].visibility===undefined?1:L[i].visibility)>.5,mid=(a,b)=>({x:(p(a).x+p(b).x)/2,y:(p(a).y+p(b).y)/2}),t=now/1000;
+  const sh=mid(11,12),hp=mid(23,24),tor=Math.max(.05,Math.hypot(sh.x-hp.x,sh.y-hp.y));
+  // kollar: bilek omuzdan yukarıda mı? (16=sağ bilek → karakterin sağ kolu)
+  CMV.up=[vis(15)&&p(15).y<p(11).y-tor*.25?1:0,vis(16)&&p(16).y<p(12).y-tor*.25?1:0];
+  // zıplama: iki bilek hızla yukarı savrulursa ya da gerçekten zıplarsan
+  const wy=(p(15).y+p(16).y)/2;CMV.bh.push([t,wy/tor,hp.y/tor]);while(CMV.bh.length&&t-CMV.bh[0][0]>.5)CMV.bh.shift();
+  if(CMV.bh.length>=2&&t>CMV.jc){const a=CMV.bh[0],dt2=t-a[0],vw=(a[1]-wy/tor)/dt2,vh=(a[2]-hp.y/tor)/dt2;
+    if((vw>4.5&&CMV.up[0]&&CMV.up[1])||vh>2.2){CMV.jc=t+.8;CMV.bh=[];K.Space=1;setTimeout(()=>{if(CMV.on)K.Space=0},160)}}
+  // adım sayma: dizler sırayla kalkıyor mu? (görünmüyorsa omuz zıplaması)
+  let sig,thr;if(vis(25)&&vis(26)){sig=(p(25).y-p(26).y)/tor;thr=.07}else{CMV.my=CMV.my===undefined?sh.y:CMV.my*.9+sh.y*.1;sig=(sh.y-CMV.my)/tor;thr=.025}
+  const sg=sig>thr?1:sig<-thr?-1:0;if(sg&&sg!==CMV.ls){CMV.ls=sg;CMV.cr.push(t)}while(CMV.cr.length&&t-CMV.cr[0]>1.6)CMV.cr.shift();
+  const rate=CMV.cr.length/1.6,last=CMV.cr.length?t-CMV.cr[CMV.cr.length-1]:9;
+  const tgt=last>.8?0:rate>=3.2?1:rate>=1.2?.5:0;CMV.f+=(tgt-CMV.f)*.35;if(Math.abs(CMV.f)<.05)CMV.f=0;
+  // dönme: sağa/sola eğil (görüntü aynalı değil: sağa eğilince omuzlar resmin soluna kayar)
+  const lean=(sh.x-hp.x)/tor;CMV.turn=Math.abs(lean)>.16?clamp(lean*3,-1.2,1.2):0;
+  s.textContent=(tgt>=1?'🏃 Koşuyor':tgt>0?'🚶 Yürüyor':'🧍 Duruyor')+(CMV.up[0]||CMV.up[1]?' · 🙌 Kollar havada':'')+(CMV.turn?(CMV.turn>0?' · ↩️ Sola':' · ↪️ Sağa'):'')}
+{const _ac=avCam;avCam=function(dt){_ac(dt);if(!CMV.on||!AV.b)return;const t=performance.now()/1000;AV.b.arms.forEach((a,i)=>{if(CMV.up[i]){a.rotation.x=Math.PI-.15+Math.sin(t*8+i)*.08;a.rotation.z=(i?-1:1)*.15}else a.rotation.z=0})}}
+
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
 function shopUI(){$('tk2').textContent=tk;const a=$('s1'),b=$('s2');
@@ -5182,8 +5219,8 @@ function upd(dt){
   if(CUT.on){cut(dt);return}
   if(fdIn>0&&!LIM.ex){fdIn-=dt/1.6;$('fd').style.opacity=Math.max(0,fdIn)}
   const sp=LV.on?6.5:LIM.on?(LIM.bt>0?9:Math.min(6,spdNow())):EW.on||FR.on||MR.on?7:TOWN.on?(HP.swim>.5||BP.swim>.5?4:TOWN.cf>0?11:7):spdNow(),oz=P.z;P.tcd-=dt;P.ht-=dt;
-  yaw+=((K.KeyQ||K.ArrowLeft?1:0)-(K.KeyE||K.ArrowRight?1:0))*2*dt;
-  const f=Math.max(-1,Math.min(1,(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-J.y)),s=Math.max(-1,Math.min(1,(K.KeyD?1:0)-(K.KeyA?1:0)+J.x));
+  yaw+=((K.KeyQ||K.ArrowLeft?1:0)-(K.KeyE||K.ArrowRight?1:0)+(CMV.on?CMV.turn:0))*2*dt;
+  const f=Math.max(-1,Math.min(1,(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-J.y+(CMV.on?CMV.f:0))),s=Math.max(-1,Math.min(1,(K.KeyD?1:0)-(K.KeyA?1:0)+J.x));
   const dx=-Math.sin(yaw)*f+Math.cos(yaw)*s,dz=-Math.cos(yaw)*f-Math.sin(yaw)*s,l=Math.hypot(dx,dz),mv=l>.05,mg=Math.min(1,l);
   const mx=mv?dx/l*sp*mg*dt:0,mz=mv?dz/l*sp*mg*dt:0;P.cool-=dt;
   let lad=null;
