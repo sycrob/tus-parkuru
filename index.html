@@ -1306,7 +1306,7 @@ function townUpd(dt){
   if(DGN.on){dgnUpd(dt);return}
   if(SCH.on){schUpd(dt);return}
   if(KP.on){clawIdle(dt);kpUpd(dt);return}
-  poolUpd(dt,P.x,P.z-TZ);vetUpd(dt,P.x,P.z-TZ);famUpd();thfUpd(dt,P.x,P.z-TZ);husUpd(dt,P.x,P.z-TZ);bulUpd(dt,P.x,P.z-TZ);rchUpd(dt,P.x,P.z-TZ);crsUpd(dt);gntUpd(dt);erkUpd(dt,P.x,P.z-TZ);slmUpd(dt,P.x,P.z-TZ);dlnUpd(dt);kekoUpd(dt,P.x,P.z-TZ);ttvUpd(P.x,P.z-TZ);realUpd(dt,P.x,P.z-TZ);pgUpd(dt);pg2Upd(dt);drsUpd(dt);xmkUpd();clawIdle(dt);poolNight(tH());if(JT.cd>0)JT.cd-=dt;bpUpd(dt,P.x,P.z-TZ);petUpd(dt,P.x,P.z-TZ);xmUpd(dt);kidsUpd(dt,P.x,P.z-TZ);pzUpd(dt,P.x,P.z-TZ);
+  poolUpd(dt,P.x,P.z-TZ);vetUpd(dt,P.x,P.z-TZ);famUpd();thfUpd(dt,P.x,P.z-TZ);husUpd(dt,P.x,P.z-TZ);bulUpd(dt,P.x,P.z-TZ);rchUpd(dt,P.x,P.z-TZ);crsUpd(dt);gntUpd(dt);erkUpd(dt,P.x,P.z-TZ);slmUpd(dt,P.x,P.z-TZ);dlnUpd(dt);kekoUpd(dt,P.x,P.z-TZ);sdnUpd(dt,P.x,P.z-TZ);ttvUpd(P.x,P.z-TZ);realUpd(dt,P.x,P.z-TZ);pgUpd(dt);pg2Upd(dt);drsUpd(dt);xmkUpd();clawIdle(dt);poolNight(tH());if(JT.cd>0)JT.cd-=dt;bpUpd(dt,P.x,P.z-TZ);petUpd(dt,P.x,P.z-TZ);xmUpd(dt);kidsUpd(dt,P.x,P.z-TZ);pzUpd(dt,P.x,P.z-TZ);
   const tq=performance.now()/1000;let x=clamp(P.x,-115,115),z=clamp(P.z-TZ,-115,115);
   TBOX.forEach(b=>{const dx=x-b.x,dz=z-b.z;if(Math.abs(dx)<b.w&&Math.abs(dz)<b.d){if(b.w-Math.abs(dx)<b.d-Math.abs(dz))x=b.x+Math.sign(dx||1)*b.w;else z=b.z+Math.sign(dz||1)*b.d}});
   if(TOWN.arr)arrUpd(dt);TOWN.tt=(TOWN.tt||0)+dt;if(!TOWN.pol&&TOWN.tt>5&&!FL.on){TOWN.pol=1;POL.app=true;POL.ret=false;say('🚨 Polis Polat sana doğru geliyor…')}
@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-1800';
+const VER='2026-12-24-1820';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5029,6 +5029,47 @@ function dgnAct(){const n=DGN.near;if(!n)return;if(n==='door'){dgnLeave();return
   if(n==='pasta'){say('🎂 Nefis! Çilekli düğün pastası. Gelin Ayşe: "Afiyet olsun! 😊"');if(ac)[0,4].forEach((k,j)=>setTimeout(()=>tick(600+k*40,'sine',.1,.05),j*120));return}
   if(n==='halay'){DGN.halay=true;say('💃 Halaya katıldın! Fadime Teyze mendil sallıyor: "Hadi bakalım, omuz omuza!" 🎶');return}
   if(n==='halayc'){DGN.halay=false;P.z=DGZ+7;P.x=0;say('💃 Halaydan çıktın. Harika oynadın! 👏');return}}
+
+// ---------- 🕺 SOKAK DANSÇISI ve etrafına toplanan kalabalık ----------
+const SDN={x:53,z:12.5,t:0,ph:'dance',pt:0,mv:0,tip:0};
+{const X=SDN.x,Z=SDN.z;const mat=new THREE.Mesh(new THREE.CircleGeometry(1.8,28),M(0x111827));mat.rotation.x=-Math.PI/2;mat.position.set(X,.03,Z);TWN.add(mat);
+ const bb=new THREE.Group();bb.position.set(X+2.2,0,Z-1.2);TWN.add(bb);const b1=new THREE.Mesh(new THREE.BoxGeometry(.9,.5,.3),M(0x1f2937));b1.position.y=.25;bb.add(b1);
+ [-1,1].forEach(s=>{const sp=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.05,16),M(0x9ca3af));sp.rotation.x=Math.PI/2;sp.position.set(s*.27,.26,.16);bb.add(sp)});SDN.bb=bb;
+ const hat=new THREE.Mesh(new THREE.CylinderGeometry(.22,.18,.14,14,1,true),new THREE.MeshLambertMaterial({color:0x111827,side:THREE.DoubleSide}));hat.position.set(X-1.9,.07,Z+1.1);TWN.add(hat);SDN.hat=hat;
+ const sg=signSpr('🕺 Sokak Dansçısı Rüzgâr · Bahşiş = 🎩',4.6,1.15,'#7c3aed');sg.position.set(X,3.6,Z-2.4);TWN.add(sg)}
+const DNC=mkT({n:'🕺 Dansçı Rüzgâr',col:0xf43f5e,leg:0x1e3a8a,cap:0xfacc15,x:SDN.x,z:SDN.z,face:Math.PI,voice:300,lines:()=>['Yo! 🕺 Bu harekete "Tuşkent Fırıldağı" diyorum!','Bahşiş şapkaya kanka, teşekkürler! 🎩','Her gün burada dans ediyorum, akşam 8\'e kadar!','Sen de bir gün benimle dans et! 💃']});DNC.husk=1;DNC.g.rotation.order='YXZ';
+SDN.crowd=[];{const C=[0x2563eb,0x16a34a,0xeab308,0x9333ea,0x0891b2,0xdb2777,0x65a30d,0xea580c,0x334155,0xbe123c];
+  for(let i=0;i<10;i++){const b=mkBody({col:C[i],leg:0x1f2937,skin:[0xf1c27d,0xd4a373,0xe8b88a][i%3]});const a=i/10*Math.PI*2+.3,r=3.4+(i%2)*.7;b.slot={x:SDN.x+Math.cos(a)*r,z:SDN.z+Math.sin(a)*r};
+    const ha=Math.random()*Math.PI*2;b.home={x:SDN.x+Math.cos(ha)*(16+Math.random()*8),z:SDN.z+Math.sin(ha)*(14+Math.random()*6)};b.x=b.home.x;b.z=b.home.z;b.g.position.set(b.x,0,b.z);b.i=i;b.g.userData.bul=1;TWN.add(b.g);
+    b.bub=signSpr('',2,.5,'#111827');b.bub.position.y=2.5;b.bub.visible=false;b.g.add(b.bub);SDN.crowd.push(b)}}
+const SDCH=['Vay be! 😮','Süper! 👏','Bir daha! 🔥','Helal olsun!','Ooooo! 🤩','Kral! 👑','Nasıl yapıyor bunu?!','Bravo! 👏👏'];
+TINT.push({get x(){return DNC.g.visible?SDN.x-1.9:9999},z:SDN.z+1.9,r:1.8,lab:()=>'🎩 F · Dansçıya 5 💵 bahşiş ver',act:()=>{if(TS.m<5){say('💸 Paran yok ama alkışlaman yeter! 👏');return}TS.m-=5;SDN.tip+=5;tsave();ui();
+  say('🕺 Rüzgâr: "Eyvallah kanka! Bu hareket senin için!" 🙌');SDN.mv=4;SDN.pt=0;if(ac)[0,1,2].forEach(k=>setTimeout(()=>tick(1800+k*300,'triangle',.1,.05),k*70))}});
+function sdnBeat(t,d,v){if(!ac||d>30)return;const bt=60/100/2,b=Math.floor(t/bt);if(b===SDN.lb)return;SDN.lb=b;const k=b%8,vol=v*(1-d/30);
+  if(k===0||k===3||k===5)tick(55,'sine',.2,vol*1.8);if(k===2||k===6)nz(ac.currentTime,1800,.9,.12,vol*.8,'bandpass');nz(ac.currentTime,8000,1,.03,vol*.25,'highpass');
+  if(k%4===1)tick([220,262,294,247][(b>>3)%4],'square',.12,vol*.25)}
+function sdnUpd(dt,px,pz){const h=tH(),on=h>=9&&h<20,t=performance.now()/1000,d=Math.hypot(px-SDN.x,pz-SDN.z);DNC.g.visible=on;
+  if(!on){SDN.crowd.forEach(b=>b.g.visible=false);return}SDN.pt+=dt;
+  if(SDN.ph==='dance'&&SDN.pt>55){SDN.ph='rest';SDN.pt=0;if(d<25)say('🕺 Rüzgâr mola verdi. Kalabalık dağılıyor… 👋')}else if(SDN.ph==='rest'&&SDN.pt>18){SDN.ph='dance';SDN.pt=0;SDN.mv=0;if(d<40)say('🕺 Sokak dansçısı yine başladı! İnsanlar toplanıyor! 🎶')}
+  const D=DNC.g,dance=SDN.ph==='dance';if(d<70)sdnBeat(t,d,dance?.13:0);
+  // dans hareketleri: 0 toprock, 1 robot, 2 kafa üstü dönüş, 3 kayma, 4 ters salto
+  D.position.set(SDN.x,0,SDN.z);D.rotation.set(0,Math.PI,0);DNC.legs.forEach(l=>{l.rotation.x=0;l.rotation.z=0});DNC.arms.forEach(a=>{a.rotation.x=0;a.rotation.z=0});DNC.hd.rotation.set(0,0,0);
+  if(dance){const mv=Math.floor(SDN.pt/7+SDN.mv)%5,b=t*Math.PI*2*100/60/2;
+    if(mv===0){D.position.y=Math.abs(Math.sin(b))*.15;DNC.legs[0].rotation.x=Math.sin(b)*.6;DNC.legs[1].rotation.x=-Math.sin(b)*.6;DNC.arms[0].rotation.x=1+Math.sin(b)*.5;DNC.arms[1].rotation.x=1-Math.sin(b)*.5;D.rotation.y=Math.PI+Math.sin(b*.5)*.5}
+    else if(mv===1){const s=Math.floor(b/1.2)%4;DNC.arms[0].rotation.x=[1.57,0,1.57,3][s];DNC.arms[1].rotation.x=[0,1.57,3,1.57][s];DNC.hd.rotation.y=[.4,-.4,0,.4][s];D.rotation.y=Math.PI+[0,.5,-.5,0][s]}
+    else if(mv===2){D.rotation.x=Math.PI;D.position.y=2.05;D.rotation.y=t*9;DNC.legs[0].rotation.z=.7;DNC.legs[1].rotation.z=-.7;DNC.arms.forEach((a,k)=>{a.rotation.z=(k?1:-1)*.4;a.rotation.x=0})}
+    else if(mv===3){const ox=Math.sin(t*1.6)*.9;D.position.x=SDN.x+ox;D.rotation.y=Math.PI/2*Math.sign(Math.cos(t*1.6));DNC.legs[0].rotation.x=Math.sin(b)*.5;DNC.legs[1].rotation.x=-Math.sin(b)*.5;DNC.arms[0].rotation.x=-.3;DNC.arms[1].rotation.x=1.3}
+    else{const p=(t*.9)%1;D.position.y=Math.sin(p*Math.PI)*1.6;D.rotation.x=-p*Math.PI*2;DNC.legs.forEach(l=>l.rotation.x=1.2*Math.sin(p*Math.PI));DNC.arms.forEach(a=>a.rotation.x=2.8)}}
+  else{DNC.arms[1].rotation.x=DNC.talkT>0?1.2+Math.sin(t*8)*.4:.2;DNC.hd.rotation.y=Math.sin(t*.5)*.3}
+  // kalabalık: toplanır, alkışlar, dağılır
+  SDN.ct=(SDN.ct||0)-dt;SDN.crowd.forEach(b=>{b.g.visible=true;const tg=dance&&SDN.pt>b.i*1.2?b.slot:b.home,dx=tg.x-b.x,dz=tg.z-b.z,dd=Math.hypot(dx,dz),mvg=dd>.3;
+    if(mvg){const sp=Math.min(dd,2.6*dt);b.x+=dx/dd*sp;b.z+=dz/dd*sp;b.g.rotation.y=Math.atan2(-dx,-dz);b.wp=(b.wp||0)+dt*9;b.legs.forEach((l,k)=>l.rotation.x=Math.sin(b.wp+k*Math.PI)*.6);b.arms.forEach((a,k)=>{a.rotation.x=Math.sin(b.wp+k*Math.PI+Math.PI)*.4;a.rotation.z=0})}
+    else{b.legs.forEach(l=>l.rotation.x=0);if(tg===b.slot){b.g.rotation.y=Math.atan2(-(SDN.x-b.x),-(SDN.z-b.z));const cl=Math.sin(t*12+b.i)>0;b.arms[0].rotation.x=1.2;b.arms[1].rotation.x=1.2;b.arms[0].rotation.z=cl?-.35:.05;b.arms[1].rotation.z=cl?.35:-.05;
+        b.g.position.y=(SDN.pt%7)<.5&&b.i%2?Math.abs(Math.sin(t*10))*.25:0}else{b.arms.forEach(a=>{a.rotation.x=.1;a.rotation.z=0})}}
+    b.g.position.x=b.x;b.g.position.z=b.z;if(b.bt>0){b.bt-=dt;if(b.bt<=0)b.bub.visible=false}});
+  if(dance&&SDN.ct<=0&&d<35){SDN.ct=1.4+Math.random()*1.5;const here=SDN.crowd.filter(b=>Math.hypot(b.x-b.slot.x,b.z-b.slot.z)<.5);if(here.length){const b=here[Math.floor(Math.random()*here.length)],txt=SDCH[Math.floor(Math.random()*SDCH.length)];
+    b.bub.material.map=cvTex(256,64,(x,w,h)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(2,2,w-4,h-4,18);x.fill();x.fillStyle='#111';x.font='bold 26px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2)});b.bub.material.needsUpdate=true;b.bub.visible=true;b.bt=1.6;
+    if(ac&&d<20)for(let i=0;i<8;i++)setTimeout(()=>nz(ac.currentTime,2500+Math.random()*1500,.7,.03,.05*(1-d/20),'bandpass'),i*60)}}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;

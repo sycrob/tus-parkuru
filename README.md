@@ -103,3 +103,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Kasabanın en güneyinde pembe Tuşkent Düğün Salonu: Ayşe & Mehmet evleniyor.
 - Davul-zurna çalıyor (orijinal melodi), Fadime Teyze mendil sallayarak halay çektiriyor: F ile halaya katıl.
 - Geline/damada çeyrek altın tak (20 💵), düğün pastasından ye, misafirler masalarda oturuyor.
+
+### 🕺 Sokak dansçısı
+- Havuzlu Ev'in yanındaki çimlerde Dansçı Rüzgâr: toprock, robot, kafa üstü dönüş, kayma ve ters salto. Boombox'tan ritim çalar.
+- Dans başlayınca insanlar etrafına toplanıp halka olur, alkışlar, "Vay be!" diye bağırır; mola verince dağılırlar. 🎩 F ile bahşiş ver.
