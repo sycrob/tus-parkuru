@@ -1392,14 +1392,14 @@ function mkCar(t){const g=new THREE.Group(),dk=M(0x1f2937),glass=new THREE.MeshL
 function carMenu(open){DR.menu=open;$('cm').style.display=open?'block':'none'}
 function drGet(i){carMenu(false);if(!TOWN.on||FL.on)return;const t=CTYPES[i];if(DR.car)TWN.remove(DR.car);if(DR.on)eng2(false);
   DR.t=t;DR.car=mkCar(t);DR.h=yaw+Math.PI/2;const lx=P.x,lz=P.z-TZ,rx=Math.cos(yaw),rz=-Math.sin(yaw);
-  DR.x=clamp(lx+rx*3.2,-112,112);DR.z=clamp(lz+rz*3.2,-112,112);if(TBOX.some(b=>Math.abs(DR.x-b.x)<b.w+1.4&&Math.abs(DR.z-b.z)<b.d+1.4)){DR.x=lx;DR.z=lz}
-  DR.car.position.set(DR.x,0,DR.z);DR.car.rotation.y=DR.h;DR.spd=0;drEnter();say('🔑 '+t.n+' senin! Bedava 😎 W/S gaz-fren, A/D direksiyon, C ile in.');chime()}
+  DR.x=clamp(lx+rx*3.2,-112,112);DR.z=clamp(lz+rz*3.2,-234,274);if(Math.abs(TGY(DR.x,DR.z)-TGY(lx,lz))>.5||TBOX.some(b=>Math.abs(DR.x-b.x)<b.w+1.4&&Math.abs(DR.z-b.z)<b.d+1.4)){DR.x=lx;DR.z=lz}
+  DR.car.position.set(DR.x,TGY(DR.x,DR.z),DR.z);DR.car.rotation.y=DR.h;DR.spd=0;drEnter();say('🔑 '+t.n+' senin! Bedava 😎 W/S gaz-fren, A/D direksiyon, C ile in.');chime()}
 function eng2(on){if(!ac)return;if(DR.en){try{DR.en.o.stop()}catch(e){}DR.en=null}if(!on)return;const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();
   o.type='sawtooth';o.frequency.value=40;f.type='lowpass';f.frequency.value=320;g.gain.value=.06;o.connect(f);f.connect(g);g.connect(out);o.start();DR.en={o}}
 function drEnter(){if(!DR.car)return;DR.on=true;P.npc=null;$('tb').style.display='none';eng2(true);TOWN.lab='\u0000';drBtn();cam.position.set(DR.x-Math.cos(DR.h)*9,4,DR.z+TZ+Math.sin(DR.h)*9)}
 function drExit(quiet){if(!DR.on)return;DR.on=false;eng2(false);const lx=-Math.sin(DR.h),lz=-Math.cos(DR.h);let px=DR.x+lx*2.6,pz=DR.z+lz*2.6;
   if(TBOX.some(b=>Math.abs(px-b.x)<b.w&&Math.abs(pz-b.z)<b.d)){px=DR.x-lx*2.6;pz=DR.z-lz*2.6}
-  P.x=px;P.z=pz+TZ;P.y=0;P.vy=0;P.g=TPL;yaw=DR.h-Math.PI/2;pitch=0;TOWN.lab='';drBtn();if(!quiet)say('🚪 Arabadan indin. Araban burada park etti, C ile tekrar binebilirsin.')}
+  if(Math.abs(TGY(px,pz)-TGY(DR.x,DR.z))>.8){px=DR.x;pz=DR.z}P.x=px;P.z=pz+TZ;P.y=TGY(px,pz);P.vy=0;P.g=gPlat(px,pz);rmpUpd();yaw=DR.h-Math.PI/2;pitch=0;TOWN.lab='';drBtn();if(!quiet)say('🚪 Arabadan indin. Araban burada park etti, C ile tekrar binebilirsin.')}
 function drBtn(){const b=$('cb');b.style.display=TOWN.on&&!FL.on&&!HOME.on&&!SCH.on&&!KP.on&&!BLD.on&&!LIB.on&&!DGN.on?'block':'none';b.textContent=DR.on?'🚪 C · Arabadan in':(DR.car&&Math.hypot(P.x-DR.x,P.z-TZ-DR.z)<4.5?'🚗 C · Arabana bin':'🚗 C · Araba al')}
 function carKey(){if(!TOWN.on||FL.on)return;wake();if(DR.on){drExit();return}if(DR.car&&Math.hypot(P.x-DR.x,P.z-TZ-DR.z)<4.5){drEnter();say('🚗 Arabana bindin!');return}carMenu(!DR.menu)}
 function drUpd(dt){
@@ -1407,14 +1407,14 @@ function drUpd(dt){
   if(fw>.1)DR.spd+=(DR.spd<0?30:14)*fw*dt;else if(fw<-.1)DR.spd+=(DR.spd>0?-30:-9)*-fw*dt;else DR.spd-=Math.sign(DR.spd)*Math.min(Math.abs(DR.spd),6*dt);
   if(K.Space)DR.spd-=Math.sign(DR.spd)*Math.min(Math.abs(DR.spd),40*dt);DR.spd=clamp(DR.spd,-9,t.max);
   DR.h+=st*dt*1.9*clamp(DR.spd/8,-1,1);const fx=Math.cos(DR.h),fz=-Math.sin(DR.h);let nx=DR.x+fx*DR.spd*dt,nz=DR.z+fz*DR.spd*dt;
-  const hit=(x,z)=>Math.abs(x)>113||Math.abs(z)>113||TBOX.some(b=>Math.abs(x-b.x)<b.w+1.2&&Math.abs(z-b.z)<b.d+1.2)||CARS.some(c=>Math.abs(x-c.x)<4&&Math.abs(z-c.lz)<2.2);
+  const cy0=TGY(DR.x,DR.z),hit=(x,z)=>Math.abs(x)>113||z<-235||z>275||Math.abs(TGY(x,z)-cy0)>1.2||Math.abs(TGY(x+fx*2,z+fz*2)-TGY(x,z))>2.2||TBOX.some(b=>!(b.y1!==undefined&&cy0>=b.y1-.3)&&Math.abs(x-b.x)<b.w+1.2&&Math.abs(z-b.z)<b.d+1.2)||CARS.some(c=>Math.abs(x-c.x)<4&&Math.abs(z-c.lz)<2.2);
   if(hit(nx,nz)){if(Math.abs(DR.spd)>5&&ac){th(ac.currentTime,70,.2,.7);nz2()}DR.spd*=-.25;nx=DR.x;nz=DR.z}
   TNPC.forEach(n=>{if(Math.hypot(nx-n.x,nz-n.z)<2.4&&Math.abs(DR.spd)>1){DR.spd=0;nx=DR.x;nz=DR.z;if(n.talkT<=0){nSay(n,pick(['Dikkat! 😠','Hey! Yavaş!','Az kalsın! 😱']),2);honk()}}});
-  DR.x=nx;DR.z=nz;DR.car.position.set(nx,0,nz);DR.car.rotation.y=DR.h;
+  DR.x=nx;DR.z=nz;const cy=TGY(nx,nz),slp=Math.atan2(TGY(nx+fx*1.2,nz+fz*1.2)-TGY(nx-fx*1.2,nz-fz*1.2),2.4);DR.car.position.set(nx,cy,nz);DR.car.rotation.y=DR.h;DR.car.rotation.z=slp;
   const lt=DR.car.userData.lt;if(lt){const on=Math.sin(tq*12)>0;lt[0].visible=on;lt[1].visible=!on}
   if(DR.en&&ac)DR.en.o.frequency.setTargetAtTime(40+Math.abs(DR.spd)*4,ac.currentTime,.1);
-  P.x=nx;P.z=nz+TZ;P.y=0;P.vy=0;P.g=TPL;yaw=DR.h-Math.PI/2;
-  const tp=new THREE.Vector3(nx-fx*9,4.2,nz+TZ-fz*9);cam.position.lerp(tp,Math.min(1,dt*5));cam.lookAt(nx+fx*4,1.3,nz+TZ+fz*4)}
+  P.x=nx;P.z=nz+TZ;P.y=cy;P.vy=0;P.g=gPlat(nx,nz);yaw=DR.h-Math.PI/2;rmpUpd();
+  const tp=new THREE.Vector3(nx-fx*9,cy+4.2,nz+TZ-fz*9);cam.position.lerp(tp,Math.min(1,dt*5));cam.lookAt(nx+fx*4,TGY(nx+fx*4,nz+fz*4)+1.3,nz+TZ+fz*4)}
 function nz2(){if(ac)nz(ac.currentTime,900,.8,.15,.5)}
 $('cb').addEventListener('pointerdown',e=>{e.preventDefault();carKey()});
 CTYPES.forEach((t,i)=>{const b=document.createElement('button');b.textContent='['+(i+1)+'] '+t.n+' · Bedava';b.onclick=()=>drGet(i);$('cm').insertBefore(b,$('cmx'))});
@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-2030';
+const VER='2026-12-24-1945';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
