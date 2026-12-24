@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-2225';
+const VER='2026-12-24-2230';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5172,8 +5172,8 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   if(CMV.up[0]&&CMV.up[1])CMV.ut=t;else if(GIL.on&&t-(CMV.ut||0)<.7&&t>CMV.jc&&p(15).y>sh.y+u*.2&&p(16).y>sh.y+u*.2){CMV.jc=t+.7;CMV.ut=0;K.Space=1;CMV.jf=t;setTimeout(()=>{if(CMV.on)K.Space=0},180)}
   // dönme: sağa/sola EĞİL → döner (kalça görünmüyorsa omuzların eğikliğine bakar)
   const lean=vis(23)&&vis(24)?(sh.x-hp.x)/Math.max(.05,Math.hypot(sh.x-hp.x,sh.y-hp.y))*1.0:(p(11).y-p(12).y)/u*.6;CMV.lt=Math.abs(lean)>.16?clamp(lean*3,-1.2,1.2):0;
-  CMV.turn=CMV.lt||(CMV.bt&&(CMV.f>0||CMV.gf>0)?-CMV.bt*(.7+Math.min(.5,Math.abs(bt)-.35)):0);
-  s.textContent=(t-(CMV.jf||0)<.8?'⬆️ ZIPLADI! · ':'')+(GIL.on?'🦍 VR':tgt>=1?'🏃 Koşuyor':tgt>0?'🚶 Yürüyor':'🧍 Duruyor')+(CMV.up[0]||CMV.up[1]?' · 🙌 Kollar havada':'')+(CMV.lt?(CMV.lt>0?' · ↩️ Sola eğik':' · ↪️ Sağa eğik'):CMV.bt?(CMV.bt<0?' · ↩️ Sola dönük':' · ↪️ Sağa dönük'):'')+(GIL.on&&CMV.gf?' · 🦍 Kulaç!':'')}
+  CMV.turn=CMV.lt;
+  s.textContent=(t-(CMV.jf||0)<.8?'⬆️ ZIPLADI! · ':'')+(GIL.on?'🦍 VR':tgt>=1?'🏃 Koşuyor':tgt>0?'🚶 Yürüyor':'🧍 Duruyor')+(CMV.up[0]||CMV.up[1]?' · 🙌 Kollar havada':'')+(CMV.lt?(CMV.lt>0?' · ↩️ Sola eğik':' · ↪️ Sağa eğik'):'')+(GIL.on&&CMV.gf?' · 🦍 Kulaç!':'')}
 {const _ac=avCam;avCam=function(dt){_ac(dt);if(!CMV.on||!AV.b)return;const t=performance.now()/1000;AV.b.arms.forEach((a,i)=>{if(CMV.up[i]){a.rotation.x=Math.PI-.15+Math.sin(t*8+i)*.08;a.rotation.z=(i?-1:1)*.15}else a.rotation.z=0})}}
 
 // ---------- GİRDİ ----------

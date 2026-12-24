@@ -115,7 +115,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 📷 Kamera ile oyna
 - Üstteki "📷 Kamera ile oyna" düğmesine bas, kameraya izin ver (ilk açılışta internet lazım). Belinden yukarısının görünmesi yeter, ayakların görünmese de olur.
-- Yerinde yürü → karakter yürür · hızlı koş → koşar · kolları kaldır → karakter de kaldırır · kolları hızla yukarı savur (ya da zıpla) → zıplar · sağa/sola eğil → döner (dönüp koşmak da olur).
+- Yerinde yürü → karakter yürür · hızlı koş → koşar · kolları kaldır → karakter de kaldırır · kolları hızla yukarı savur (ya da zıpla) → zıplar · sağa/sola eğil → döner.
 - VR Gilla'da: kulaç atar gibi kollarını çevir → ilerlersin · kollarını havaya kaldırıp hızla indir → zıplarsın.
 
 ### 📚 Günlük okul görevi · 😎 Keko Cemil
