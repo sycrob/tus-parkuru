@@ -107,3 +107,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 🕺 Sokak dansçısı
 - Havuzlu Ev'in yanındaki çimlerde Dansçı Rüzgâr: toprock, robot, kafa üstü dönüş, kayma ve ters salto. Boombox'tan ritim çalar.
 - Dans başlayınca insanlar etrafına toplanıp halka olur, alkışlar, "Vay be!" diye bağırır; mola verince dağılırlar. 🎩 F ile bahşiş ver.
+
+### 🛍️ Tuş Çarşı, 🏰 Malikane Tepesi, 🏪 Bakkal
+- Ana yolun güney ucundan yokuş aşağı inen bir yol var; aşağıda düz Tuş Çarşı: TuşBurger, Pofuduk Pizza, Stil Dükkânı, Yılbaşı Pazarı, VR Salonu, cam slime stüdyosu ve TUŞ TV ekranı artık orada.
+- Yukarıda evler kaldı; evlerin yanında Rıza Amca Bakkalı (simit, ayran, çikolata…).
+- Malikane evlerin üstündeki yeşil bir tepeye taşındı, yokuştan çıkılır.
