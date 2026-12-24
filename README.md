@@ -98,3 +98,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Ana yolun kuzey kaldırımında Ahmet Amca oturuyor: F ile 5 💵 bağışla.
 - Güney kaldırımda Keko Kemal: jöleli saç, siyah gözlük, altın zincir, kırmızı scooter ve bas bas çalan hoparlör.
 - Kütüphanede 3D yazıcı: 10 💵'ye ördek, roket, kupa, goril, Hamam Böceği Hakkı ya da basket topu yazdır; katman katman basılıp rafa konur.
+
+### 💒 Düğün salonu
+- Kasabanın en güneyinde pembe Tuşkent Düğün Salonu: Ayşe & Mehmet evleniyor.
+- Davul-zurna çalıyor (orijinal melodi), Fadime Teyze mendil sallayarak halay çektiriyor: F ile halaya katıl.
+- Geline/damada çeyrek altın tak (20 💵), düğün pastasından ye, misafirler masalarda oturuyor.
