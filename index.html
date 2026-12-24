@@ -1307,7 +1307,7 @@ function townUpd(dt){
   if(SCH.on){schUpd(dt);return}
   if(KP.on){clawIdle(dt);kpUpd(dt);return}
   poolUpd(dt,P.x,P.z-TZ);vetUpd(dt,P.x,P.z-TZ);famUpd();thfUpd(dt,P.x,P.z-TZ);husUpd(dt,P.x,P.z-TZ);bulUpd(dt,P.x,P.z-TZ);rchUpd(dt,P.x,P.z-TZ);crsUpd(dt);gntUpd(dt);erkUpd(dt,P.x,P.z-TZ);slmUpd(dt,P.x,P.z-TZ);dlnUpd(dt);kekoUpd(dt,P.x,P.z-TZ);sdnUpd(dt,P.x,P.z-TZ);ttvUpd(P.x,P.z-TZ);realUpd(dt,P.x,P.z-TZ);pgUpd(dt);pg2Upd(dt);drsUpd(dt);xmkUpd();clawIdle(dt);poolNight(tH());if(JT.cd>0)JT.cd-=dt;bpUpd(dt,P.x,P.z-TZ);petUpd(dt,P.x,P.z-TZ);xmUpd(dt);kidsUpd(dt,P.x,P.z-TZ);pzUpd(dt,P.x,P.z-TZ);
-  const tq=performance.now()/1000;let x=clamp(P.x,-115,115),z=clamp(P.z-TZ,-115,278);rmpUpd();
+  const tq=performance.now()/1000;let x=clamp(P.x,-115,115),z=clamp(P.z-TZ,-238,278);rmpUpd();
   TBOX.forEach(b=>{if(b.y1!==undefined&&P.y>=b.y1-.3)return;const dx=x-b.x,dz=z-b.z;if(Math.abs(dx)<b.w&&Math.abs(dz)<b.d){if(b.w-Math.abs(dx)<b.d-Math.abs(dz))x=b.x+Math.sign(dx||1)*b.w;else z=b.z+Math.sign(dz||1)*b.d}});
   if(TOWN.arr)arrUpd(dt);TOWN.tt=(TOWN.tt||0)+dt;if(!TOWN.pol&&TOWN.tt>5&&!FL.on){TOWN.pol=1;POL.app=true;POL.ret=false;say('🚨 Polis Polat sana doğru geliyor…')}
   if(TOWN.cf>0)TOWN.cf-=dt;TOWN.sal-=dt;if(TOWN.sal<=0){TOWN.sal=30;TS.m+=jobPay();tsave();say('💼 Maaş yattı: +'+jobPay()+' 💵'+(TS.job?' ('+JOBS[TS.job].ic+' '+JOBS[TS.job].n+')':''));tick(880,'triangle',.15,.06);TOWN.lab=''}
@@ -2272,10 +2272,10 @@ const CAN=mkT({n:'🛟 Cankurtaran Ceren',col:0xdc2626,leg:0xfacc15,skin:0xe8b88
 TINT.push({x:HP.x+HP.board.x+.9,z:HP.z,r:2.2,lab:()=>'🤸 F · Tramplenden suya atla!',act:()=>{if(DR.on)return;P.x=HP.x+HP.w/2-1.5;P.z=TZ+HP.z;P.y=1.6;P.vy=9;HP.dive=1;yaw=Math.PI/2;say('🤸 Hoop! Suya atladın!');if(ac)tick(400,'sine',.2,.06)}});
 function poolUpd(dt,x,z){const t=performance.now()/1000;HP.wt.offset.set(t*.02,t*.015);HP.wa.position.y=.88+Math.sin(t*1.5)*.02;
   HP.sw.forEach(s=>{s.ph+=dt;s.x+=s.dx*dt;s.z+=s.dz*dt;if(Math.abs(s.x)>HP.w/2-1.2)s.dx*=-1;if(Math.abs(s.z)>HP.d/2-1.2)s.dz*=-1;s.b.g.position.set(s.x,-.55+Math.sin(s.ph*2)*.06,s.z);s.b.g.rotation.y=Math.atan2(-s.dx,-s.dz);s.b.arms.forEach((a,i)=>a.rotation.x=Math.sin(s.ph*4+i*Math.PI)*1.4-1)});
-  const hpI=HPOOLS.find(q=>Math.abs(x-q.x)<q.w/2-.15&&Math.abs(z-q.z)<q.d/2-.15),inP=(Math.abs(x-HP.x)<HP.w/2-.2&&Math.abs(z-HP.z)<HP.d/2-.2)||!!hpI,was=HP.swim>0;HP.swim+=((inP?1:0)-HP.swim)*Math.min(1,dt*5);
+  const hpI=HPOOLS.find(q=>Math.abs(x-q.x)<q.w/2-.15&&Math.abs(z-q.z)<q.d/2-.15),inP=((Math.abs(x-HP.x)<HP.w/2-.2&&Math.abs(z-HP.z)<HP.d/2-.2)||!!hpI)&&P.y<1.2+TGY(P.x,P.z-TZ),was=HP.swim>0;HP.swim+=((inP?1:0)-HP.swim)*Math.min(1,dt*5);
   HPOOLS.forEach((q,i)=>{q.wa.position.y=.86+Math.sin(t*1.4+i)*.015;q.wa.material.opacity=.5+Math.sin(t*.9+i)*.05});
   if(inP&&!was&&HP.swim>.05){const own=hpI&&HOUSES.some(h=>h.id===TS.home&&Math.hypot(h.mx-hpI.x,h.mz-hpI.z)<28);say(hpI?(own?'🏊 Kendi havuzunda yüzüyorsun! Ne güzel, sadece senin! 💦':'🏊 Bu evin havuzunda yüzüyorsun!'):'🏊 Suya girdin! Yüzüyorsun… Çıkmak için kenara yüz.');if(ac){nz(ac.currentTime,700,.7,.5,.3,'bandpass')}}
-  if(HP.dive&&P.y<=.01){HP.dive=0;if(ac){nz(ac.currentTime,600,.6,.7,.4,'bandpass');th(ac.currentTime,70,.2,.3)}say('💦 ŞLAP! Süper atlayış!')}
+  if(P.g&&P.g.dv)HP.dive=1;if(HP.dive&&P.y<=.01&&P.g&&!P.g.dv){HP.dive=0;if(ac){nz(ac.currentTime,600,.6,.7,.4,'bandpass');th(ac.currentTime,70,.2,.3)}say('💦 ŞLAP! Süper atlayış!')}
   if(inP&&ac&&(HP.sp-=dt)<=0&&(K.KeyW||K.KeyS||K.KeyA||K.KeyD||J.x||J.y)){HP.sp=.55;nz(ac.currentTime,1100,1.4,.22,.06,'bandpass')}}
 // ---------- YILBAŞI AĞACI (şehrin tam ortası) ----------
 const XM={x:0,z:0,lights:[],gt:0};
@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-1930';
+const VER='2026-12-24-2030';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -3918,10 +3918,10 @@ function thfUpd(dt,px,pz){const h=tH(),night=h>=20||h<5.5,mx=night?6:3;
         if(t.hz&&TS.home===t.hz.id&&d>14&&TS.m>0){const k=Math.min(10,TS.m);TS.m-=k;t.loot+=k;tsave();ui();say('😱 Bir hırsız evinden '+k+' 💵 çaldı! Çabuk, yakala onu! 🦹');if(ac)tick(180,'sawtooth',.4,.05)}
         thfGoal(t)}else{vx=gx/gd;vz=gz/gd;sp=2.4}}
     if(sp){const l=Math.hypot(vx,vz)||1;let nx=t.x+vx/l*sp*dt,nz=t.z+vz/l*sp*dt;
-      if(Math.abs(nx)>112||Math.abs(nz)>85){nx=clamp(nx,-112,112);nz=clamp(nz,-85,85);if(t.run){nx+=(-vz/l)*sp*dt*2;nz+=(vx/l)*sp*dt*2}}
+      if(Math.abs(nx)>112||nz>85||nz<-235){nx=clamp(nx,-112,112);nz=clamp(nz,-235,85);if(t.run){nx+=(-vz/l)*sp*dt*2;nz+=(vx/l)*sp*dt*2}}
       TBOX.forEach(b=>{if(!b.w)return;const ax=nx-b.x,az=nz-b.z;if(Math.abs(ax)<b.w+.3&&Math.abs(az)<b.d+.3){if(b.w+.3-Math.abs(ax)<b.d+.3-Math.abs(az))nx=b.x+Math.sign(ax||1)*(b.w+.3);else nz=b.z+Math.sign(az||1)*(b.d+.3)}});
       t.x=nx;t.z=nz;t.g.rotation.y=Math.atan2(-vx,-vz)}
-    t.g.position.set(t.x,0,t.z);poseB(t,sp?Math.sin(tm*(t.run?14:8)+t.ph)*.8:0,dt)})}
+    t.g.position.set(t.x,TGY(t.x,t.z),t.z);poseB(t,sp?Math.sin(tm*(t.run?14:8)+t.ph)*.8:0,dt)})}
 
 // ---------- her evin içi farklı ----------
 HOME.box0=HOME.box;
@@ -4051,7 +4051,7 @@ function bldEnter(a){if(DR.on){say('🚗 Önce arabadan in (C)!');return}carMenu
   S.background.set(0xede9fe);S.fog.color.set(0xede9fe);if(!BLD.fog)BLD.fog=[S.fog.near,S.fog.far];S.fog.near=40;S.fog.far=90;fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;TOWN.lab='';
   if(!a)say('🏢 Tuş Apartmanı\'na hoş geldin! 🪜 Merdivenlere yürüyüp ileri basarak üst katlara tırman. Yeşil kapılar boş daire!');if(ac)tick(200,'triangle',.25,.06);ui()}
 function bldLeave(quiet,toApt){BLD.on=false;BLD.g.visible=false;pl=pl.filter(p=>!BLD.pl.includes(p));P.clm=null;$('ab').style.display='none';TOWN.lab='';if(quiet||toApt)return;
-  S.fog.near=BLD.fog[0];S.fog.far=BLD.fog[1];BLD.fog=null;P.x=62;P.z=TZ+15.5-1.6;P.y=0;P.vy=0;P.g=TPL;yaw=Math.PI;pitch=0;fdIn=1;say('🏙️ Apartmandan çıktın.');ui()}
+  S.fog.near=BLD.fog[0];S.fog.far=BLD.fog[1];BLD.fog=null;P.x=62;P.z=TZ+15.5+HDZ-1.6;P.y=TOPY;P.vy=0;P.g=PLT;yaw=Math.PI;pitch=0;fdIn=1;say('🏙️ Apartmandan çıktın.');ui()}
 function bldUpd(dt){P.x=clamp(P.x,-7.6,7.6);P.z=clamp(P.z,BZ-7.6,BZ+5.6);if(P.y<-1){P.y=0;P.vy=0}
   const x=P.x,z=P.z-BZ,t=performance.now()/1000;let near=null,nd=1.9;
   if(P.y<.6&&Math.hypot(x,z-5.4)<nd){near={k:'door'};nd=Math.hypot(x,z-5.4)}
@@ -4825,7 +4825,7 @@ function slpRule(dt){const h=tH(),m=TCK.m;if(h>=8&&h<20){SLP.w={};return}if(!TOW
   if(h>=22&&h<23&&!SLP.w.a){SLP.w.a=1;say('🌙 Saat 22:00! Eve git ve yatağında uyu 🛏️ Yoksa gece yarısı hırsızlar seni yakalar! 🦹')}
   if(m>=23*60+30&&!SLP.w.b){SLP.w.b=1;say('⚠️ Saat 23:30! Hemen yatağına git! 🛏️'+(TS.home<0?' (Evin yoksa otelde kalabilirsin 🏨)':''))}
   if(h<5&&!SLP.w.c){SLP.w.c=1;if(HOME.on)slpStart(true);else if(out)slpAttack()}}
-function slpAttack(){SLP.att=true;SLP.at2=0;try{THF.forEach((t,i)=>{if(!t.on)thfSpawn(t);const a=i*2.1;t.x=P.x+Math.cos(a)*2.2;t.z=P.z-TZ+Math.sin(a)*2.2;t.g.position.set(t.x,0,t.z);t.g.rotation.y=Math.atan2(-(P.x-t.x),-(P.z-TZ-t.z));t.g.visible=true;t.cd=99})}catch(e){}
+function slpAttack(){SLP.att=true;SLP.at2=0;try{THF.forEach((t,i)=>{if(!t.on)thfSpawn(t);const a=i*2.1;t.x=P.x+Math.cos(a)*2.2;t.z=P.z-TZ+Math.sin(a)*2.2;t.g.position.set(t.x,TGY(t.x,t.z),t.z);t.g.rotation.y=Math.atan2(-(P.x-t.x),-(P.z-TZ-t.z));t.g.visible=true;t.cd=99})}catch(e){}
   say('😱 Gece yarısı oldu ve dışarıdasın! HIRSIZLAR seni çevirdi!');if(ac)[0,3,6].forEach((k,j)=>setTimeout(()=>tick(220-k*15,'sawtooth',.4,.08),j*250))}
 function slpAttUpd(dt){SLP.at2+=dt;const c=SLP.at2,fd=$('fd');THF.forEach(t=>{if(t.on){t.g.rotation.y=Math.atan2(-(P.x-t.x),-(P.z-TZ-t.z));t.arms[0].rotation.x=1.3+Math.sin(c*14)*.3}});
   cam.position.set(P.x,P.y+1.7-Math.min(1.2,c*.5),P.z);cam.rotation.set(Math.min(.7,c*.3),yaw+Math.sin(c*6)*.08,Math.min(.6,c*.25),'YXZ');
@@ -5071,47 +5071,6 @@ function sdnUpd(dt,px,pz){const h=tH(),on=h>=9&&h<20,t=performance.now()/1000,d=
     b.bub.material.map=cvTex(256,64,(x,w,h)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(2,2,w-4,h-4,18);x.fill();x.fillStyle='#111';x.font='bold 26px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h/2)});b.bub.material.needsUpdate=true;b.bub.visible=true;b.bt=1.6;
     if(ac&&d<20)for(let i=0;i<8;i++)setTimeout(()=>nz(ac.currentTime,2500+Math.random()*1500,.7,.03,.05*(1-d/20),'bandpass'),i*60)}}}
 
-// ---------- 🛍️ TUŞ ÇARŞI: yokuş aşağı yol + aşağıda düz alan (marketler) · 🏰 Malikane tepesi · 🏪 Bakkal ----------
-const PLZY=-10,HILY=6;
-function TGY(x,z){if(z>=170&&Math.abs(x)<=67)return PLZY;if(z>120&&z<170)return Math.abs(x)<5.2?PLZY*(z-120)/50:0;
-  if(x>-48.5&&x<-41.5&&z>=33&&z<=46.6)return HILY*(z-33)/13.6;if(x>-67&&x<-23&&z>46.5&&z<80.5)return HILY;return 0}
-const PLZ={x:0,y:PLZY,z:TZ+225,w:134,d:110,k:5},HILP={x:-45,y:HILY,z:TZ+63.5,w:44,d:34,k:9},EXTL={x:-62.5,y:0,z:TZ+145,w:115,d:50,k:3},EXTR={x:62.5,y:0,z:TZ+145,w:115,d:50,k:3},RMP={x:1e6,y:0,z:0,w:1.6,d:1.6,k:11,tol:1.2};
-[PLZ,HILP,EXTL,EXTR,RMP].forEach(p=>pl.push(p));
-function gPlat(x,z){const y=TGY(x,z);return y<=PLZY+.01?PLZ:y>=HILY-.01?HILP:Math.abs(y)<.01?TPL:RMP}
-// 1) çarşı binalarını aşağı indir (z>172 olan her şey)
-TWN.children.forEach(c=>{if(c.position.z>172&&Math.abs(c.position.x)<70)c.position.y+=PLZY});
-TNPC.forEach(n=>{if(n.z>172){n.gy=PLZY;n.g.position.y=PLZY}});
-SLM.y=PLZY;TTV.c.position.y+=PLZY;TTV.c.lookAt(SLM.x,1.45+PLZY,TZ+SLM.z-1.3);
-// 2) Malikane tepeye çıksın
-TWN.children.forEach(c=>{const p=c.position;if(p.x>-68&&p.x<-22&&p.z>45&&p.z<82)p.y+=HILY});
-TBOX.push({x:-45,z:63.5,w:22,d:17,y1:HILY});
-// 3) görseller
-{const L=c=>new THREE.MeshLambertMaterial({color:c}),A=(w,h,d,c,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='number'?L(c):c);k.position.set(x,y,z);TWN.add(k);return k};
- const grass=L(0x4d9a2a),stone=L(0x8b8178),road=L(0x3f3f46);
- // yokuş yolu
- const len=Math.hypot(50,10),rp=new THREE.Mesh(new THREE.PlaneGeometry(10,len),road);rp.rotation.x=-Math.PI/2+Math.atan2(10,50);rp.position.set(0,-5+.03,145);TWN.add(rp);
- const ln=new THREE.Mesh(new THREE.PlaneGeometry(.25,len),new THREE.MeshBasicMaterial({color:0xfacc15}));ln.rotation.copy(rp.rotation);ln.position.set(0,-5+.06,145);TWN.add(ln);
- [-1,1].forEach(s=>{const w=A(.5,10,50,stone,s*5.45,-5,145);for(let z=121;z<170;z+=3){const k=A(.12,.9,.12,0xe5e7eb,s*5.4,.45,z)}A(.1,.08,50,0xe5e7eb,s*5.4,.9,145);
-   TBOX.push({x:s*5.45,z:145,w:.4,d:25,y1:0})});
- // üst düzlük uzantısı (yolun iki yanı)
- [[-62.5],[62.5]].forEach(([x])=>{const g=new THREE.Mesh(new THREE.PlaneGeometry(115,50),grass);g.rotation.x=-Math.PI/2;g.position.set(x,.01,145);TWN.add(g)});
- // uçurum duvarı ve çarşı zemini
- [-1,1].forEach(s=>{A(61,10,1,stone,s*36,-5,170.5);TBOX.push({x:s*36,z:170.2,w:30.8,d:.6,y1:0});A(61,.3,.3,0xe5e7eb,s*36,.95,170.2);for(let x=6;x<66;x+=3)A(.12,.9,.12,0xe5e7eb,s*x,.45,170.2)});
- const pv=cvTex(256,256,(x,w,h)=>{x.fillStyle='#8a8178';x.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)%2?'#9c9287':'#a89e92';x.fillRect(i*32+1,j*32+1,30,30)}});pv.wrapS=pv.wrapT=THREE.RepeatWrapping;pv.repeat.set(24,20);
- const pz=new THREE.Mesh(new THREE.PlaneGeometry(134,110),new THREE.MeshLambertMaterial({map:pv}));pz.rotation.x=-Math.PI/2;pz.position.set(0,PLZY+.01,225);TWN.add(pz);
- A(134,10,1,stone,0,PLZY-5,280.5);[-1,1].forEach(s=>A(1,10,111,stone,s*67.5,PLZY-5,225));
- [-1,1].forEach(s=>{A(1,1.1,111,0x65a30d,s*66.5,PLZY+.55,225);TBOX.push({x:s*66.5,z:225,w:.6,d:56})});A(134,1.1,1,0x65a30d,0,PLZY+.55,279.5);TBOX.push({x:0,z:279.5,w:67,d:.6});
- // çarşı süsleri: ağaçlar, banklar, lambalar, havuz
- [[-55,200],[-55,250],[55,200],[55,250],[-20,262],[20,262],[-55,270],[55,270]].forEach(([x,z])=>{A(.5,3,.5,0x6b4423,x,PLZY+1.5,z);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,0),L(0x15803d));c.position.set(x,PLZY+4.2,z);TWN.add(c);TBOX.push({x,z,w:.5,d:.5})});
- [[-18,212],[18,212],[-18,244],[18,244]].forEach(([x,z])=>{A(2.4,.12,.7,0x92400e,x,PLZY+.55,z);A(2.4,.6,.12,0x92400e,x,PLZY+.85,z+.32);[-1,1].forEach(q=>A(.1,.5,.6,0x374151,x+q*1.1,PLZY+.25,z))});
- [[-25,178],[25,178],[-45,215],[45,215],[-45,245],[45,245],[0,262]].forEach(([x,z])=>{A(.18,4.5,.18,0x374151,x,PLZY+2.25,z);const b=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),new THREE.MeshBasicMaterial({color:0xfff7cc}));b.position.set(x,PLZY+4.6,z);TWN.add(b)});
- const sg=signSpr('⬇️ TUŞ ÇARŞI · Marketler',6,1.5,'#b45309');sg.position.set(0,4.2,118);TWN.add(sg);[-1,1].forEach(s=>{A(.25,3.4,.25,0x374151,s*5.4,1.7,118)});
- const sg2=signSpr('🛍️ TUŞ ÇARŞI',7,1.75,'#b45309');sg2.position.set(0,PLZY+5.5,176);TWN.add(sg2);
- // Malikane tepesi (yeşil tepe + yokuş)
- const hl=A(44,HILY,34,L(0x5b8c32),-45,HILY/2,63.5);const ht=new THREE.Mesh(new THREE.PlaneGeometry(44,34),grass);ht.rotation.x=-Math.PI/2;ht.position.set(-45,HILY+.02,63.5);TWN.add(ht);
- const hr=new THREE.Mesh(new THREE.PlaneGeometry(7,Math.hypot(13.6,HILY)),L(0xd6cfc4));hr.rotation.x=-Math.PI/2-Math.atan2(HILY,13.6);hr.position.set(-45,HILY/2+.03,39.8);TWN.add(hr);
- [-1,1].forEach(s=>{A(.4,HILY,13.6,stone,-45+s*3.7,HILY/2-.02,39.8);TBOX.push({x:-45+s*3.7,z:39.8,w:.3,d:6.8,y1:HILY})});
- const hs=signSpr('🏰 Malikane Tepesi ⬆️',4.6,1.15,'#991b1b');hs.position.set(-45,3,32);TWN.add(hs)}
 // 4) 🏪 BAKKAL (yukarıda, evlerin yanında)
 const BKL={x:13,z:44,k:0};
 {const X=BKL.x,Z=BKL.z;hb(8,3.6,6,M(0xfef3c7),X,1.8,Z,1);bx(TWN,8.4,.3,6.4,M(0x166534),X,3.75,Z);for(let i=0;i<8;i++){const a=bx(TWN,1,.08,1.6,M(i%2?0xffffff:0x16a34a),X-3.5+i,3.2,Z-3.7);a.rotation.x=.35}
@@ -5121,8 +5080,65 @@ const BKLN=mkT({n:'🧔 Bakkal Rıza Amca',col:0x1e3a8a,leg:0x44403c,cap:0xfffff
 const BKI=[['🥯 Simit',2],['🥛 Ayran',2],['🍫 Çikolata',3],['🍞 Ekmek',2],['🍬 Sakız',1],['🧃 Meyve suyu',3],['🍦 Dondurma',4]];
 TINT.push({x:BKL.x-1,z:BKL.z-4.6,r:2,lab:()=>{const it=BKI[BKL.k%BKI.length];return '🏪 F · '+it[0]+' al ('+it[1]+' 💵)'},act:()=>{const it=BKI[BKL.k%BKI.length];if(TS.m<it[1]){say('💸 Paran yetmiyor evladım! '+it[0]+' '+it[1]+' 💵.');return}TS.m-=it[1];tsave();ui();BKL.k++;
   say('🏪 Rıza Amca: "Buyur, '+it[0]+'! Afiyet olsun!" 😋');if(ac)[0,4].forEach((k,j)=>setTimeout(()=>tick(880+k*40,'triangle',.08,.05),j*90))}});
-// 5) yerler için yardımcılar
-function rmpUpd(){const x=P.x,z=P.z-TZ,inR=(Math.abs(x)<5.6&&z>119&&z<171)||(x>-49&&x<-41&&z>32&&z<47.2);if(inR){RMP.x=P.x;RMP.z=P.z;RMP.y=TGY(x,z)}else RMP.x=1e6}
+// ---------- 🏘️ EV TEPESİ (yukarıda sadece evler) · yokuş aşağı yol · aşağıda kasaba + 🛍️ Tuş Çarşı (çimen) ----------
+const PLZY=0,TOPY=10,HILY=16,HDZ=-220;
+function TGY(x,z){if(z<=-137){if(x>-67&&x<-23&&z>-173.5&&z<-139.5)return HILY;if(x>-48.5&&x<-41.5&&z>=-187&&z<=-173.4)return TOPY+(HILY-TOPY)*(z+187)/13.6;return TOPY}
+  if(z<-117&&Math.abs(x)<5.2)return TOPY*(-117-z)/20;return 0}
+const PLZ={x:0,y:0,z:TZ+200,w:240,d:162,k:5},PLT={x:0,y:TOPY,z:TZ-188.5,w:236,d:103,k:9},HILP={x:-45,y:HILY,z:TZ-156.5,w:44,d:34,k:9},TPLN={x:0,y:0,z:TZ-127.5,w:240,d:21,k:3},RMP={x:1e6,y:0,z:0,w:1.6,d:1.6,k:11,tol:1.2};
+[PLZ,PLT,HILP,TPLN].forEach(p=>pl.push(p));pl.unshift(RMP);
+function gPlat(x,z){const y=TGY(x,z);return y>=HILY-.01?HILP:Math.abs(y-TOPY)<.01?PLT:y<.01?(z>120?PLZ:z<-117?TPLN:TPL):RMP}
+// 1) evleri tepeye taşı
+{const R=[[-70,-58,15.2,31],[-44,-32,15.2,31],[12,50,15.2,34.5],[56,68.5,15.2,32],[-68,-22,45,82],[28,62,50,78],[72,92,62,80],[-98,-82,20,36],[8,18,38,48]];
+ const inR=(x,z)=>R.some(([a,b,c,d])=>x>a&&x<b&&z>c&&z<d);const FAMG=new Set(FAMN.map(n=>n.g));
+ TWN.children.forEach(c=>{if(c.userData&&c.userData.body&&!FAMG.has(c)&&c!==BKLN.g)return;const p=c.position;if(inR(p.x,p.z)){p.z+=HDZ;p.y+=TOPY}});
+ TBOX.forEach(b=>{if(inR(b.x,b.z))b.z+=HDZ});
+ TINT.forEach(t=>{const dx=Object.getOwnPropertyDescriptor(t,'x'),dz=Object.getOwnPropertyDescriptor(t,'z');if(dx&&'value' in dx&&dz&&'value' in dz&&inR(t.x,t.z))t.z+=HDZ});
+ TNPC.forEach(n=>{if(inR(n.x,n.z)){n.z+=HDZ;n.gy=TOPY;n.g.position.z=n.z;n.g.position.y=TOPY}});
+ HOUSES.forEach(h=>{h.z+=HDZ;h.mz+=HDZ});APTS.forEach(a=>a.mz+=HDZ);if(typeof HPOOLS!=='undefined')HPOOLS.forEach(q=>{if(inR(q.x,q.z))q.z+=HDZ});
+ BKL.z+=HDZ;
+ // Malikane kendi tepesine (+6)
+ TWN.children.forEach(c=>{const p=c.position;if(p.x>-68&&p.x<-22&&p.z>45+HDZ&&p.z<82+HDZ&&!(c.userData&&c.userData.body))p.y+=HILY-TOPY});
+ TBOX.push({x:-45,z:-156.5,w:22,d:17,y1:HILY})}
+// 2) görseller: tepe, yokuş, uçurum, çarşı çimeni
+{const L=c=>new THREE.MeshLambertMaterial({color:c}),A=(w,h,d,c,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='number'?L(c):c);k.position.set(x,y,z);TWN.add(k);return k};
+ const gr=cvTex(256,256,(x,w,h)=>{x.fillStyle='#4f9a2c';x.fillRect(0,0,w,h);for(let i=0;i<1400;i++){x.fillStyle=Math.random()<.5?'rgba(40,110,30,.5)':'rgba(120,190,70,.4)';x.fillRect(Math.random()*w,Math.random()*h,2,3)}});gr.wrapS=gr.wrapT=THREE.RepeatWrapping;
+ const G=(w,d,x,y,z,rep)=>{const t=gr.clone();t.needsUpdate=true;t.repeat.set(w/10,d/10);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshLambertMaterial({map:t}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);TWN.add(m);return m};
+ const stone=L(0x8b8178),road=L(0x3f3f46);
+ // aşağıdaki çarşı alanı: çimen
+ G(240,162,0,.02,200);[-1,1].forEach(s=>{A(1,1.1,162,0x65a30d,s*119.5,.55,200)});A(240,1.1,1,0x65a30d,0,.55,280.5);TBOX.push({x:0,z:280.5,w:120,d:.6});
+ [[-25,178],[25,178],[-45,215],[45,215],[-45,245],[45,245],[0,262],[-70,200],[70,200],[-70,250],[70,250]].forEach(([x,z])=>{A(.18,4.5,.18,0x374151,x,2.25,z);const b=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),new THREE.MeshBasicMaterial({color:0xfff7cc}));b.position.set(x,4.6,z);TWN.add(b)});
+ [[-55,200],[-55,255],[55,200],[55,255],[-20,265],[20,265],[-90,215],[90,215],[-90,260],[90,260]].forEach(([x,z])=>{A(.5,3,.5,0x6b4423,x,1.5,z);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,0),L(0x15803d));c.position.set(x,4.2,z);TWN.add(c);TBOX.push({x,z,w:.5,d:.5})});
+ [[-18,212],[18,212],[-18,244],[18,244]].forEach(([x,z])=>{A(2.4,.12,.7,0x92400e,x,.55,z);A(2.4,.6,.12,0x92400e,x,.85,z+.32);[-1,1].forEach(q=>A(.1,.5,.6,0x374151,x+q*1.1,.25,z))});
+ const s2=signSpr('🛍️ TUŞ ÇARŞI',7,1.75,'#b45309');s2.position.set(0,5.5,176);TWN.add(s2);
+ // kuzey: düzlük şeridi + yokuş + Ev Tepesi
+ G(240,21,0,.01,-127.5);
+ const rl=Math.hypot(20,TOPY),rp=new THREE.Mesh(new THREE.PlaneGeometry(10,rl),road);rp.rotation.x=-Math.PI/2-Math.atan2(TOPY,20);rp.position.set(0,TOPY/2+.03,-127);TWN.add(rp);
+ const ln=new THREE.Mesh(new THREE.PlaneGeometry(.25,rl),new THREE.MeshBasicMaterial({color:0xfacc15}));ln.rotation.copy(rp.rotation);ln.position.set(0,TOPY/2+.06,-127);TWN.add(ln);
+ [-1,1].forEach(s=>{A(.5,TOPY,20,stone,s*5.45,TOPY/2,-127);TBOX.push({x:s*5.45,z:-127,w:.4,d:10,y1:TOPY});A(.1,.08,20,0xe5e7eb,s*5.4,TOPY+.9,-127);for(let z=-136;z<-117;z+=3)A(.12,.9,.12,0xe5e7eb,s*5.4,TOPY*(-117-z)/20+.45,z)});
+ const cl=A(236,TOPY,103,L(0x6b5a45),0,TOPY/2,-188.5);G(236,103,0,TOPY+.02,-188.5);
+ [-1,1].forEach(s=>{TBOX.push({x:s*61,z:-137.6,w:55.8,d:.6,y1:TOPY})});
+ for(let x=-115;x<=115;x+=3)if(Math.abs(x)>6)A(.12,.9,.12,0xe5e7eb,x,TOPY+.45,-137.4);A(109,.08,.1,0xe5e7eb,-61.5,TOPY+.9,-137.4);A(109,.08,.1,0xe5e7eb,61.5,TOPY+.9,-137.4);
+ [-210,-166].forEach(z=>{A(230,.06,9,road,0,TOPY+.04,z);for(let x=-110;x<110;x+=8)A(3,.08,.25,0xfacc15,x,TOPY+.06,z)});A(10,.06,48,road,0,TOPY+.04,-162);
+ const s1=signSpr('🏘️ EV TEPESİ ⬆️ · ⬇️ Kasaba ve Çarşı',7,1.75,'#166534');s1.position.set(0,TOPY+4.5,-139);TWN.add(s1);[-1,1].forEach(s=>A(.25,3.4,.25,0x374151,s*5.4,TOPY+1.7,-139));
+ const s0=signSpr('⬆️ EV TEPESİ',5,1.25,'#166534');s0.position.set(0,4.2,-114);TWN.add(s0);
+ // Malikane tepesi
+ const hl=A(44,HILY-TOPY,34,L(0x5b8c32),-45,TOPY+(HILY-TOPY)/2,-156.5);G(44,34,-45,HILY+.02,-156.5);
+ const hr=new THREE.Mesh(new THREE.PlaneGeometry(7,Math.hypot(13.6,HILY-TOPY)),L(0xd6cfc4));hr.rotation.x=-Math.PI/2-Math.atan2(HILY-TOPY,13.6);hr.position.set(-45,TOPY+(HILY-TOPY)/2+.03,-180.2);TWN.add(hr);
+ [-1,1].forEach(s=>{A(.4,HILY-TOPY,13.6,stone,-45+s*3.7,TOPY+(HILY-TOPY)/2,-180.2);TBOX.push({x:-45+s*3.7,z:-180.2,w:.3,d:6.8,y1:HILY})});
+ const hs=signSpr('🏰 Malikane Tepesi ⬆️',4.6,1.15,'#991b1b');hs.position.set(-45,TOPY+3,-188.5);TWN.add(hs)}
+// 3) çıkışlardan sonra doğru yüksekliğe koy + yokuş platformu
+function rmpUpd(){const x=P.x,z=P.z-TZ,inR=(Math.abs(x)<5.6&&z<-116&&z>-138)||(x>-49&&x<-41&&z>-188&&z<-173);if(inR){RMP.x=P.x;RMP.z=P.z;RMP.y=TGY(x,z)}else RMP.x=1e6;
+  if(P.g===TPL&&(z>120||z<-117||Math.abs(TGY(x,z))>.5)){P.y=TGY(x,z);P.g=gPlat(x,z)}}
+// 4) 🏊 halk havuzuna ATLAMA KULESİ
+{const X=HP.x-HP.w/2-1.4,Z=HP.z,Hh=5,L=c=>new THREE.MeshLambertMaterial({color:c}),A=(w,h,d,c,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),L(c));k.position.set(x,y,z);TWN.add(k);return k};
+ [[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]].forEach(([a,b])=>A(.15,Hh,.15,0xe5e7eb,X+a,Hh/2,Z+b));A(2,.25,2,0x0ea5e9,X,Hh-.12,Z);A(3.6,.14,.7,0xf8fafc,X+2.6,Hh-.05,Z);A(.3,.3,.3,0x0ea5e9,X+1.1,Hh-.3,Z);
+ [-.45,.45].forEach(o=>A(.08,Hh+.3,.08,0xfacc15,X+o,Hh/2,Z+1.12));for(let i=0;i<12;i++)A(.9,.06,.06,0xfacc15,X,.35+i*.4,Z+1.12);
+ [-1,1].forEach(s=>A(2,.06,.06,0xe5e7eb,X,Hh+.7,Z+s*.95));const sg=signSpr('🏊 ATLAMA KULESİ · merdivene yürü, ileri bas',4.6,1.1,'#0369a1');sg.position.set(X,Hh+1.8,Z);TWN.add(sg);
+ pl.push({x:X,y:Hh,z:TZ+Z,w:2,d:2,lad:Hh,k:12},{x:X+2.6,y:Hh,z:TZ+Z,w:3.6,d:.7,k:14,dv:1});TBOX.push({x:X,z:Z,w:.9,d:.9,y1:Hh});HP.tw={x:X,z:Z}}
+// 5) aşağıda yürüyen insanlar
+{const C=[0x2563eb,0x16a34a,0xeab308,0x9333ea,0x0891b2,0xdb2777,0x65a30d,0xea580c,0x334155,0xbe123c],N=['Ayla','Cem','Deniz','Gül','Kerem','Lale','Mert','Nur','Okan','Pelin'],LN=[['Çarşıya alışverişe geldim! 🛍️','TuşBurger\'in patatesi efsane! 🍟'],['Bugün hava çok güzel! ☀️','Çimenlerde yürümeyi seviyorum 🌿'],['Yılbaşı pazarından hediye aldım 🎁','Dansçı Rüzgâr\'ı izledin mi? 🕺']];
+ [[-60,185,-60,265],[60,185,60,265],[-100,200,100,200],[-100,250,100,250],[-30,180,-30,270],[30,180,30,270],[-80,-30,-80,60],[80,-40,80,50],[-40,-100,40,-100],[-100,120,100,120]].forEach((sg,i)=>mkT({n:'🙂 '+N[i],col:C[i],leg:0x1f2937,seg:sg,spd:1.3+(i%3)*.2,voice:220+i*25,lines:()=>LN[i%3]}))}
+
 
 {const _hL=homeLeave;homeLeave=function(q){_hL(q);if(!q&&!HOME.on&&TOWN.on&&!BLD.on){const y=TGY(P.x,P.z-TZ);if(y){P.y=y;P.g=gPlat(P.x,P.z-TZ)}}}}
 {const _tE=townEnter;townEnter=function(){_tE.apply(this,arguments);const y=TGY(P.x,P.z-TZ);if(y){P.y=y;P.g=gPlat(P.x,P.z-TZ)}}}

@@ -108,7 +108,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Havuzlu Ev'in yanındaki çimlerde Dansçı Rüzgâr: toprock, robot, kafa üstü dönüş, kayma ve ters salto. Boombox'tan ritim çalar.
 - Dans başlayınca insanlar etrafına toplanıp halka olur, alkışlar, "Vay be!" diye bağırır; mola verince dağılırlar. 🎩 F ile bahşiş ver.
 
-### 🛍️ Tuş Çarşı, 🏰 Malikane Tepesi, 🏪 Bakkal
-- Ana yolun güney ucundan yokuş aşağı inen bir yol var; aşağıda düz Tuş Çarşı: TuşBurger, Pofuduk Pizza, Stil Dükkânı, Yılbaşı Pazarı, VR Salonu, cam slime stüdyosu ve TUŞ TV ekranı artık orada.
-- Yukarıda evler kaldı; evlerin yanında Rıza Amca Bakkalı (simit, ayran, çikolata…).
-- Malikane evlerin üstündeki yeşil bir tepeye taşındı, yokuştan çıkılır.
+### 🏡 Ev Tepesi, 🏰 Malikane Tepesi, 🌿 Çimenli Aşağı Şehir
+- Bütün evler (ve Rıza Amca Bakkalı) kuzeydeki yüksek Ev Tepesi'nde toplandı; tepede evlerden başka bir şey yok.
+- Malikane, evlerin de üstündeki ayrı bir tepede; kendi yokuşundan çıkılır.
+- Ev Tepesi'nden aşağı inen bir yokuş yol var. Aşağıdaki her şey (dükkânlar, okul, havuz, Yılbaşı ağacı, VR Salonu, TUŞ TV…) çimenli düz alanda; sokaklarda yürüyen insanlar var.
+- Halk havuzunda atlama kulesi: merdivenden W ile tırman, sağa dön, tahtadan suya atla — 💦 ŞLAP!
