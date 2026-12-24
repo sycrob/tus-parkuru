@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-2230';
+const VER='2026-12-24-2240';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5145,7 +5145,7 @@ async function cmvStart(){if(CMV.busy)return;CMV.busy=1;const s=$('cms');$('cmw'
       try{CMV.pl=await mk('GPU')}catch(e){CMV.pl=await mk('CPU')}}
     catch(e){CMV.busy=0;s.textContent='⚠️ Algılayıcı yüklenemedi (internet?)';say('⚠️ Kamera hareket algılayıcısı yüklenemedi. İnternete bağlı olman lazım.');cmvStop(1);return}}
   CMV.busy=0;CMV.on=true;CMV.cr=[];CMV.bh=[];CMV.sg={k:{l:0,c:[]},w:{l:0,c:[]},b:{l:0,c:[]}};CMV.my=undefined;$('cmb').textContent='📷 Kamerayı kapat';if(!AV.tp)camToggle();
-  say('📷 Kamera açık! Belinden yukarısı görünsün yeter, ayakların görünmesi şart değil. Yerinde yürü → yürür · hızlı koş → koşar · kollar yukarı → kollar yukarı · kolları hızla yukarı savur ya da zıpla → zıplar · sağa/sola eğil → döner · VR Gilla\'da: kulaç at → ilerler, kolları kaldırıp hızla indir → zıplar');cmvLoop()}
+  say('📷 Kamera açık! Belinden yukarısı görünsün yeter, ayakların görünmesi şart değil. Yerinde yürü → yürür · hızlı koş → koşar · kollar yukarı → kollar yukarı · kolları hızla yukarı savur ya da zıpla → zıplar · iki elini sağa/sola uzat → o tarafa döner · VR Gilla\'da: kulaç at → ilerler, kolları kaldırıp hızla indir → zıplar');cmvLoop()}
 function cmvStop(keep){CMV.on=false;CMV.f=0;CMV.turn=0;CMV.up=[0,0];K.Space=0;if(CMV.stream)CMV.stream.getTracks().forEach(t=>t.stop());CMV.stream=null;$('cmb').textContent='📷 Kamera ile oyna';if(!keep)$('cmw').style.display='none'}
 function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('cmv'),now=performance.now();if(!CMV.pl||v.readyState<2||now-CMV.pt<55)return;CMV.pt=now;
   let r;try{r=CMV.pl.detectForVideo(v,now)}catch(e){return}const L=r&&r.landmarks&&r.landmarks[0];const s=$('cms');
@@ -5168,12 +5168,16 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   const sw=Math.max(.03,Math.abs(p(11).x-p(12).x)),bt=(sh.x-p(0).x)/sw+((p(12).z||0)-(p(11).z||0))/sw*.5;CMV.bt=Math.abs(bt)>.35?Math.sign(bt):0;
   // VR (Gilla): kulaç at → ilerle · kolları havaya kaldırıp hızla indir → zıpla
   if(vis(15)&&vis(16)){const pw=CMV.pw,ws=pw&&t-pw[4]<.5?(Math.hypot(p(15).x-pw[0],p(15).y-pw[1])+Math.hypot(p(16).x-pw[2],p(16).y-pw[3]))/u/(t-pw[4]):0;CMV.pw=[p(15).x,p(15).y,p(16).x,p(16).y,t];CMV.ae=(CMV.ae||0)*.8+ws*.2}else CMV.ae=(CMV.ae||0)*.8;
-  CMV.gf=GIL.on?(CMV.ae>2.4?1:CMV.ae>1.3?.6:0):0;
+  // kulaç: kollar sırayla büyük daire çizmeli (biri yukarıda biri aşağıda, yer değiştirir) → her vuruşta kısa itiş
+  const vv=i=>(L[i].visibility===undefined?1:L[i].visibility)>.75;
+  if(GIL.on&&vv(15)&&vv(16)){const d=(p(15).y-p(16).y)/u,g=d>.7?1:d<-.7?-1:0,hi=Math.min(p(15).y,p(16).y)<sh.y-u*.2;if(g&&hi&&g!==CMV.sl){if(CMV.sl)CMV.st2=t;CMV.sl=g}}
+  CMV.gf=GIL.on&&t-(CMV.st2||-9)<.7&&CMV.ae>1.2?1:0;
   if(CMV.up[0]&&CMV.up[1])CMV.ut=t;else if(GIL.on&&t-(CMV.ut||0)<.7&&t>CMV.jc&&p(15).y>sh.y+u*.2&&p(16).y>sh.y+u*.2){CMV.jc=t+.7;CMV.ut=0;K.Space=1;CMV.jf=t;setTimeout(()=>{if(CMV.on)K.Space=0},180)}
   // dönme: sağa/sola EĞİL → döner (kalça görünmüyorsa omuzların eğikliğine bakar)
-  const lean=vis(23)&&vis(24)?(sh.x-hp.x)/Math.max(.05,Math.hypot(sh.x-hp.x,sh.y-hp.y))*1.0:(p(11).y-p(12).y)/u*.6;CMV.lt=Math.abs(lean)>.16?clamp(lean*3,-1.2,1.2):0;
+  // dönme: İKİ ELİ birden sağa uzat → sağa dön · iki eli sola uzat → sola dön (görüntü aynalı değil: kişinin sağı resmin solu)
+  CMV.lt=0;if(vis(15)&&vis(16)&&!(CMV.up[0]&&CMV.up[1])){if(p(15).x<p(12).x&&p(16).x<p(12).x-u*.35)CMV.lt=-1;else if(p(16).x>p(11).x&&p(15).x>p(11).x+u*.35)CMV.lt=1}
   CMV.turn=CMV.lt;
-  s.textContent=(t-(CMV.jf||0)<.8?'⬆️ ZIPLADI! · ':'')+(GIL.on?'🦍 VR':tgt>=1?'🏃 Koşuyor':tgt>0?'🚶 Yürüyor':'🧍 Duruyor')+(CMV.up[0]||CMV.up[1]?' · 🙌 Kollar havada':'')+(CMV.lt?(CMV.lt>0?' · ↩️ Sola eğik':' · ↪️ Sağa eğik'):'')+(GIL.on&&CMV.gf?' · 🦍 Kulaç!':'')}
+  s.textContent=(t-(CMV.jf||0)<.8?'⬆️ ZIPLADI! · ':'')+(GIL.on?'🦍 VR':tgt>=1?'🏃 Koşuyor':tgt>0?'🚶 Yürüyor':'🧍 Duruyor')+(CMV.up[0]||CMV.up[1]?' · 🙌 Kollar havada':'')+(CMV.lt?(CMV.lt>0?' · ↩️ Eller solda':' · ↪️ Eller sağda'):'')+(GIL.on&&CMV.gf?' · 🦍 Kulaç!':'')}
 {const _ac=avCam;avCam=function(dt){_ac(dt);if(!CMV.on||!AV.b)return;const t=performance.now()/1000;AV.b.arms.forEach((a,i)=>{if(CMV.up[i]){a.rotation.x=Math.PI-.15+Math.sin(t*8+i)*.08;a.rotation.z=(i?-1:1)*.15}else a.rotation.z=0})}}
 
 // ---------- GİRDİ ----------
