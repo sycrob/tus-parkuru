@@ -121,3 +121,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 📚 Günlük okul görevi · 😎 Keko Cemil
 - Her gün okulda boş sıraya otur (F), 1 dakika dersi dinle → +15 💵.
 - Okuldan çıkınca çömelmiş Keko Cemil telefonundan şarkı açar ve 1 lira ister.
+
+### 🎤 Sesle bas
+- Üstteki "🎤 Sesle bas" düğmesine bas, mikrofona izin ver. Artık ekrandaki düğmenin adını söylemen yeter (örn. "Konuş", "Araba al", "Derse otur", "Gözlüğü çıkar") ya da tuşu söyle ("ef tuşu", "te", "ve", "boşluk").
+- VR Gilla'da "Konuş"a basmana gerek yok: direkt konuş, botlar duyar ("dur", "gel", "kaçın", "zıplayın", "selam").

@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-2250';
+const VER='2026-12-24-2300';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5186,6 +5186,37 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   CMV.turn=CMV.lt;
   s.textContent=(t-(CMV.jf||0)<.8?'⬆️ ZIPLADI! · ':'')+(GIL.on?'🦍 VR':tgt>=1?'🏃 Koşuyor':tgt>0?'🚶 Yürüyor':'🧍 Duruyor')+(CMV.up[0]||CMV.up[1]?' · 🙌 Kollar havada':'')+(CMV.lt?(CMV.lt>0?' · ↩️ Eller solda':' · ↪️ Eller sağda'):'')+(GIL.on&&CMV.gf?' · 🦍 Kulaç!':'')}
 {const _ac=avCam;avCam=function(dt){_ac(dt);if(!CMV.on||!AV.b)return;const t=performance.now()/1000;AV.b.arms.forEach((a,i)=>{if(CMV.up[i]){a.rotation.x=Math.PI-.15+Math.sin(t*8+i)*.08;a.rotation.z=(i?-1:1)*.15}else a.rotation.z=0})}}
+
+// ---------- 🎤 SESLE BAS: düğmenin adını ya da tuşu söyle, kendiliğinden basılsın ----------
+var VOX={on:false,r:null,done:{}};
+{const b=document.createElement('button');b.id='vxb';b.textContent='🎤 Sesle bas';const c=$('cmb')||$('tpb');c.parentNode.insertBefore(b,c.nextSibling);b.onclick=()=>{b.blur();VOX.on?voxStop():voxStart()}}
+const vxN=t=>(t||'').toLocaleLowerCase('tr').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,' ').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/â/g,'a').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const VXK={a:'KeyA',be:'KeyB',ce:'KeyC',c:'KeyC',de:'KeyD',e:'KeyE',ef:'KeyF',f:'KeyF',ge:'KeyG',g:'KeyG',he:'KeyH',h:'KeyH',i:'KeyI',je:'KeyJ',ke:'KeyK',k:'KeyK',le:'KeyL',l:'KeyL',me:'KeyM',m:'KeyM',ne:'KeyN',n:'KeyN',o:'KeyO',pe:'KeyP',p:'KeyP',ku:'KeyQ',q:'KeyQ',re:'KeyR',r:'KeyR',se:'KeyS',s:'KeyS',te:'KeyT',t:'KeyT',u:'KeyU',ve:'KeyV',v:'KeyV',ye:'KeyY',y:'KeyY',ze:'KeyZ',z:'KeyZ',x:'KeyX',iks:'KeyX',w:'KeyW',bosluk:'Space',space:'Space',escape:'Escape',esc:'Escape',bir:'Digit1',iki:'Digit2',uc:'Digit3',dort:'Digit4',bes:'Digit5'};
+function voxKey(code){const o={code,key:code.replace(/^Key|^Digit/,'').toLowerCase(),bubbles:true};dispatchEvent(new KeyboardEvent('keydown',o));K[code]=1;setTimeout(()=>{K[code]=0;dispatchEvent(new KeyboardEvent('keyup',o))},260)}
+function voxPress(el){if(el.id==='jb'){voxKey('Space');return}if(el.dataset.c||el.id==='cb'){const o={bubbles:true,cancelable:true,pointerId:77,isPrimary:true};el.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>el.dispatchEvent(new PointerEvent('pointerup',o)),220)}else el.click()}
+function voxCands(){const out=[];document.querySelectorAll('button,[data-c],#ab,#cb,#jb,[onclick]').forEach(el=>{if(el.id==='vxb')return;const r=el.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<0||r.top>innerHeight)return;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0||el.disabled)return;
+  let w=vxN(el.textContent).split(' ').filter(Boolean);if(w.length>1&&w[0].length===1)w=w.slice(1);if(w.length)out.push({el,w})});return out}
+function voxHeard(raw,fin){const t=' '+vxN(raw)+' ';if(t.trim()==='')return false;const ws=t.trim().split(' ');
+  // 1) tuş adı: "ef", "ef tuşu", "te tuşuna bas", "boşluk"
+  const kw=ws.filter(w=>!/^(tusu|tusuna|tus|bas|basin|basar|misin)$/.test(w));if(kw.length===1&&VXK[kw[0]]&&(ws.length===1||ws.length<=4&&ws.some(w=>/^(tus|tusu|tusuna|bas)$/.test(w)))){voxKey(VXK[kw[0]]);say('🎤 "'+raw.trim()+'" → '+VXK[kw[0]].replace(/^Key|^Digit/,'')+' tuşu');return true}
+  // 2) ekrandaki düğmeler: adını söyle
+  let best=null,bs=0;const C=voxCands();C.forEach(c=>{let n=0;for(let i=0;i<Math.min(3,c.w.length);i++){if(t.includes(' '+c.w.slice(0,i+1).join(' ')+' ')||(i===c.w.length-1&&t.includes(' '+c.w.slice(0,i+1).join(' '))))n=i+1;else break}
+    const need=Math.min(2,c.w.length);let sc=n>=need?n+(n===c.w.length?.5:0):0;if(!sc&&n===1&&c.w[0].length>=4&&C.filter(d=>d.w[0]===c.w[0]).length===1)sc=.8;if(sc>bs){bs=sc;best=c}});
+  if(best){if(GIL.on&&best.el.id==='gilmic'){say('🎤 Zaten dinliyorum, direkt konuş!');return true}voxPress(best.el);say('🎤 "'+raw.trim()+'" → '+best.w.join(' '));return true}
+  // 3) kısa komutlar
+  if(/ zipla /.test(t)&&!GIL.on){voxKey('Space');return true}
+  return false}
+function voxStart(){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc){say('🚫 Bu tarayıcı sesi yazıya çeviremiyor. iPad\'de Safari ile dene.');return}
+  const r=new SRc();r.lang='tr-TR';r.continuous=true;r.interimResults=true;VOX.done={};
+  r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i],tx=res[0].transcript,key=i+':'+(VOX.sid||0);if(VOX.done[key])continue;
+      const hit=voxHeard(tx,res.isFinal);if(hit){VOX.done[key]=1;continue}if(res.isFinal){VOX.done[key]=1;if(GIL.on&&typeof gilHeard==='function')gilHeard(tx)}}};
+  r.onend=()=>{VOX.sid=(VOX.sid||0)+1;VOX.done={};if(VOX.on)setTimeout(()=>{try{r.start()}catch(e){}},150)};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){voxStop();say('🚫 Mikrofon izni verilmedi.')}};
+  try{r.start()}catch(e){say('🚫 Mikrofon açılamadı.');return}VOX.r=r;VOX.on=true;$('vxb').textContent='🎤 Dinliyorum (kapat)';$('vxb').style.background='#16a34a';$('vxb').style.color='#fff';
+  say('🎤 Sesle bas açık! Ekrandaki düğmenin adını söyle (örn. "Konuş", "Araba al", "Derse otur") ya da tuşu söyle (örn. "ef tuşu", "te", "ve"). VR\'da direkt konuş, botlar duyar.')}
+function voxStop(){VOX.on=false;try{VOX.r&&VOX.r.stop()}catch(e){}VOX.r=null;const b=$('vxb');b.textContent='🎤 Sesle bas';b.style.background='';b.style.color=''}
+{const _gm=gilMic;gilMic=function(){if(VOX.on){say('🎤 Zaten dinliyorum, direkt konuş! Botlar seni duyuyor.');if(!GIL.an)gilLevel(true);return}_gm()}}
+{const _gs=gilStart;gilStart=function(){_gs.apply(this,arguments);if(VOX.on&&GIL.on&&!GIL.an)gilLevel(true)}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
