@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-24-2240';
+const VER='2026-12-24-2250';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -4705,7 +4705,7 @@ function gilInfect(b,quiet){if(b==='p'){GIL.pinf=true;GIL.hands.forEach(h=>h.fur
   b.inf=true;b.fur.color.set(0xff4d1a);if(b.fur.emissive)b.fur.emissive.set(0x7a1a00);if(!quiet&&ac)tick(260,'square',.15,.07)}
 function gilStart(mp){if(DR.on){say('🚗 Önce arabadan in (C)!');return}gilBuild();if(!GIL.colF)GIL.colF=GIL.col;GIL.map=mp||'f';if(GIL.map==='b')gilBuildB();GIL.col=GIL.map==='b'?GIL.colB:GIL.colF;GIL.ox=GIL.map==='b'?1000:0;GIL.bg.position.x=GIL.ox;gilVoiceUI();carMenu(false);$('cb').style.display='none';$('ab').style.display='none';GIL.on=true;GIL.g.visible=true;TWN.visible=false;
   GIL.fog=[S.fog.near,S.fog.far,S.fog.color.getHex(),S.background.getHex()];{const B=GIL.map==='b';S.fog.near=B?8:25;S.fog.far=B?48:80;S.fog.color.set(B?0xd9cf8f:0x9bc4a8);S.background.set(B?0xd9cf8f:0x9bc4a8)}$('gilui').style.display='block';$('hud').style.visibility='hidden';
-  GIL.msg=(t,d)=>{$('gilmsg').textContent=t;GIL.mt=d};{const sp=GIL.map==='b'?[0,6]:[0,20];P.x=GIL.ox+sp[0];P.z=GLZ+sp[1]}P.y=0;GIL.vx=GIL.vz=GIL.vy=0;yaw=0;pitch=-.05;GIL.hands.forEach(h=>h.visible=true);
+  GIL.msg=(t,d)=>{$('gilmsg').textContent=t;GIL.mt=d};{const sp=GIL.map==='b'?[0,6]:[0,20];P.x=GIL.ox+sp[0];P.z=GLZ+sp[1]}P.y=0;GIL.vx=GIL.vz=GIL.vy=0;GIL.gr=null;yaw=0;pitch=-.05;GIL.hands.forEach(h=>h.visible=true);
   $('gilmask').style.opacity=.9;setTimeout(()=>{$('gilmask').style.opacity=0},900);fdIn=1;$('fd').style.background='#000';$('fd').style.opacity=1;
   say((GIL.map==='b'?'🟨 BACKROOMS! Sarı labirentte sınıfı, spor salonunu ve balkonu bul! ':'')+'🎤 Konuş düğmesiyle gorillere "dur", "gel" diyebilirsin! 🥽 GILLA: Sen bir gorilsin! İleri bas = ellerinle yere vurup ilerle, ZIPLA = büyük sıçrayış, duvara doğru gidersen tırmanırsın!');gilRound();if(ac)[0,5,7,12].forEach((k,j)=>setTimeout(()=>tick(330*Math.pow(2,k/12),'triangle',.2,.06),j*110))}
 function gilEnd(){GIL.on=false;if(GIL.mic){GIL.mic=false;try{GIL.sr.stop()}catch(e){}}gilLevel(false);if($('gilmic'))$('gilmic').style.background='#0009';GIL.g.visible=false;TWN.visible=true;GIL.hands.forEach(h=>h.visible=false);$('gilui').style.display='none';$('hud').style.visibility='';
@@ -4725,10 +4725,17 @@ function gilUpd(dt){const t=performance.now()/1000;if(fdIn>0){fdIn-=dt;$('fd').s
   if(G.wall&&il>.1){GIL.vy=Math.max(GIL.vy,6);GIL.sl=(GIL.sl||0)+dt*9;GIL.cl=1}else GIL.cl=0;
   GIL.vy-=22*dt;x+=GIL.vx*dt;z+=GIL.vz*dt;y+=GIL.vy*dt;
   for(const c of GIL.col){const top=c.h,bot=c.y0||0;let inside;if(c.k==='c')inside=Math.hypot(x-c.x,z-c.z)<c.r+.35;else inside=Math.abs(x-c.x)<c.w+.35&&Math.abs(z-c.z)<c.d+.35;if(inside&&y<top-.45&&y+1.4>bot){[x,z]=gilPush(c,x,z)}}
+  // 🧗 tutunma: havadayken (zıplarken) iki kolunu kaldırırsan yakındaki bir yere tutunup üstüne çıkarsın
+  if(CMV.on&&CMV.up[0]&&CMV.up[1]&&!onG&&!GIL.gr){for(const c of GIL.col){const top=c.h,dh=top-y;if(dh<.3||dh>3.2||(c.y0||0)>y+2)continue;let near;if(c.k==='c')near=Math.hypot(x-c.x,z-c.z)<c.r+1.1;else near=Math.abs(x-c.x)<c.w+1.1&&Math.abs(z-c.z)<c.d+1.1;
+    if(near){let tx,tz;if(c.k==='c'){const dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz)||1,r=Math.max(0,c.r-.45);tx=c.x+dx/d*r;tz=c.z+dz/d*r}else{tx=clamp(x,c.x-c.w+.45,c.x+c.w-.45);tz=clamp(z,c.z-c.d+.45,c.z+c.d-.45)}
+      GIL.gr={t:0,y0:y,x0:x,z0:z,tx,tz,ty:top+.03};GIL.msg('🧗 Tutundun! Yukarı çıkıyorsun…',1.2);if(ac){tick(180,'triangle',.1,.08);nz(ac.currentTime,400,.8,.1,.06,'bandpass')}break}}}
+  if(GIL.gr){const g=GIL.gr;g.t+=dt*1.6;const k=Math.min(1,g.t),ky=Math.min(1,k/.6),kx=Math.max(0,(k-.5)/.5);y=g.y0+(g.ty-g.y0)*ky*ky*(3-2*ky);x=g.x0+(g.tx-g.x0)*kx;z=g.z0+(g.tz-g.z0)*kx;GIL.vx=GIL.vz=0;GIL.vy=0;GIL.cl=1;
+    if(k>=1){GIL.gr=null;y=g.ty;if(ac)tick(520,'triangle',.08,.06)}}
   const G2=gilGround(x,z,y);if(y<G2.gy){y=G2.gy;if(GIL.vy<-6&&ac)tick(110,'sine',.1,.08);GIL.vy=0}[x,z]=GIL.clamp(x,z,38);{const cy=GIL.ceil(x,z);if(y>cy-1.5){y=cy-1.5;if(GIL.vy>0)GIL.vy=0}}
   gilListen(dt);P.x=x+GIL.ox;P.z=GLZ+z;P.y=y;cam.position.set(x+GIL.ox,y+1.25,GLZ+z);cam.rotation.set(pitch,yaw,0);gilBonkUpd(dt,x,y,z);
   // el animasyonu: yere vurma
   const sl=GIL.sl||0;GIL.hands.forEach((h,i)=>{const ph=sl+i*Math.PI,hit=Math.sin(ph);h.position.set(h.s*.42,-.55+(onG||GIL.cl?Math.max(0,hit)*.25:.15),-.7-(onG||GIL.cl?Math.max(0,-hit)*.3:.1));h.rotation.x=-.25+(onG?hit*.3:-.4)});
+  if(CMV.on)GIL.hands.forEach((h,i)=>{if(CMV.up[i]||GIL.gr){const w=Math.sin(performance.now()/120+i)*.04;h.position.set(h.s*.55,.1+(GIL.gr?.15:0)+w,-.6);h.rotation.x=1.2}});
   const ss=Math.floor(sl/Math.PI);if(ss!==GIL.ls){GIL.ls=ss;if(ac&&(onG||GIL.cl))nz(ac.currentTime,500,.8,.06,.05,'bandpass')}
   if(GIL.ph==='play'){GIL.t+=dt;const all=[...GIL.bots.map(b=>({x:b.x,z:b.z,inf:b.inf,b})),{x,z,inf:GIL.pinf,b:'p'}];
     if(GIL.cmd){GIL.cmd.t-=dt;if(GIL.cmd.t<=0)GIL.cmd=null}if(GIL.sayT>0){GIL.sayT-=dt;if(GIL.sayT<=0)$('gilsay').textContent=''}
