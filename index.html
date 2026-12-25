@@ -123,7 +123,7 @@ let bonus=0,rb=0,tc=0,best=0,tk=0,lvA=0,lvB=0;
 try{const s=JSON.parse(localStorage.getItem('tusv6')||'null');if(s){bonus=s.bonus||0;tc=s.tc||0;best=s.best||0;tk=s.tk===undefined?tc:s.tk;lvA=s.lvA||0;lvB=s.lvB||0}}catch(e){}
 const spdNow=()=>7+bonus+rb;
 const save=()=>{try{localStorage.setItem('tusv6',JSON.stringify({bonus,tc,best,tk,lvA,lvB}))}catch(e){}};
-const say=t=>{if(typeof SHO!=='undefined'&&SHO.rec)return;$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').innerHTML='&nbsp;',3500)};
+const say=t=>{if(typeof SHO!=='undefined'&&SHO.rec)return;$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').innerHTML='&nbsp;',Math.min(9000,3500+String(t).length*45))};
 // ---------- 3D ----------
 // Gerçekçi grafik: tüm mat malzemeler fizik tabanlı (PBR) malzemeye döner
 {const LB=THREE.MeshLambertMaterial;THREE.MeshLambertMaterial=function(p){return new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:.03},p||{}))};THREE.MeshLambertMaterial.prototype=LB.prototype}
@@ -3212,7 +3212,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-2330';
+const VER='2026-12-25-2345';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5170,7 +5170,7 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   CMV.up=[vis(15)&&p(15).y<p(11).y-u*.35?1:0,vis(16)&&p(16).y<p(12).y-u*.35?1:0];
   // zıplama: gövde (omuz+burun) hızla yukarı çıkarsa ya da iki kol hızla yukarı savrulursa
   const by=(sh.y*2+p(0).y)/3,wy=(p(15).y+p(16).y)/2;CMV.bh.push([t,by/u,wy/u]);while(CMV.bh.length&&t-CMV.bh[0][0]>.4)CMV.bh.shift();
-  if(CMV.bh.length>=2&&t>CMV.jc&&!(typeof VCM!=='undefined'&&VCM.rec)&&!(typeof SHO!=='undefined'&&SHO.rec)){let mxB=-1e9,mxW=-1e9;CMV.bh.forEach(a=>{mxB=Math.max(mxB,a[1]);mxW=Math.max(mxW,a[2])});const rB=mxB-by/u,rW=mxW-wy/u;
+  if(CMV.bh.length>=2&&t>CMV.jc&&!(typeof VCM!=='undefined'&&VCM.rec)&&!(typeof SHO!=='undefined'&&(SHO.rec||SHO.on))){let mxB=-1e9,mxW=-1e9;CMV.bh.forEach(a=>{mxB=Math.max(mxB,a[1]);mxW=Math.max(mxW,a[2])});const rB=mxB-by/u,rW=mxW-wy/u;
     if(rB>.35||(!SHO.on&&rW>1.6&&CMV.up[0]&&CMV.up[1])){CMV.jc=t+.7;CMV.bh=[];K.Space=1;CMV.jf=t;setTimeout(()=>{if(CMV.on)K.Space=0},180)}}
   // adım sayma: ayak görünmese de olur → dizler, kol sallama ya da omuz sallanması (hangisi en çok)
   const sg3=(k,v,th)=>{const o=CMV.sg[k];const g=v>th?1:v<-th?-1:0;if(g&&g!==o.l){o.l=g;o.c.push(t)}while(o.c.length&&t-o.c[0]>1.6)o.c.shift();return o.c};
@@ -5323,7 +5323,7 @@ var SHO={on:false,rec:null,ry:0};
  const fr=document.createElement('div');fr.id='shfr';fr.style.cssText='position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:9/16;box-shadow:0 0 0 3000px rgba(0,0,0,.6);border:3px solid #fff;border-radius:6px;pointer-events:none;z-index:15;display:none';
  fr.innerHTML='<div id="shrec" style="display:none;position:absolute;top:8px;left:8px;background:#dc2626;color:#fff;font:800 13px system-ui;padding:3px 8px;border-radius:8px">⏺️ REC 0:00</div>';
  ($('w')||document.body).appendChild(fr);const ui=document.createElement('div');ui.id='shui';ui.style.cssText='position:absolute;left:10px;bottom:10px;z-index:22;display:none;flex-direction:column;gap:6px';
- ui.innerHTML='<button id="shb" style="width:auto;margin:0;padding:10px 14px;border-radius:14px;font-weight:800;background:#dc2626;color:#fff">⏺️ Kaydı başlat</button><button id="shx" style="width:auto;margin:0;padding:8px 12px;border-radius:12px">🚪 Shorts\'tan çık</button><div id="shhelp" style="background:rgba(15,23,42,.8);color:#fff;font:600 11px system-ui;padding:6px 8px;border-radius:10px;max-width:180px;line-height:1.35">🙌 Kollarını oynat → karakterin de oynatır<br>⬆️ Zıpla → zıplar<br>🔄 Arkanı dön → arkasını döner<br>🗣️ Konuş → ağzını açar</div>';
+ ui.innerHTML='<button id="shb" style="width:auto;margin:0;padding:10px 14px;border-radius:14px;font-weight:800;background:#dc2626;color:#fff">⏺️ Kaydı başlat</button><button id="shx" style="width:auto;margin:0;padding:8px 12px;border-radius:12px">🚪 Shorts\'tan çık</button><div id="shhelp" style="background:rgba(15,23,42,.8);color:#fff;font:600 11px system-ui;padding:6px 8px;border-radius:10px;max-width:180px;line-height:1.35">🙌 Kollarını oynat → karakterin de oynatır<br>🔄 Arkanı dön → arkasını döner<br>🗣️ Konuş → ağzını açar</div>';
  ($('w')||document.body).appendChild(ui);$('shb').onclick=e=>{e.stopPropagation();$('shb').blur();SHO.rec?shoStop():shoRec()};$('shx').onclick=e=>{e.stopPropagation();$('shx').blur();shoExit()};
  const b=document.createElement('button');b.id='vcsh';b.textContent='📱 Shorts videosu çek';b.style.cssText='width:auto;margin:0;padding:8px 12px;border-radius:12px;font-weight:800;background:#dc2626;color:#fff';const vu=$('vcui');vu.insertBefore(b,$('vcd'));b.onclick=e=>{e.stopPropagation();b.blur();shoEnter()};
  SHO.oc=document.createElement('canvas');SHO.oc.width=720;SHO.oc.height=1280}
@@ -5358,7 +5358,7 @@ function shoPost(dt){P.x=SHO.sv[0];P.z=SHO.sv[1];yaw=SHO.sv[2];SHK.forEach((k,i)
   SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?35:22));const m=shoMouth(b),op=SHO.lv>.05;m.visible=op;m.scale.set(.8+SHO.lv*.7,.2+SHO.lv*2.4,1);
   // kamera: karakterin karşısında
   const bx=b.g.position.x,by=b.g.position.y,bz=b.g.position.z;cam.position.set(bx+fx*2.7,by+1.65,bz+fz*2.7);cam.lookAt(bx,by+1.35,bz)}
-{const _u0=upd;upd=function(dt){if(VCM.rec||SHO.rec){K.Space=0;if(typeof J!=='undefined'&&J.jump)J.jump=0}_u0(dt)}}
+{const _u0=upd;upd=function(dt){if(VCM.rec||SHO.rec||SHO.on){K.Space=0;if(typeof J!=='undefined'&&J.jump)J.jump=0}_u0(dt)}}
 {const _u=upd;upd=function(dt){if(SHO.on&&(!TOWN.on||GIL.on))shoExit();if(SHO.on){shoPre();_u(dt);shoPost(dt);return}_u(dt)}}
 
 async function shoMic(on){if(!on){if(SHO.ms){SHO.ms.getTracks().forEach(t=>t.stop());SHO.ms=null}if(SHO.msrc){try{SHO.msrc.disconnect()}catch(e){}SHO.msrc=null}SHO.an=null;return}
@@ -5544,8 +5544,9 @@ const PXN={};function pxNoise(seed){if(PXN[seed])return PXN[seed];const c=docume
 function avPixel(b){if(!b||b.pix)return;b.pix=1;let n=0;b.g.traverse(o=>{if(!o.isMesh||o.isSprite)return;const m=o.material;if(!m||Array.isArray(m))return;
   if(m.map&&m.map.image&&m.map.image.width){const src=m.map.image,c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(src,0,0,16,16);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;o.material=m.clone();o.material.map=t;o.material.needsUpdate=true;return}
   if(m.color&&!m.map&&(o.geometry&&o.geometry.type==='BoxGeometry')){o.material=m.clone();o.material.map=pxNoise(1+(n++%5));o.material.needsUpdate=true}})}
-function avLids(b){if(!b||b.lids)return b&&b.lids;const g=new THREE.Group(),sk=new THREE.MeshBasicMaterial({color:avHex((AVC&&AVC.skin)||0xf1c27d)}),ln=new THREE.MeshBasicMaterial({color:0x111111});
-  [-.094,.094].forEach(x=>{const l=new THREE.Mesh(new THREE.PlaneGeometry(.12,.13),sk);l.rotation.y=Math.PI;l.position.set(x,.047,-.316);g.add(l);const k=new THREE.Mesh(new THREE.PlaneGeometry(.11,.022),ln);k.rotation.y=Math.PI;k.position.set(x,.035,-.318);g.add(k)});g.visible=false;b.hd.add(g);b.lids=g;return g}
+function avLids(b){if(!b||b.lids)return b&&b.lids;const sk=avHex((AVC&&AVC.skin)||0xf1c27d),t=cvTex(128,64,(x,w,h)=>{x.fillStyle=sk;x.fillRect(0,0,w,h);x.fillStyle='rgba(0,0,0,.11)';x.fillRect(0,0,w,h);x.strokeStyle='#111';x.lineWidth=7;x.lineCap='round';x.lineJoin='round';
+  x.beginPath();x.moveTo(18,16);x.lineTo(40,32);x.lineTo(18,48);x.stroke();x.beginPath();x.moveTo(110,16);x.lineTo(88,32);x.lineTo(110,48);x.stroke()});
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(.34,.17),new THREE.MeshBasicMaterial({map:t}));g.rotation.y=Math.PI;g.position.set(0,.045,-.317);g.visible=false;b.hd.add(g);b.lids=g;return g}
 {const _ar=avRefresh;avRefresh=function(){_ar();avPixel(AV.b)};avPixel(AV.b)}
 // yüz algılayıcı (gözler): sadece Shorts'ta, kamera açıkken
 async function cmvFaceLoad(){if(CMV.fl||CMV.flb)return;CMV.flb=1;try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
