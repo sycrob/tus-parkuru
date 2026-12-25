@@ -139,5 +139,5 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Musa Amca: "Hepimiz aynıyız! Farklılık yapmayınız!" diye sesleniyor.
 
 ### 📱 Shorts stüdyosu
-- Kamerayı tutunca "📱 Shorts videosu çek" → stüdyoda karakterin Pıtır 👾 (uzaylı yaratık). Hareket yok; kollarını nereye götürürsen Pıtır'ın kolu oraya gider, zıplarsan zıplar, arkanı dönersen arkasını döner, konuşunca ağzını açar.
+- Kamerayı tutunca "📱 Shorts videosu çek" → stüdyoda kendi karakterin var. Hareket yok; kollarını nereye götürürsen karakterin kolu oraya gider, zıplarsan zıplar, arkanı dönersen arkasını döner, konuşunca ağzını açar.
 - "Kaydı başlat" / "Bitir" → dikey (9:16) video, sesinle birlikte → Fotoğraflar'a kaydet.

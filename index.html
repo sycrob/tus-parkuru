@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-1815';
+const VER='2026-12-25-1825';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5319,7 +5319,7 @@ var SHO={on:false,rec:null,y:0,vy:0,ry:0,SX:0,SZ:-400000};
    for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.08+Math.random()*.15)+')';x.beginPath();x.arc(Math.random()*w,Math.random()*h,4+Math.random()*16,0,7);x.fill()}})}));bg.position.set(0,6,-4);G.add(bg);
  const fl=new THREE.Mesh(new THREE.CircleGeometry(3.2,40),L(0x1e1b4b));fl.rotation.x=-Math.PI/2;fl.position.y=.01;G.add(fl);const fl2=new THREE.Mesh(new THREE.PlaneGeometry(40,30),L(0x312e81));fl2.rotation.x=-Math.PI/2;G.add(fl2);
  const rg=new THREE.Mesh(new THREE.TorusGeometry(2.3,.09,8,48),new THREE.MeshBasicMaterial({color:0xffffff}));rg.position.set(0,2.1,-3.5);G.add(rg);
- const sg=signSpr('📱 SHORTS · Pıtır 👾',5,1.2,'#dc2626');sg.position.set(0,5.2,-3.4);G.add(sg);
+ const sg=signSpr('📱 SHORTS',4,1.2,'#dc2626');sg.position.set(0,5.2,-3.4);G.add(sg);
  const lt=new THREE.PointLight(0xffffff,1.1,20);lt.position.set(0,4,4);G.add(lt);
  // 👾 Pıtır: tombul uzaylı yaratık
  const C=new THREE.Group();G.add(C);SHO.C=C;const tl=L(0x2dd4bf),dk=L(0x0f766e);
@@ -5333,14 +5333,14 @@ var SHO={on:false,rec:null,y:0,vy:0,ry:0,SX:0,SZ:-400000};
  [[.3,1.3],[-.25,1.05],[.1,.75]].forEach(([x,y])=>{const sp=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),dk);sp.position.set(x,y,-.62);C.add(sp)});const ta=new THREE.Mesh(new THREE.ConeGeometry(.12,.4,8),dk);ta.rotation.x=-Math.PI/2*1.2;ta.position.set(0,.6,-.7);C.add(ta);
  SHO.arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.66,1.22,0);const a=new THREE.Mesh(new THREE.CylinderGeometry(.08,.07,.75,8),tl);a.position.y=-.38;p.add(a);const h=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),L(0xf97316));h.position.y=-.8;p.add(h);C.add(p);p.userData.s=s;return p});
  const fr=document.createElement('div');fr.id='shfr';fr.style.cssText='position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:9/16;box-shadow:0 0 0 3000px rgba(0,0,0,.6);border:3px solid #fff;border-radius:6px;pointer-events:none;z-index:15;display:none';
- fr.innerHTML='<div id="shrec" style="display:none;position:absolute;top:8px;left:8px;background:#dc2626;color:#fff;font:800 13px system-ui;padding:3px 8px;border-radius:8px">⏺️ REC 0:00</div><div style="position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font:800 14px system-ui;text-shadow:0 1px 3px #000">#shorts 👾</div>';
+ fr.innerHTML='<div id="shrec" style="display:none;position:absolute;top:8px;left:8px;background:#dc2626;color:#fff;font:800 13px system-ui;padding:3px 8px;border-radius:8px">⏺️ REC 0:00</div><div style="position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font:800 14px system-ui;text-shadow:0 1px 3px #000">#shorts</div>';
  ($('w')||document.body).appendChild(fr);const ui=document.createElement('div');ui.id='shui';ui.style.cssText='position:absolute;left:10px;bottom:10px;z-index:22;display:none;flex-direction:column;gap:6px';
- ui.innerHTML='<button id="shb" style="width:auto;margin:0;padding:10px 14px;border-radius:14px;font-weight:800;background:#dc2626;color:#fff">⏺️ Kaydı başlat</button><button id="shx" style="width:auto;margin:0;padding:8px 12px;border-radius:12px">🚪 Stüdyodan çık</button><div style="background:rgba(15,23,42,.8);color:#fff;font:600 11px system-ui;padding:6px 8px;border-radius:10px;max-width:180px;line-height:1.35">🙌 Kollarını oynat → Pıtır da oynatır<br>⬆️ Zıpla → Pıtır zıplar<br>🔄 Arkanı dön → Pıtır arkasını döner<br>🗣️ Konuş → Pıtır ağzını açar</div>';
+ ui.innerHTML='<button id="shb" style="width:auto;margin:0;padding:10px 14px;border-radius:14px;font-weight:800;background:#dc2626;color:#fff">⏺️ Kaydı başlat</button><button id="shx" style="width:auto;margin:0;padding:8px 12px;border-radius:12px">🚪 Stüdyodan çık</button><div style="background:rgba(15,23,42,.8);color:#fff;font:600 11px system-ui;padding:6px 8px;border-radius:10px;max-width:180px;line-height:1.35">🙌 Kollarını oynat → karakterin de oynatır<br>⬆️ Zıpla → zıplar<br>🔄 Arkanı dön → arkasını döner<br>🗣️ Konuş → ağzını açar</div>';
  ($('w')||document.body).appendChild(ui);$('shb').onclick=e=>{e.stopPropagation();$('shb').blur();SHO.rec?shoStop():shoRec()};$('shx').onclick=e=>{e.stopPropagation();$('shx').blur();shoExit()};
  const b=document.createElement('button');b.id='vcsh';b.textContent='📱 Shorts videosu çek';b.style.cssText='width:auto;margin:0;padding:8px 12px;border-radius:12px;font-weight:800;background:#dc2626;color:#fff';const vu=$('vcui');vu.insertBefore(b,$('vcd'));b.onclick=e=>{e.stopPropagation();b.blur();shoEnter()};
  SHO.oc=document.createElement('canvas');SHO.oc.width=720;SHO.oc.height=1280}
-function shoEnter(){if(VCM.rec)vcStop();SHO.on=true;const fd=$('fd');if(fd)fd.style.opacity=0;document.body.classList.add('sho');shoMic(true);SHO.G.visible=true;SHO.y=0;SHO.vy=0;SHO.ry=0;$('shfr').style.display='block';$('shui').style.display='flex';$('vcui').style.display='none';try{document.exitPointerLock()}catch(e){}
-  if(!CMV.on)cmvStart();say('📱 SHORTS STÜDYOSU! Karakterin Pıtır 👾. Kameraya geç, kollarını oynat, zıpla, arkanı dön — Pıtır aynısını yapar! "Kaydı başlat" de ya da düğmeye bas.')}
+function shoEnter(){if(VCM.rec)vcStop();SHO.on=true;shoBuild();const fd=$('fd');if(fd)fd.style.opacity=0;document.body.classList.add('sho');shoMic(true);SHO.G.visible=true;SHO.y=0;SHO.vy=0;SHO.ry=0;$('shfr').style.display='block';$('shui').style.display='flex';$('vcui').style.display='none';try{document.exitPointerLock()}catch(e){}
+  if(!CMV.on)cmvStart();say('📱 SHORTS STÜDYOSU! Karakterin sen! Kameraya geç, kollarını oynat, zıpla, arkanı dön, konuş — karakterin aynısını yapar! "Kaydı başlat" de ya da düğmeye bas.')}
 function shoExit(){if(SHO.rec)shoStop();SHO.on=false;document.body.classList.remove('sho');shoMic(false);SHO.G.visible=false;$('shfr').style.display='none';$('shui').style.display='none';if(VCM.held)$('vcui').style.display='flex';say('🚪 Stüdyodan çıktın.')}
 function shoRec(){const oc=SHO.oc;if(!oc.captureStream||!window.MediaRecorder){say('🚫 Bu tarayıcı video çekemiyor.');return}const st=oc.captureStream(30);try{if(ac&&out){SHO.ad=ac.createMediaStreamDestination();out.connect(SHO.ad);SHO.ad.stream.getAudioTracks().forEach(t=>st.addTrack(t));if(SHO.ms){SHO.msrc2=ac.createMediaStreamSource(SHO.ms);SHO.msrc2.connect(SHO.ad)}}}catch(e){}
   const ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';let r;try{r=new MediaRecorder(st,ty?{mimeType:ty,videoBitsPerSecond:5e6}:{})}catch(e){say('🚫 Video çekilemedi.');return}
@@ -5348,23 +5348,26 @@ function shoRec(){const oc=SHO.oc;if(!oc.captureStream||!window.MediaRecorder){s
   r.start(500);SHO.rec=r;SHO.t0=performance.now();$('shb').textContent='⏹️ Bitir';$('shrec').style.display='block';if(ac)tick(880,'sine',.1,.06)}
 function shoStop(){const r=SHO.rec;if(!r)return;SHO.rec=null;try{r.stop()}catch(e){}try{if(SHO.msrc2){SHO.msrc2.disconnect();SHO.msrc2=null}if(SHO.ad){out.disconnect(SHO.ad);SHO.ad=null}}catch(e){}$('shb').textContent='⏺️ Kaydı başlat';$('shrec').style.display='none'}
 function shoCap(){if(!SHO.rec)return;const cv=R.domElement,W=cv.width,H=cv.height,cw=Math.min(W,H*9/16),x=SHO.oc.getContext('2d');x.drawImage(cv,(W-cw)/2,0,cw,H,0,0,720,1280);
-  x.font='800 44px system-ui';x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=8;x.fillText('#shorts 👾 Pıtır',360,1220);x.shadowBlur=0;
+  x.font='800 44px system-ui';x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=8;x.fillText('#shorts',360,1220);x.shadowBlur=0;
   const s=(performance.now()-SHO.t0)/1000|0;$('shrec').textContent='⏺️ REC '+(s/60|0)+':'+String(s%60).padStart(2,'0')}
-function shoUpd(dt){const t=performance.now()/1000,C=SHO.C,Lm=CMV.on?CMV.L:null;
+function shoBuild(){if(SHO.H){SHO.G.remove(SHO.H.g)}const H=avBuild(typeof AVC!=='undefined'?AVC:{});SHO.H=H;SHO.G.add(H.g);H.arms.forEach((a,i)=>a.userData.s=i?1:-1);
+  const mh=new THREE.Group();mh.position.set(0,-.15,-.318);H.hd.add(mh);const mi=new THREE.Mesh(new THREE.CircleGeometry(.09,16),new THREE.MeshBasicMaterial({color:0x3b0a1a}));mi.rotation.y=Math.PI;mh.add(mi);
+  const tg=new THREE.Mesh(new THREE.CircleGeometry(.045,12),new THREE.MeshBasicMaterial({color:0xfb7185}));tg.rotation.y=Math.PI;tg.position.set(0,-.04,-.002);mh.add(tg);mh.visible=false;H.mouth=mh;SHO.C.visible=false}
+function shoUpd(dt){const t=performance.now()/1000,H=SHO.H,Lm=CMV.on?CMV.L:null;if(!H)return;
   // arkanı dönünce: omuzların yeri yer değiştirir (sol omuz resmin soluna geçer) ya da yüz görünmez
   if(Lm){const v=i=>Lm[i].visibility===undefined?1:Lm[i].visibility,back=Lm[11].x<Lm[12].x-.02||(v(0)<.35&&v(11)>.5&&v(12)>.5);SHO.back=back}
-  const tr=SHO.back?Math.PI:0;SHO.ry+=(tr-SHO.ry)*Math.min(1,dt*6);C.rotation.y=SHO.ry;
-  // kollar: elini nereye götürürsen Pıtır'ın eli oraya gider (ayna gibi)
-  SHO.arms.forEach(p=>{const side=p.userData.s*Math.cos(SHO.ry)>=0?1:-1;let th=Math.sin(t*2+p.userData.s)*.08*p.userData.s;
-    if(Lm){const sIdx=side>0?12:11,wIdx=side>0?16:15;if(SHO.back){}const sh=Lm[sIdx],w=Lm[wIdx];if(sh&&w&&(w.visibility===undefined||w.visibility>.4)){const dxs=-(w.x-sh.x),dy=w.y-sh.y;th=Math.atan2(dxs,dy)}}
-    const loc=th*(Math.cos(SHO.ry)>=0?1:-1);p.rotation.z+=(loc-p.rotation.z)*Math.min(1,dt*14)});
+  const tr=SHO.back?Math.PI:0;SHO.ry+=(tr-SHO.ry)*Math.min(1,dt*6);const rot=Math.PI+SHO.ry,cr=Math.cos(rot);H.g.rotation.y=rot;
+  // kollar: elini nereye götürürsen karakterin eli oraya gider (ayna gibi)
+  H.arms.forEach(p=>{const side=p.userData.s*cr>=0?1:-1;let th=Math.sin(t*2+p.userData.s)*.06*p.userData.s;
+    if(Lm){const sh=Lm[side>0?12:11],w=Lm[side>0?16:15];if(sh&&w&&(w.visibility===undefined||w.visibility>.4))th=Math.atan2(-(w.x-sh.x),w.y-sh.y)}
+    const loc=th*(cr>=0?1:-1);p.rotation.x=0;p.rotation.z+=(loc-p.rotation.z)*Math.min(1,dt*14)});
+  H.legs.forEach(l=>l.rotation.x=0);
   // zıplama
   if(K.Space&&SHO.y<=0.001){SHO.vy=6.2;if(ac)tick(520,'triangle',.12,.07)}SHO.vy-=18*dt;SHO.y=Math.max(0,SHO.y+SHO.vy*dt);if(SHO.y<=0)SHO.vy=Math.max(0,SHO.vy);
-  const sq=SHO.y>0?1.08:1;C.position.y=SHO.y;SHO.bd.scale.set(1/sq,1.12*sq,.95/sq);SHO.ant.forEach((a,i)=>a.position.y=2.33+Math.sin(t*6+i)*.05);
-  const bl=(t%3.2)<.12;SHO.eyes.forEach(e=>e.scale.y=bl?.15:1);
+  H.g.position.y=SHO.y;if(SHO.y>0)H.legs.forEach((l,i)=>l.rotation.x=i?.35:-.35);
   // 🗣️ konuşunca ağız açılır (mikrofon sesine göre)
   let lv=0;if(SHO.an){const a=SHO.abuf;SHO.an.getByteTimeDomainData(a);let m=0;for(let i=0;i<a.length;i++){const v=Math.abs(a[i]-128);if(v>m)m=v}lv=Math.max(0,Math.min(1,(m-6)/50))}
-  SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?25:10));const op=SHO.lv>.04;SHO.mouth.visible=op;SHO.smile.visible=!op;SHO.mouth.scale.set(.9+SHO.lv*.5,.2+SHO.lv*2.2,1);
+  SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?25:10));const op=SHO.lv>.04;H.mouth.visible=op;H.mouth.scale.set(.9+SHO.lv*.5,.25+SHO.lv*1.8,1);
   cam.position.set(SHO.SX,1.75,SHO.SZ+4.2);cam.lookAt(SHO.SX,1.45,SHO.SZ)}
 {const _u=upd;upd=function(dt){if(SHO.on){shoUpd(dt);return}_u(dt)}}
 async function shoMic(on){if(!on){if(SHO.ms){SHO.ms.getTracks().forEach(t=>t.stop());SHO.ms=null}if(SHO.msrc){try{SHO.msrc.disconnect()}catch(e){}SHO.msrc=null}SHO.an=null;return}
