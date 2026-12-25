@@ -3209,7 +3209,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-1825';
+const VER='2026-12-25-1845';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5237,9 +5237,9 @@ const VCM={held:false,rec:null,ch:[],t0:0,x:31.5,z:-24.6,blob:null};
  pv.innerHTML='<div style="background:#1e293b;color:#fff;padding:14px;border-radius:18px;max-width:92vw;text-align:center"><div style="font:800 18px system-ui;margin-bottom:8px">🎬 Videon hazır!</div><video id="vcv" controls playsinline style="max-width:80vw;max-height:52vh;border-radius:12px;background:#000"></video><div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap"><button id="vcs" style="width:auto;margin:0;padding:10px 14px;border-radius:12px;font-weight:800;background:#16a34a;color:#fff">📲 Fotoğraflar\'a kaydet</button><button id="vcc" style="width:auto;margin:0;padding:10px 14px;border-radius:12px">✖️ Kapat</button></div><div id="vcm" style="font-size:12px;opacity:.8;margin-top:8px">iPad: açılan menüde <b>“Videoyu Kaydet”</b>e bas → Fotoğraflar\'a gider.</div></div>';
  document.body.appendChild(pv);$('vcc').onclick=()=>{pv.style.display='none';$('vcv').pause()};$('vcs').onclick=()=>vcSave()}
 function vcNear(){return TOWN.on&&!HOME.on&&!BLD.on&&!LIB.on&&!DGN.on&&!SCH.on&&!KP.on&&Math.hypot(P.x-VCM.x,P.z-TZ-VCM.z)<3}
-function vcTake(){if(VCM.held)return say('📹 Kamera zaten elinde!');if(!vcNear())return say('📹 Kamera VR Salonu\'nun yanındaki masada. Yanına git ve "tut" de!');VCM.held=true;VCM.w.visible=false;VCM.sg.visible=false;
+function vcTake(){if(VCM.held)return say('📹 Kamera zaten elinde!');if(!vcNear())return say(VCM.w.position.y>1?'📹 Kamera VR Salonu\'nun yanındaki masada. Yanına git ve "tut" de!':'📹 Kamerayı en son bıraktığın yerde. Yanına git ve "tut" de!');VCM.held=true;VCM.w.visible=false;VCM.sg.visible=false;
   if(AV.b){const a=AV.b.arms[1];a.add(VCM.hand);VCM.hand.position.set(0,-.7,-.2)}$('vcui').style.display='flex';say('📹 Kamerayı tuttun! "Çek" de ya da ⏺️ Çek\'e bas, video çekmeye başla. Bırakmak için "bırak" de.');if(ac)tick(700,'triangle',.08,.06)}
-function vcDrop(){if(!VCM.held)return;if(VCM.rec)vcStop();VCM.held=false;VCM.w.visible=true;VCM.sg.visible=true;VCM.fp.visible=false;VCM.hand.visible=false;if(VCM.hand.parent)VCM.hand.parent.remove(VCM.hand);$('vcui').style.display='none';say('🖐️ Kamerayı masaya geri bıraktın.')}
+function vcDrop(){if(!VCM.held)return;if(VCM.rec)vcStop();if(SHO.on)shoExit();VCM.held=false;const sub=!TOWN.on||HOME.on||BLD.on||LIB.on||DGN.on||SCH.on||KP.on||GIL.on;if(sub){VCM.x=VCM.x0;VCM.z=VCM.z0;VCM.w.position.set(VCM.x,1.05,VCM.z)}else{VCM.x=P.x-Math.sin(yaw)*1.1;VCM.z=P.z-TZ-Math.cos(yaw)*1.1;VCM.w.position.set(VCM.x,.15,VCM.z)}VCM.sg.position.set(VCM.x,VCM.w.position.y+1.3,VCM.z);if(VCM.ti){VCM.ti.x=VCM.x;VCM.ti.z=VCM.z}VCM.w.visible=true;VCM.sg.visible=true;VCM.fp.visible=false;VCM.hand.visible=false;if(VCM.hand.parent)VCM.hand.parent.remove(VCM.hand);$('vcui').style.display='none';say(VCM.w.position.y>1?'🖐️ Kamerayı masaya bıraktın.':'🖐️ Kamerayı yere bıraktın. Almak için yanına git, "tut" de!')}
 function vcStart(){const cv=R.domElement;if(!cv.captureStream||!window.MediaRecorder){say('🚫 Bu tarayıcı video çekemiyor.');return}
   const st=cv.captureStream(30);try{if(ac&&out){VCM.ad=ac.createMediaStreamDestination();out.connect(VCM.ad);VCM.ad.stream.getAudioTracks().forEach(t=>st.addTrack(t))}}catch(e){}
   const ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
@@ -5255,7 +5255,7 @@ async function vcSave(){if(!VCM.blob)return;const nm='Ben_Neyim_'+new Date().toI
     if(VCM.rec){const s=(performance.now()-VCM.t0)/1000|0;$('vcrec').textContent='⏺️ REC '+(s/60|0)+':'+String(s%60).padStart(2,'0')}}
   else if(!sub&&vcNear()){const lab='📹 "Tut" de ya da F · Kamerayı tut';if(TOWN.lab!==lab&&!TOWN.lab){}}}}
 {const _ac=avCam;avCam=function(dt){_ac(dt);if(VCM.held&&AV.b&&AV.tp){const a=AV.b.arms[1];a.rotation.x=1.3;a.rotation.z=0;VCM.hand.position.set(0,-.62,.12);VCM.hand.rotation.set(-1.3,0,0)}}}
-TINT.push({x:VCM.x,z:VCM.z+1.2,r:2.4,lab:()=>VCM.held?'📹 Kamera elinde':'📹 F · Kamerayı tut (ya da "tut" de)',act:()=>{if(!VCM.held)vcTake()}});
+VCM.x0=VCM.x;VCM.z0=VCM.z;TINT.push({x:VCM.x,z:VCM.z,r:2.6,lab:()=>VCM.held?'📹 Kamera elinde':'📹 F · Kamerayı tut (ya da "tut" de)',act:()=>{if(!VCM.held)vcTake()}});VCM.ti=TINT[TINT.length-1];
 {const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(/ tut /.test(t)&&!/ tutun /.test(t)&&!GIL.on){vcTake();return true}if(/ birak /.test(t)&&VCM.held){vcDrop();return true}return _vh(raw,fin)}}
 {const _ge=gilStart;gilStart=function(){if(VCM.held)vcDrop();_ge.apply(this,arguments)}}
 
@@ -5312,36 +5312,19 @@ TINT.push({x:BKC.x-5,z:BKC.z+9.6,r:2.6,lab:()=>MAT.on?'🏀 Maç devam ediyor! H
 {const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(/ mac yap/.test(t)){matStart();return true}return _vh(raw,fin)}}
 
 // ---------- 📱 SHORTS STÜDYOSU: Pıtır (insan olmayan karakter) kameradaki hareketlerini taklit eder ----------
-var SHO={on:false,rec:null,y:0,vy:0,ry:0,SX:0,SZ:-400000};
-{const G=new THREE.Group();G.position.set(SHO.SX,0,SHO.SZ);G.visible=false;S.add(G);SHO.G=G;
- const L=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0,emissiveIntensity:e?.7:0});
- const bg=new THREE.Mesh(new THREE.PlaneGeometry(30,16),new THREE.MeshBasicMaterial({map:cvTex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#7c3aed');g.addColorStop(.5,'#ec4899');g.addColorStop(1,'#f59e0b');x.fillStyle=g;x.fillRect(0,0,w,h);
-   for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,'+(.08+Math.random()*.15)+')';x.beginPath();x.arc(Math.random()*w,Math.random()*h,4+Math.random()*16,0,7);x.fill()}})}));bg.position.set(0,6,-4);G.add(bg);
- const fl=new THREE.Mesh(new THREE.CircleGeometry(3.2,40),L(0x1e1b4b));fl.rotation.x=-Math.PI/2;fl.position.y=.01;G.add(fl);const fl2=new THREE.Mesh(new THREE.PlaneGeometry(40,30),L(0x312e81));fl2.rotation.x=-Math.PI/2;G.add(fl2);
- const rg=new THREE.Mesh(new THREE.TorusGeometry(2.3,.09,8,48),new THREE.MeshBasicMaterial({color:0xffffff}));rg.position.set(0,2.1,-3.5);G.add(rg);
- const sg=signSpr('📱 SHORTS',4,1.2,'#dc2626');sg.position.set(0,5.2,-3.4);G.add(sg);
- const lt=new THREE.PointLight(0xffffff,1.1,20);lt.position.set(0,4,4);G.add(lt);
- // 👾 Pıtır: tombul uzaylı yaratık
- const C=new THREE.Group();G.add(C);SHO.C=C;const tl=L(0x2dd4bf),dk=L(0x0f766e);
- const bd=new THREE.Mesh(new THREE.SphereGeometry(.72,24,18),tl);bd.scale.set(1,1.12,.95);bd.position.y=1.05;C.add(bd);SHO.bd=bd;
- const bl=new THREE.Mesh(new THREE.SphereGeometry(.5,20,14),L(0x99f6e4));bl.scale.set(1,1.1,.35);bl.position.set(0,.92,.55);C.add(bl);
- [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),L(0xffffff));e.position.set(s*.25,1.42,.6);C.add(e);const pu=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),L(0x111111));pu.position.set(s*.25,1.42,.78);C.add(pu);(SHO.eyes=SHO.eyes||[]).push(e,pu);
-   const an=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.6,6),dk);an.position.set(s*.28,2.05,0);an.rotation.z=-s*.35;C.add(an);const ab=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),L(0xf472b6,0xdb2777));ab.position.set(s*.4,2.33,0);C.add(ab);(SHO.ant=SHO.ant||[]).push(ab);
-   const ft=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),L(0xf97316));ft.scale.set(1,.55,1.4);ft.position.set(s*.3,.12,.08);C.add(ft)});
- const mo=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,6,14,Math.PI),L(0x111111));mo.rotation.z=Math.PI;mo.position.set(0,1.18,.68);C.add(mo);SHO.smile=mo;
- const mh=new THREE.Group();mh.position.set(0,1.12,.66);C.add(mh);const mi=new THREE.Mesh(new THREE.SphereGeometry(.16,16,10),L(0x3b0a1a));mi.scale.set(1,1,.3);mh.add(mi);const tg=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),L(0xfb7185));tg.scale.set(1.2,.6,.4);tg.position.set(0,-.08,.03);mh.add(tg);mh.scale.y=.05;mh.visible=false;SHO.mouth=mh;
- [[.3,1.3],[-.25,1.05],[.1,.75]].forEach(([x,y])=>{const sp=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),dk);sp.position.set(x,y,-.62);C.add(sp)});const ta=new THREE.Mesh(new THREE.ConeGeometry(.12,.4,8),dk);ta.rotation.x=-Math.PI/2*1.2;ta.position.set(0,.6,-.7);C.add(ta);
- SHO.arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.66,1.22,0);const a=new THREE.Mesh(new THREE.CylinderGeometry(.08,.07,.75,8),tl);a.position.y=-.38;p.add(a);const h=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),L(0xf97316));h.position.y=-.8;p.add(h);C.add(p);p.userData.s=s;return p});
+var SHO={on:false,rec:null,ry:0};
+{
  const fr=document.createElement('div');fr.id='shfr';fr.style.cssText='position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:9/16;box-shadow:0 0 0 3000px rgba(0,0,0,.6);border:3px solid #fff;border-radius:6px;pointer-events:none;z-index:15;display:none';
  fr.innerHTML='<div id="shrec" style="display:none;position:absolute;top:8px;left:8px;background:#dc2626;color:#fff;font:800 13px system-ui;padding:3px 8px;border-radius:8px">⏺️ REC 0:00</div><div style="position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font:800 14px system-ui;text-shadow:0 1px 3px #000">#shorts</div>';
  ($('w')||document.body).appendChild(fr);const ui=document.createElement('div');ui.id='shui';ui.style.cssText='position:absolute;left:10px;bottom:10px;z-index:22;display:none;flex-direction:column;gap:6px';
- ui.innerHTML='<button id="shb" style="width:auto;margin:0;padding:10px 14px;border-radius:14px;font-weight:800;background:#dc2626;color:#fff">⏺️ Kaydı başlat</button><button id="shx" style="width:auto;margin:0;padding:8px 12px;border-radius:12px">🚪 Stüdyodan çık</button><div style="background:rgba(15,23,42,.8);color:#fff;font:600 11px system-ui;padding:6px 8px;border-radius:10px;max-width:180px;line-height:1.35">🙌 Kollarını oynat → karakterin de oynatır<br>⬆️ Zıpla → zıplar<br>🔄 Arkanı dön → arkasını döner<br>🗣️ Konuş → ağzını açar</div>';
+ ui.innerHTML='<button id="shb" style="width:auto;margin:0;padding:10px 14px;border-radius:14px;font-weight:800;background:#dc2626;color:#fff">⏺️ Kaydı başlat</button><button id="shx" style="width:auto;margin:0;padding:8px 12px;border-radius:12px">🚪 Shorts'tan çık</button><div style="background:rgba(15,23,42,.8);color:#fff;font:600 11px system-ui;padding:6px 8px;border-radius:10px;max-width:180px;line-height:1.35">🙌 Kollarını oynat → karakterin de oynatır<br>⬆️ Zıpla → zıplar<br>🔄 Arkanı dön → arkasını döner<br>🗣️ Konuş → ağzını açar</div>';
  ($('w')||document.body).appendChild(ui);$('shb').onclick=e=>{e.stopPropagation();$('shb').blur();SHO.rec?shoStop():shoRec()};$('shx').onclick=e=>{e.stopPropagation();$('shx').blur();shoExit()};
  const b=document.createElement('button');b.id='vcsh';b.textContent='📱 Shorts videosu çek';b.style.cssText='width:auto;margin:0;padding:8px 12px;border-radius:12px;font-weight:800;background:#dc2626;color:#fff';const vu=$('vcui');vu.insertBefore(b,$('vcd'));b.onclick=e=>{e.stopPropagation();b.blur();shoEnter()};
  SHO.oc=document.createElement('canvas');SHO.oc.width=720;SHO.oc.height=1280}
-function shoEnter(){if(VCM.rec)vcStop();SHO.on=true;shoBuild();const fd=$('fd');if(fd)fd.style.opacity=0;document.body.classList.add('sho');shoMic(true);SHO.G.visible=true;SHO.y=0;SHO.vy=0;SHO.ry=0;$('shfr').style.display='block';$('shui').style.display='flex';$('vcui').style.display='none';try{document.exitPointerLock()}catch(e){}
-  if(!CMV.on)cmvStart();say('📱 SHORTS STÜDYOSU! Karakterin sen! Kameraya geç, kollarını oynat, zıpla, arkanı dön, konuş — karakterin aynısını yapar! "Kaydı başlat" de ya da düğmeye bas.')}
-function shoExit(){if(SHO.rec)shoStop();SHO.on=false;document.body.classList.remove('sho');shoMic(false);SHO.G.visible=false;$('shfr').style.display='none';$('shui').style.display='none';if(VCM.held)$('vcui').style.display='flex';say('🚪 Stüdyodan çıktın.')}
+function shoEnter(){if(!TOWN.on||HOME.on||BLD.on||LIB.on||DGN.on||SCH.on||KP.on||DR.on)return say('📱 Shorts\'u dışarıda, sokakta çekebilirsin!');if(VCM.rec)vcStop();SHO.on=true;SHO.back=false;SHO.ry=0;
+  document.body.classList.add('sho');shoMic(true);$('shfr').style.display='block';$('shui').style.display='flex';try{document.exitPointerLock()}catch(e){}
+  if(!CMV.on)cmvStart();say('📱 SHORTS! Kamera karşına geçti, olduğun yerde çekiyoruz. Yürüyemezsin; kollarını oynat, zıpla, arkanı dön, konuş — karakterin aynısını yapar! "Kaydı başlat" de.')}
+function shoExit(){if(SHO.rec)shoStop();SHO.on=false;document.body.classList.remove('sho');shoMic(false);$('shfr').style.display='none';$('shui').style.display='none';if(AV.b){AV.b.arms.forEach(a=>a.rotation.z=0);if(AV.b.mouth)AV.b.mouth.visible=false;if(!AV.tp)AV.b.g.visible=false}say('🚪 Shorts bitti, yine yürüyebilirsin.')}
 function shoRec(){const oc=SHO.oc;if(!oc.captureStream||!window.MediaRecorder){say('🚫 Bu tarayıcı video çekemiyor.');return}const st=oc.captureStream(30);try{if(ac&&out){SHO.ad=ac.createMediaStreamDestination();out.connect(SHO.ad);SHO.ad.stream.getAudioTracks().forEach(t=>st.addTrack(t));if(SHO.ms){SHO.msrc2=ac.createMediaStreamSource(SHO.ms);SHO.msrc2.connect(SHO.ad)}}}catch(e){}
   const ty=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';let r;try{r=new MediaRecorder(st,ty?{mimeType:ty,videoBitsPerSecond:5e6}:{})}catch(e){say('🚫 Video çekilemedi.');return}
   const ch=[],mt=r.mimeType||ty||'video/mp4';r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};r.onstop=()=>{VCM.blob=new Blob(ch,{type:mt});VCM.ext=mt.includes('mp4')?'mp4':'webm';if(VCM.url)URL.revokeObjectURL(VCM.url);VCM.url=URL.createObjectURL(VCM.blob);$('vcv').src=VCM.url;$('vcpv').style.display='flex'};
@@ -5350,26 +5333,26 @@ function shoStop(){const r=SHO.rec;if(!r)return;SHO.rec=null;try{r.stop()}catch(
 function shoCap(){if(!SHO.rec)return;const cv=R.domElement,W=cv.width,H=cv.height,cw=Math.min(W,H*9/16),x=SHO.oc.getContext('2d');x.drawImage(cv,(W-cw)/2,0,cw,H,0,0,720,1280);
   x.font='800 44px system-ui';x.textAlign='center';x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=8;x.fillText('#shorts',360,1220);x.shadowBlur=0;
   const s=(performance.now()-SHO.t0)/1000|0;$('shrec').textContent='⏺️ REC '+(s/60|0)+':'+String(s%60).padStart(2,'0')}
-function shoBuild(){if(SHO.H){SHO.G.remove(SHO.H.g)}const H=avBuild(typeof AVC!=='undefined'?AVC:{});SHO.H=H;SHO.G.add(H.g);H.arms.forEach((a,i)=>a.userData.s=i?1:-1);
-  const mh=new THREE.Group();mh.position.set(0,-.15,-.318);H.hd.add(mh);const mi=new THREE.Mesh(new THREE.CircleGeometry(.09,16),new THREE.MeshBasicMaterial({color:0x3b0a1a}));mi.rotation.y=Math.PI;mh.add(mi);
-  const tg=new THREE.Mesh(new THREE.CircleGeometry(.045,12),new THREE.MeshBasicMaterial({color:0xfb7185}));tg.rotation.y=Math.PI;tg.position.set(0,-.04,-.002);mh.add(tg);mh.visible=false;H.mouth=mh;SHO.C.visible=false}
-function shoUpd(dt){const t=performance.now()/1000,H=SHO.H,Lm=CMV.on?CMV.L:null;if(!H)return;
-  // arkanı dönünce: omuzların yeri yer değiştirir (sol omuz resmin soluna geçer) ya da yüz görünmez
-  if(Lm){const v=i=>Lm[i].visibility===undefined?1:Lm[i].visibility,back=Lm[11].x<Lm[12].x-.02||(v(0)<.35&&v(11)>.5&&v(12)>.5);SHO.back=back}
-  const tr=SHO.back?Math.PI:0;SHO.ry+=(tr-SHO.ry)*Math.min(1,dt*6);const rot=Math.PI+SHO.ry,cr=Math.cos(rot);H.g.rotation.y=rot;
-  // kollar: elini nereye götürürsen karakterin eli oraya gider (ayna gibi)
-  H.arms.forEach(p=>{const side=p.userData.s*cr>=0?1:-1;let th=Math.sin(t*2+p.userData.s)*.06*p.userData.s;
+function shoMouth(b){if(b.mouth)return b.mouth;const mh=new THREE.Group();mh.position.set(0,-.15,-.318);b.hd.add(mh);const mi=new THREE.Mesh(new THREE.CircleGeometry(.09,16),new THREE.MeshBasicMaterial({color:0x3b0a1a}));mi.rotation.y=Math.PI;mh.add(mi);
+  const tg=new THREE.Mesh(new THREE.CircleGeometry(.045,12),new THREE.MeshBasicMaterial({color:0xfb7185}));tg.rotation.y=Math.PI;tg.position.set(0,-.04,-.002);mh.add(tg);mh.visible=false;b.mouth=mh;return mh}
+const SHK=['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE'];
+function shoPre(){SHO.sv=[P.x,P.z,yaw];SHO.sk=SHK.map(k=>K[k]);SHK.forEach(k=>K[k]=0);SHO.sj=[J.x,J.y];J.x=0;J.y=0;CMV.f=0;CMV.gf=0;CMV.turn=0}
+function shoPost(dt){P.x=SHO.sv[0];P.z=SHO.sv[1];yaw=SHO.sv[2];SHK.forEach((k,i)=>K[k]=SHO.sk[i]);J.x=SHO.sj[0];J.y=SHO.sj[1];const b=AV.b;if(!b)return;b.g.visible=true;
+  const t=performance.now()/1000,Lm=CMV.on?CMV.L:null;
+  if(Lm){const v=i=>Lm[i].visibility===undefined?1:Lm[i].visibility;SHO.back=Lm[11].x<Lm[12].x-.02||(v(0)<.35&&v(11)>.5&&v(12)>.5)}
+  // karakter kameraya bakar; sen arkanı dönersen o da arkasını döner
+  const fx=-Math.sin(yaw),fz=-Math.cos(yaw),tr=SHO.back?Math.PI:0;SHO.ry+=(tr-SHO.ry)*Math.min(1,dt*6);const base=Math.atan2(fx,fz)+Math.PI,rot=base+SHO.ry;b.g.rotation.y=rot;
+  // kollar: elini nereye götürürsen karakterin eli oraya (ayna gibi)
+  const cr=Math.cos(SHO.ry);b.arms.forEach((p,i)=>{const s=i?1:-1,side=s*cr>=0?1:-1;let th=Math.sin(t*2+s)*.06*s;
     if(Lm){const sh=Lm[side>0?12:11],w=Lm[side>0?16:15];if(sh&&w&&(w.visibility===undefined||w.visibility>.4))th=Math.atan2(-(w.x-sh.x),w.y-sh.y)}
-    const loc=th*(cr>=0?1:-1);p.rotation.x=0;p.rotation.z+=(loc-p.rotation.z)*Math.min(1,dt*14)});
-  H.legs.forEach(l=>l.rotation.x=0);
-  // zıplama
-  if(K.Space&&SHO.y<=0.001){SHO.vy=6.2;if(ac)tick(520,'triangle',.12,.07)}SHO.vy-=18*dt;SHO.y=Math.max(0,SHO.y+SHO.vy*dt);if(SHO.y<=0)SHO.vy=Math.max(0,SHO.vy);
-  H.g.position.y=SHO.y;if(SHO.y>0)H.legs.forEach((l,i)=>l.rotation.x=i?.35:-.35);
-  // 🗣️ konuşunca ağız açılır (mikrofon sesine göre)
-  let lv=0;if(SHO.an){const a=SHO.abuf;SHO.an.getByteTimeDomainData(a);let m=0;for(let i=0;i<a.length;i++){const v=Math.abs(a[i]-128);if(v>m)m=v}lv=Math.max(0,Math.min(1,(m-6)/50))}
-  SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?25:10));const op=SHO.lv>.04;H.mouth.visible=op;H.mouth.scale.set(.9+SHO.lv*.5,.25+SHO.lv*1.8,1);
-  cam.position.set(SHO.SX,1.75,SHO.SZ+4.2);cam.lookAt(SHO.SX,1.45,SHO.SZ)}
-{const _u=upd;upd=function(dt){if(SHO.on){shoUpd(dt);return}_u(dt)}}
+    const loc=th*(cr>=0?1:-1);p.rotation.x=0;SHO['a'+i]=(SHO['a'+i]||0)+(loc-(SHO['a'+i]||0))*Math.min(1,dt*14);p.rotation.z=SHO['a'+i]});
+  // 🗣️ ağız: ne kadar yüksek sesle konuşursan o kadar açılır, hece hece açılıp kapanır
+  let lv=0;if(SHO.an){const a=SHO.abuf;SHO.an.getByteTimeDomainData(a);let s2=0;for(let i=0;i<a.length;i++){const v=(a[i]-128)/128;s2+=v*v}lv=Math.max(0,Math.min(1,(Math.sqrt(s2/a.length)-.012)*9))}
+  SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?35:22));const m=shoMouth(b),op=SHO.lv>.05;m.visible=op;m.scale.set(.8+SHO.lv*.7,.2+SHO.lv*2.4,1);
+  // kamera: karakterin karşısında
+  const bx=b.g.position.x,by=b.g.position.y,bz=b.g.position.z;cam.position.set(bx+fx*3.8,by+1.75,bz+fz*3.8);cam.lookAt(bx,by+1.4,bz)}
+{const _u=upd;upd=function(dt){if(SHO.on&&(!TOWN.on||GIL.on))shoExit();if(SHO.on){shoPre();_u(dt);shoPost(dt);return}_u(dt)}}
+
 async function shoMic(on){if(!on){if(SHO.ms){SHO.ms.getTracks().forEach(t=>t.stop());SHO.ms=null}if(SHO.msrc){try{SHO.msrc.disconnect()}catch(e){}SHO.msrc=null}SHO.an=null;return}
   if(SHO.ms||!navigator.mediaDevices)return;try{const ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});if(!SHO.on){ms.getTracks().forEach(t=>t.stop());return}SHO.ms=ms;
     if(!ac)return;SHO.msrc=ac.createMediaStreamSource(ms);SHO.an=ac.createAnalyser();SHO.an.fftSize=512;SHO.abuf=new Uint8Array(SHO.an.fftSize);SHO.msrc.connect(SHO.an)}catch(e){say('🎤 Mikrofon açılamadı, Pıtır\'ın ağzı konuşunca açılamaz.')}}
