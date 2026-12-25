@@ -3208,7 +3208,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-2300';
+const VER='2026-12-25-2305';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5518,7 +5518,8 @@ var AYR=(()=>{try{return Object.assign({ana:90,sarki:85,konusma:95,sessiz:0},JSO
 function ayrSave(){try{localStorage.setItem('tusAyar',JSON.stringify(AYR))}catch(e){}}
 function ayrApply(){if(ac&&ac.mg)ac.mg.gain.setTargetAtTime(AYR.sessiz?0:AYR.ana/100*.9,ac.currentTime,.05);if(AYR.sessiz||AYR.konusma===0){try{speechSynthesis.cancel()}catch(e){}}}
 {const m=$('msg');if(m){($('w')||document.body).appendChild(m);m.style.cssText='position:absolute;left:50%;bottom:92px;transform:translateX(-50%);max-width:min(78%,640px);background:rgba(10,10,25,.82);color:#fff;padding:9px 14px;border-radius:14px;font:700 15px system-ui;line-height:1.35;text-align:center;white-space:normal;word-break:break-word;pointer-events:none;z-index:24;transition:opacity .2s';
-  const ob=new MutationObserver(()=>{const e=!m.textContent.trim();m.style.opacity=e?0:1});ob.observe(m,{childList:true,characterData:true,subtree:true});m.style.opacity=0}}
+  const ob=new MutationObserver(()=>{const e=!m.textContent.trim();m.style.opacity=e?0:1});ob.observe(m,{childList:true,characterData:true,subtree:true});m.style.opacity=0;
+  setInterval(()=>{const ab=$('ab'),on=ab&&getComputedStyle(ab).display!=='none';m.style.bottom=(on?ab.offsetHeight+26+12:22)+'px'},200)}}
 {const b=document.createElement('button');b.id='ayb';b.textContent='⚙️ Ayarlar';const lb=$('lb');lb.parentNode.insertBefore(b,lb);
  const d=document.createElement('div');d.id='aypn';d.style.cssText='position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-family:system-ui';
  const row=(k,lab)=>'<label style="display:block;margin:12px 0 4px;font-weight:800">'+lab+' <span id="ayv_'+k+'">'+AYR[k]+'%</span></label><input id="ay_'+k+'" type="range" min="0" max="100" step="5" value="'+AYR[k]+'" style="width:100%;accent-color:#7c3aed">';
