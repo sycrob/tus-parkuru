@@ -134,9 +134,9 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - "Çek" de (ya da ⏺️ Çek) → oyunun videosu çekilir. "Durdur" de → video hazır. "📲 Fotoğraflar'a kaydet"e bas, iPad'de "Videoyu Kaydet" de → video Fotoğraflar'a gider. "Bırak" de → kamera olduğun yere, yere bırakılır; yanına gidip "tut" deyince geri alırsın.
 
 ### 🙌 6-7 Çocuk · 🏀 Maç · 👨🏿 Musa Amca
-- Basketbol sahasının yanında saçı siyah-sarı 6-7 Çocuk Efe ellerini yukarı aşağı sallayıp "6-7!" diye bağırıyor.
-- "Maç yap" de (ya da sahanın kenarında F) → Hus ile 6-7 Çocuk 60 saniyelik basket maçı yapar, skor tabelada.
-- Musa Amca: "Hepimiz aynıyız! Farklılık yapmayınız!" diye sesleniyor.
+- Başladığın sokakta (evlerin yanında) saçı siyah-sarı 6-7 Çocuk Efe ellerini yukarı aşağı sallayıp "6-7!" diye bağırıyor.
+- "Maç yap" de (ya da Efe'nin yanında F) → sahaya gidilir, Hus ile 6-7 Çocuk 60 saniyelik basket maçı yapar, skor tabelada.
+- Musa Amca (aynı sokakta): "Hepimiz aynıyız! Farklılık yapmayınız!" diye sesleniyor.
 
 ### 📱 Shorts
 - Kamerayı tutunca "📱 Shorts videosu çek" → olduğun yerde, kamera karşına geçer. Yürüyemezsin; kollarını nereye götürürsen karakterin kolu oraya gider, zıplarsan zıplar, arkanı dönersen arkasını döner, konuştukça (ne kadar yüksek sesle konuşursan o kadar) ağzını açıp kapatır.
