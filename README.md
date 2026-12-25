@@ -159,4 +159,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Üstteki "⚙️ Ayarlar": bütün sesler, şarkılar ve konuşma sesleri için ayrı ses ayarı, "🔇 Bütün sesleri kapat". Ayarlar kaydedilir.
 - Oyun mesajları artık oyun ekranının içinde, altta, uzun olsa da tamamı görünüyor; tabelalar ve konuşma balonları da yazıyı kesmeden küçültüp iki satıra böler.
 - Shorts: kamera daha yakından çekiyor; ellerini öne (kameraya doğru) uzatınca karakterin de elleri öne gelir, zıplamaz. Karakterinin ellerinde 3 parmak var.
-- Karakterin piksel piksel (blok blok desenli). Kamera elindeyken görünmez. Shorts'ta zıplama yok; gözlerini kapatınca karakterin gözleri >< olur (internet lazım: yüz algılayıcı); çok bağırınca da gözlerini sıkıca kapatır. Video çekerken zıplama olmaz.
+- Karakterinin kıyafeti, elleri ve bacakları piksel piksel (yüzü ve saçı normal). Kamera elindeyken görünmez. Shorts'ta zıplama yok; gözlerini kapatınca karakterin gözleri >< olur (internet lazım: yüz algılayıcı); çok bağırınca da gözlerini sıkıca kapatır. Video çekerken zıplama olmaz.
