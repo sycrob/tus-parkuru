@@ -3212,7 +3212,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-2355';
+const VER='2026-12-26-0000';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5355,7 +5355,7 @@ function shoPost(dt){P.x=SHO.sv[0];P.z=SHO.sv[1];yaw=SHO.sv[2];SHK.forEach((k,i)
     const loc=th*(cr>=0?1:-1)*(1-fw*.85);SHO['f'+i]=(SHO['f'+i]||0)+(fw*1.45-(SHO['f'+i]||0))*Math.min(1,dt*12);p.rotation.x=SHO['f'+i];SHO['a'+i]=(SHO['a'+i]||0)+(loc-(SHO['a'+i]||0))*Math.min(1,dt*14);p.rotation.z=SHO['a'+i]});
   // 🗣️ ağız: ne kadar yüksek sesle konuşursan o kadar açılır, hece hece açılıp kapanır
   let lv=0;if(SHO.an){const a=SHO.abuf;SHO.an.getByteTimeDomainData(a);let s2=0;for(let i=0;i<a.length;i++){const v=(a[i]-128)/128;s2+=v*v}SHO.rms=Math.sqrt(s2/a.length);lv=Math.max(0,Math.min(1,(SHO.rms-.012)*9))}else SHO.rms=0;
-  SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?35:22));const m=shoMouth(b),op=SHO.lv>.05;m.visible=op;m.scale.set(.8+SHO.lv*.7,.2+SHO.lv*2.4,1);
+  SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?35:22));const m=shoMouth(b),op=SHO.lv>.05;m.visible=op;m.scale.set(.6+SHO.lv*.15,.15+SHO.lv*.5,1);
   // kamera: karakterin karşısında
   const bx=b.g.position.x,by=b.g.position.y,bz=b.g.position.z;cam.position.set(bx+fx*2.7,by+1.65,bz+fz*2.7);cam.lookAt(bx,by+1.35,bz)}
 {const _u0=upd;upd=function(dt){const nj=VCM.rec||SHO.rec||SHO.on;if(nj){K.Space=0;if(typeof J!=='undefined'&&J.jump)J.jump=0}const y0=P.y,g0=P.g;_u0(dt);
