@@ -1,4 +1,4 @@
-# Tuş Parkuru
+# Ben Neyim
 
 Tarayıcıda çalışan, klavye tuşlarından yapılmış 3D bir parkur oyunu (Three.js).
 
@@ -132,3 +132,12 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 📹 Kamera
 - VR Salonu'nun yanındaki masada bir kamera var. Yanına git, "tut" de (ya da F) → kamera elinde.
 - "Çek" de (ya da ⏺️ Çek) → oyunun videosu çekilir. "Durdur" de → video hazır. "📲 Fotoğraflar'a kaydet"e bas, iPad'de "Videoyu Kaydet" de → video Fotoğraflar'a gider. "Bırak" de → kamera masaya döner.
+
+### 🙌 6-7 Çocuk · 🏀 Maç · 👨🏿 Musa Amca
+- Basketbol sahasının yanında saçı siyah-sarı 6-7 Çocuk Efe ellerini yukarı aşağı sallayıp "6-7!" diye bağırıyor.
+- "Maç yap" de (ya da sahanın kenarında F) → Hus ile 6-7 Çocuk 60 saniyelik basket maçı yapar, skor tabelada.
+- Musa Amca: "Hepimiz aynıyız! Farklılık yapmayınız!" diye sesleniyor.
+
+### 📱 Shorts stüdyosu
+- Kamerayı tutunca "📱 Shorts videosu çek" → stüdyoda karakterin Pıtır 👾 (uzaylı yaratık). Hareket yok; kollarını nereye götürürsen Pıtır'ın kolu oraya gider, zıplarsan zıplar, arkanı dönersen arkasını döner, konuşunca ağzını açar.
+- "Kaydı başlat" / "Bitir" → dikey (9:16) video, sesinle birlikte → Fotoğraflar'a kaydet.
