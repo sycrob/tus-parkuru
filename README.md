@@ -154,3 +154,8 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 🎵 Senin şarkın
 - Sokak dansçıları Rüzgâr ve Melis (sadece Pazartesi, Çarşamba, Cuma · 09:00-20:00) senin çektiğin videodaki şarkıyı hoparlörlerinden çalıp dans ediyor.
 - 📅 Oyunda haftanın günleri var (sol üstte yazar). 🧽 Temizlikçi Hatice Abla oyunun başında yok: 3 hafta sonra gelmeye başlar, sonra sadece Pazartesi (08:00-19:00) gelir; evleri sırayla gezip camları siliyor; kovasının yanındaki radyodan senin ikinci videondaki şarkı çalıyor.
+
+### ⚙️ Ayarlar · 💬 Mesajlar
+- Üstteki "⚙️ Ayarlar": bütün sesler, şarkılar ve konuşma sesleri için ayrı ses ayarı, "🔇 Bütün sesleri kapat". Ayarlar kaydedilir.
+- Oyun mesajları artık oyun ekranının içinde, altta, uzun olsa da tamamı görünüyor; tabelalar ve konuşma balonları da yazıyı kesmeden küçültüp iki satıra böler.
+- Shorts: kamera daha yakından çekiyor; ellerini öne (kameraya doğru) uzatınca karakterin de elleri öne gelir, zıplamaz. Karakterinin ellerinde 3 parmak var.
