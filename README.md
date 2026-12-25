@@ -131,7 +131,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 📹 Kamera
 - VR Salonu'nun yanındaki masada bir kamera var. Yanına git, "tut" de (ya da F) → kamera elinde.
-- "Çek" de (ya da ⏺️ Çek) → oyunun videosu çekilir. "Durdur" de → video hazır. "📲 Fotoğraflar'a kaydet"e bas, iPad'de "Videoyu Kaydet" de → video Fotoğraflar'a gider. "Bırak" de → kamera olduğun yere, yere bırakılır; yanına gidip "tut" deyince geri alırsın.
+- "Çek" de (düğme yok, sesle) → oyunun videosu çekilir. "Durdur" de → video hazır. "📲 Fotoğraflar'a kaydet"e bas, iPad'de "Videoyu Kaydet" de → video Fotoğraflar'a gider. "Bırak" de → kamera olduğun yere, yere bırakılır; yanına gidip "tut" deyince geri alırsın.
 
 ### 🙌 6-7 Çocuk · 🏀 Maç · 👨🏿 Musa Amca
 - Basketbol sahasında Hus'un yanında saçı siyah-sarı 6-7 Çocuk Efe ellerini yukarı aşağı sallayıp "6-7!" diye bağırıyor.
