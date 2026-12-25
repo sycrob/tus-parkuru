@@ -150,3 +150,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 🎤 Şarkı sahnesi · ⚽ Futbol sahası
 - Şarkı sahnesinde F → Rapçi Kerem "Para Hızlı"yı söyler (Tuşkent'e özel yazılmış özgün rap, "money fast, money fast — kumbaraya at!"). Sözler ekranda karaoke gibi akar, ışıklar yanıp söner.
 - Kasabanın köşesindeki futbol sahasında gündüz 🔴 Kırmızı ile 🔵 Mavi takım maç yapıyor. Topa değersen sen de şut atarsın, gol atınca skor tabelası değişir.
+
+### 🎵 Senin şarkın
+- Sokak dansçıları Rüzgâr ve Melis (09:00-20:00) senin çektiğin videodaki şarkıyı hoparlörlerinden çalıp dans ediyor.
