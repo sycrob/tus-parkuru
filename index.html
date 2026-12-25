@@ -60,6 +60,10 @@ button{font:inherit;border:2px solid transparent;background:var(--card);color:va
 
 </script>
 <script>
+// 🔤 tuval yazıları kenardan taşıp yarım kalmasın: sığmayan yazı otomatik daraltılır
+{const P=CanvasRenderingContext2D.prototype,F=P.fillText,S=P.strokeText;const fit=(c,t,x,mw)=>{if(mw!==undefined)return mw;try{const W=c.canvas.width,w=c.measureText(t).width;if(w<12||x<0||x>W||w>W*2.6)return;const a=c.textAlign,av=a==='center'?2*Math.min(x,W-x)-6:(a==='right'||a==='end')?x-4:W-x-4;if(av>16&&w>av)return av}catch(e){}};
+ P.fillText=function(t,x,y,mw){const m=fit(this,String(t),x,mw);return m===undefined?F.call(this,t,x,y):F.call(this,t,x,y,m)};P.strokeText=function(t,x,y,mw){const m=fit(this,String(t),x,mw);return m===undefined?S.call(this,t,x,y):S.call(this,t,x,y,m)}}
+
 const $=id=>document.getElementById(id),cv=$('c');
 const LET="QWERTYUIOPASDFGHJKLZXCVBNM";
 // ---------- SES ----------
@@ -3208,7 +3212,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-2305';
+const VER='2026-12-25-2315';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5166,7 +5170,7 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   CMV.up=[vis(15)&&p(15).y<p(11).y-u*.35?1:0,vis(16)&&p(16).y<p(12).y-u*.35?1:0];
   // zıplama: gövde (omuz+burun) hızla yukarı çıkarsa ya da iki kol hızla yukarı savrulursa
   const by=(sh.y*2+p(0).y)/3,wy=(p(15).y+p(16).y)/2;CMV.bh.push([t,by/u,wy/u]);while(CMV.bh.length&&t-CMV.bh[0][0]>.4)CMV.bh.shift();
-  if(CMV.bh.length>=2&&t>CMV.jc){let mxB=-1e9,mxW=-1e9;CMV.bh.forEach(a=>{mxB=Math.max(mxB,a[1]);mxW=Math.max(mxW,a[2])});const rB=mxB-by/u,rW=mxW-wy/u;
+  if(CMV.bh.length>=2&&t>CMV.jc&&!(typeof VCM!=='undefined'&&VCM.rec)&&!(typeof SHO!=='undefined'&&SHO.rec)){let mxB=-1e9,mxW=-1e9;CMV.bh.forEach(a=>{mxB=Math.max(mxB,a[1]);mxW=Math.max(mxW,a[2])});const rB=mxB-by/u,rW=mxW-wy/u;
     if(rB>.35||(!SHO.on&&rW>1.6&&CMV.up[0]&&CMV.up[1])){CMV.jc=t+.7;CMV.bh=[];K.Space=1;CMV.jf=t;setTimeout(()=>{if(CMV.on)K.Space=0},180)}}
   // adım sayma: ayak görünmese de olur → dizler, kol sallama ya da omuz sallanması (hangisi en çok)
   const sg3=(k,v,th)=>{const o=CMV.sg[k];const g=v>th?1:v<-th?-1:0;if(g&&g!==o.l){o.l=g;o.c.push(t)}while(o.c.length&&t-o.c[0]>1.6)o.c.shift();return o.c};
@@ -5182,7 +5186,7 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   const vv=i=>(L[i].visibility===undefined?1:L[i].visibility)>.75;
   if(GIL.on&&vv(15)&&vv(16)){const d=(p(15).y-p(16).y)/u,g=d>.7?1:d<-.7?-1:0,hi=Math.min(p(15).y,p(16).y)<sh.y-u*.2;if(g&&hi&&g!==CMV.sl){if(CMV.sl)CMV.st2=t;CMV.sl=g}}
   CMV.gf=GIL.on&&t-(CMV.st2||-9)<.7&&CMV.ae>1.2?1:0;
-  if(CMV.up[0]&&CMV.up[1])CMV.ut=t;else if(GIL.on&&t-(CMV.ut||0)<.7&&t>CMV.jc&&p(15).y>sh.y+u*.2&&p(16).y>sh.y+u*.2){CMV.jc=t+.7;CMV.ut=0;K.Space=1;CMV.jf=t;setTimeout(()=>{if(CMV.on)K.Space=0},180)}
+  if(CMV.up[0]&&CMV.up[1])CMV.ut=t;else if(GIL.on&&!VCM.rec&&!SHO.rec&&t-(CMV.ut||0)<.7&&t>CMV.jc&&p(15).y>sh.y+u*.2&&p(16).y>sh.y+u*.2){CMV.jc=t+.7;CMV.ut=0;K.Space=1;CMV.jf=t;setTimeout(()=>{if(CMV.on)K.Space=0},180)}
   // dönme: sağa/sola EĞİL → döner (kalça görünmüyorsa omuzların eğikliğine bakar)
   // dönme: İKİ ELİ birden sağa uzat → sağa dön · iki eli sola uzat → sola dön (görüntü aynalı değil: kişinin sağı resmin solu)
   CMV.lt=0;if(vis(15)&&vis(16)&&!(CMV.up[0]&&CMV.up[1])){if(p(15).x<p(12).x&&p(16).x<p(12).x-u*.35)CMV.lt=-1;else if(p(16).x>p(11).x&&p(15).x>p(11).x+u*.35)CMV.lt=1}
@@ -5354,6 +5358,7 @@ function shoPost(dt){P.x=SHO.sv[0];P.z=SHO.sv[1];yaw=SHO.sv[2];SHK.forEach((k,i)
   SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?35:22));const m=shoMouth(b),op=SHO.lv>.05;m.visible=op;m.scale.set(.8+SHO.lv*.7,.2+SHO.lv*2.4,1);
   // kamera: karakterin karşısında
   const bx=b.g.position.x,by=b.g.position.y,bz=b.g.position.z;cam.position.set(bx+fx*2.7,by+1.65,bz+fz*2.7);cam.lookAt(bx,by+1.35,bz)}
+{const _u0=upd;upd=function(dt){if(VCM.rec||SHO.rec){K.Space=0;if(typeof J!=='undefined'&&J.jump)J.jump=0}_u0(dt)}}
 {const _u=upd;upd=function(dt){if(SHO.on&&(!TOWN.on||GIL.on))shoExit();if(SHO.on){shoPre();_u(dt);shoPost(dt);return}_u(dt)}}
 
 async function shoMic(on){if(!on){if(SHO.ms){SHO.ms.getTracks().forEach(t=>t.stop());SHO.ms=null}if(SHO.msrc){try{SHO.msrc.disconnect()}catch(e){}SHO.msrc=null}SHO.an=null;return}
