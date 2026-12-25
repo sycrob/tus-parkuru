@@ -153,4 +153,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 🎵 Senin şarkın
 - Sokak dansçıları Rüzgâr ve Melis (sadece Pazartesi, Çarşamba, Cuma · 09:00-20:00) senin çektiğin videodaki şarkıyı hoparlörlerinden çalıp dans ediyor.
-- 📅 Oyunda haftanın günleri var (sol üstte yazar). 🧽 Temizlikçi Hatice Abla sadece Pazartesi (08:00-19:00) gelir; evleri sırayla gezip camları siliyor; kovasının yanındaki radyodan senin ikinci videondaki şarkı çalıyor.
+- 📅 Oyunda haftanın günleri var (sol üstte yazar). 🧽 Temizlikçi Hatice Abla oyunun başında yok: 3 hafta sonra gelmeye başlar, sonra sadece Pazartesi (08:00-19:00) gelir; evleri sırayla gezip camları siliyor; kovasının yanındaki radyodan senin ikinci videondaki şarkı çalıyor.
