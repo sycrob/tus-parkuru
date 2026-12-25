@@ -147,4 +147,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Kamera elindeyken (ve Shorts'ta) yakana küçük bir yaka mikrofonu takılı.
 
 ### 🦍 Goril ol
-- Üstteki "🦍 Goril ol" düğmesine bas → karakterin goril olur (göğsünü yumruklar: UH UH!). Shorts'ta, kamerayla oynarken de goril olarak oynarsın. "🧒 İnsan ol" ile geri dön.
+- Üstteki "🦍 Goril ol" düğmesine bas → karakterin bacaksız, upuzun kollu bir goril olur ve kollarıyla yürür (göğsünü yumruklar: UH UH!). Shorts'ta, kamerayla oynarken de goril olarak oynarsın. "🧒 İnsan ol" ile geri dön.
