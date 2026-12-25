@@ -146,5 +146,3 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Basketbol sahasının arkasında boks ringi. F → eldivenleri tak, Boksör Cengiz'le çizgi film boksu (kan yok). 👊 Yumruk at; Cengiz kolunu geri çekince (❗) 🙇 Eğil. Nakavt edersen yıldızları görür, +30 💵. Kameran açıksa gerçekten yumruk sallayabilir, eğilebilirsin.
 - Kamera elindeyken (ve Shorts'ta) yakana küçük bir yaka mikrofonu takılı.
 
-### 🦍 Goril ol
-- Üstteki "🦍 Goril ol" düğmesine bas → karakterin bacaksız, upuzun kollu bir goril olur ve kollarıyla yürür (göğsünü yumruklar: UH UH!). Shorts'ta, kamerayla oynarken de goril olarak oynarsın. "🧒 İnsan ol" ile geri dön.
