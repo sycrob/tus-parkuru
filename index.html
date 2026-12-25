@@ -3212,7 +3212,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-25-2315';
+const VER='2026-12-25-2330';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5354,7 +5354,7 @@ function shoPost(dt){P.x=SHO.sv[0];P.z=SHO.sv[1];yaw=SHO.sv[2];SHK.forEach((k,i)
     let fw=0;if(Lm){const sh=Lm[side>0?12:11],w=Lm[side>0?16:15];if(sh&&w&&w.z!==undefined&&sh.z!==undefined){const u=Math.max(.04,Math.abs(Lm[11].x-Lm[12].x));fw=clamp(((sh.z-w.z)/u-.55)/1.1,0,1)}}
     const loc=th*(cr>=0?1:-1)*(1-fw*.85);SHO['f'+i]=(SHO['f'+i]||0)+(fw*1.45-(SHO['f'+i]||0))*Math.min(1,dt*12);p.rotation.x=SHO['f'+i];SHO['a'+i]=(SHO['a'+i]||0)+(loc-(SHO['a'+i]||0))*Math.min(1,dt*14);p.rotation.z=SHO['a'+i]});
   // 🗣️ ağız: ne kadar yüksek sesle konuşursan o kadar açılır, hece hece açılıp kapanır
-  let lv=0;if(SHO.an){const a=SHO.abuf;SHO.an.getByteTimeDomainData(a);let s2=0;for(let i=0;i<a.length;i++){const v=(a[i]-128)/128;s2+=v*v}lv=Math.max(0,Math.min(1,(Math.sqrt(s2/a.length)-.012)*9))}
+  let lv=0;if(SHO.an){const a=SHO.abuf;SHO.an.getByteTimeDomainData(a);let s2=0;for(let i=0;i<a.length;i++){const v=(a[i]-128)/128;s2+=v*v}SHO.rms=Math.sqrt(s2/a.length);lv=Math.max(0,Math.min(1,(SHO.rms-.012)*9))}else SHO.rms=0;
   SHO.lv=(SHO.lv||0)+(lv-(SHO.lv||0))*Math.min(1,dt*(lv>(SHO.lv||0)?35:22));const m=shoMouth(b),op=SHO.lv>.05;m.visible=op;m.scale.set(.8+SHO.lv*.7,.2+SHO.lv*2.4,1);
   // kamera: karakterin karşısında
   const bx=b.g.position.x,by=b.g.position.y,bz=b.g.position.z;cam.position.set(bx+fx*2.7,by+1.65,bz+fz*2.7);cam.lookAt(bx,by+1.35,bz)}
@@ -5537,6 +5537,26 @@ function ayrApply(){if(ac&&ac.mg)ac.mg.gain.setTargetAtTime(AYR.sessiz?0:AYR.ana
  b.onclick=()=>{b.blur();try{document.exitPointerLock()}catch(e){}d.style.display='flex'};
  // ses motorunu bağla: ana ses düğümünü bul
  const hook=()=>{if(ac&&out&&!ac.mg){try{out.disconnect()}catch(e){}const g=ac.createGain();out.connect(g);g.connect(ac.destination);ac.mg=g;ayrApply()}};setInterval(hook,500)}
+
+// ---------- 🟫 PİKSEL KARAKTER + 😑 göz kapama (kamerayla ya da çok bağırınca) + kamera elde görünmez ----------
+const PXN={};function pxNoise(seed){if(PXN[seed])return PXN[seed];const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');let r=seed*9301+49297;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=Math.round(205+rnd()*50);x.fillStyle='rgb('+v+','+v+','+v+')';x.fillRect(i,j,1,1)}const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;PXN[seed]=t;return t}
+function avPixel(b){if(!b||b.pix)return;b.pix=1;let n=0;b.g.traverse(o=>{if(!o.isMesh||o.isSprite)return;const m=o.material;if(!m||Array.isArray(m))return;
+  if(m.map&&m.map.image&&m.map.image.width){const src=m.map.image,c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(src,0,0,16,16);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;o.material=m.clone();o.material.map=t;o.material.needsUpdate=true;return}
+  if(m.color&&!m.map&&(o.geometry&&o.geometry.type==='BoxGeometry')){o.material=m.clone();o.material.map=pxNoise(1+(n++%5));o.material.needsUpdate=true}})}
+function avLids(b){if(!b||b.lids)return b&&b.lids;const g=new THREE.Group(),sk=new THREE.MeshBasicMaterial({color:avHex((AVC&&AVC.skin)||0xf1c27d)}),ln=new THREE.MeshBasicMaterial({color:0x111111});
+  [-.094,.094].forEach(x=>{const l=new THREE.Mesh(new THREE.PlaneGeometry(.12,.13),sk);l.rotation.y=Math.PI;l.position.set(x,.047,-.316);g.add(l);const k=new THREE.Mesh(new THREE.PlaneGeometry(.11,.022),ln);k.rotation.y=Math.PI;k.position.set(x,.035,-.318);g.add(k)});g.visible=false;b.hd.add(g);b.lids=g;return g}
+{const _ar=avRefresh;avRefresh=function(){_ar();avPixel(AV.b)};avPixel(AV.b)}
+// yüz algılayıcı (gözler): sadece Shorts'ta, kamera açıkken
+async function cmvFaceLoad(){if(CMV.fl||CMV.flb)return;CMV.flb=1;try{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+  const mk=d=>m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});
+  try{CMV.fl=await mk('GPU')}catch(e){CMV.fl=await mk('CPU')}}catch(e){CMV.flb=0;CMV.flErr=1}}
+function cmvEyes(){if(!SHO.on||!CMV.on||!CMV.fl)return;const v=$('cmv'),now=performance.now();if(now-(CMV.ft||0)<110||v.readyState<2)return;CMV.ft=now;try{const r=CMV.fl.detectForVideo(v,now+.5),bs=r&&r.faceBlendshapes&&r.faceBlendshapes[0];
+  if(bs){const c=bs.categories,g=n=>{const k=c.find(q=>q.categoryName===n);return k?k.score:0};CMV.eyeC=(g('eyeBlinkLeft')+g('eyeBlinkRight'))/2>.45}else CMV.eyeC=false}catch(e){}}
+setInterval(cmvEyes,60);
+{const _se=shoEnter;shoEnter=function(){_se.apply(this,arguments);if(SHO.on)cmvFaceLoad()}}
+{const _u=upd;upd=function(dt){_u(dt);if(VCM.fp)VCM.fp.visible=false;if(VCM.hand)VCM.hand.visible=false;const b=AV.b;if(!b)return;const lid=avLids(b);
+  const loud=SHO.on&&(SHO.rms||0)>.3;SHO.lt=loud?.35:Math.max(0,(SHO.lt||0)-dt);lid.visible=!!(SHO.on&&(CMV.eyeC||SHO.lt>0))}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
