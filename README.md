@@ -146,3 +146,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Basketbol sahasının arkasında boks ringi. F → eldivenleri tak, Boksör Cengiz'le çizgi film boksu (kan yok). 👊 Yumruk at; Cengiz kolunu geri çekince (❗) 🙇 Eğil. Nakavt edersen yıldızları görür, +30 💵. Kameran açıksa gerçekten yumruk sallayabilir, eğilebilirsin.
 - Kamera elindeyken (ve Shorts'ta) yakana küçük bir yaka mikrofonu takılı.
 
+
+### 🎤 Şarkı sahnesi · ⚽ Futbol sahası
+- Şarkı sahnesinde F → Rapçi Kerem "Para Hızlı"yı söyler (Tuşkent'e özel yazılmış özgün rap, "money fast, money fast — kumbaraya at!"). Sözler ekranda karaoke gibi akar, ışıklar yanıp söner.
+- Kasabanın köşesindeki futbol sahasında gündüz 🔴 Kırmızı ile 🔵 Mavi takım maç yapıyor. Topa değersen sen de şut atarsın, gol atınca skor tabelası değişir.
