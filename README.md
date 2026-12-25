@@ -125,3 +125,10 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 🎤 Sesle bas
 - Üstteki "🎤 Sesle bas" düğmesine bas, mikrofona izin ver. Artık ekrandaki düğmenin adını söylemen yeter (örn. "Konuş", "Araba al", "Derse otur", "Gözlüğü çıkar") ya da tuşu söyle ("ef tuşu", "te", "ve", "boşluk").
 - VR Gilla'da "Konuş"a basmana gerek yok: direkt konuş, botlar duyar ("dur", "gel", "kaçın", "zıplayın", "selam").
+
+### 🥽 VR gözlük lazım
+- GILLA oynamak için VR gözlük lazım! VR Salonu'nda 20 💵'ye al, sonra F ile tak.
+
+### 📹 Kamera
+- VR Salonu'nun yanındaki masada bir kamera var. Yanına git, "tut" de (ya da F) → kamera elinde.
+- "Çek" de (ya da ⏺️ Çek) → oyunun videosu çekilir. "Durdur" de → video hazır. "📲 Fotoğraflar'a kaydet"e bas, iPad'de "Videoyu Kaydet" de → video Fotoğraflar'a gider. "Bırak" de → kamera masaya döner.
