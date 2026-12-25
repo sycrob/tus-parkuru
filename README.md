@@ -127,7 +127,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - VR Gilla'da "Konuş"a basmana gerek yok: direkt konuş, botlar duyar ("dur", "gel", "kaçın", "zıplayın", "selam").
 
 ### 🥽 VR gözlük lazım
-- GILLA oynamak için VR gözlük lazım! VR Salonu'nda 20 💵'ye al, sonra F ile tak.
+- GILLA oynamak için VR gözlüğü lazım (bedava): VR Salonu'nda ya da evindeki 🥽 VR rafında F ile tak. Evden takarsan gözlüğü çıkarınca evine dönersin.
 
 ### 📹 Kamera
 - VR Salonu'nun yanındaki masada bir kamera var. Yanına git, "tut" de (ya da F) → kamera elinde.
@@ -160,3 +160,5 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Oyun mesajları artık oyun ekranının içinde, altta, uzun olsa da tamamı görünüyor; tabelalar ve konuşma balonları da yazıyı kesmeden küçültüp iki satıra böler.
 - Shorts: kamera daha yakından çekiyor; ellerini öne (kameraya doğru) uzatınca karakterin de elleri öne gelir, zıplamaz. Karakterinin ellerinde 3 parmak var.
 - Karakterinin kıyafeti, elleri ve bacakları piksel piksel (yüzü ve saçı normal). Kamera elindeyken görünmez. Shorts'ta zıplama yok; gözlerini kapatınca karakterin gözleri >< olur (internet lazım: yüz algılayıcı); çok bağırınca da gözlerini sıkıca kapatır. Video çekerken zıplama olmaz.
+
+- 🟨 Backrooms seviyeli: yeşil ÇIKIŞ kapısından geçince yeni seviye — 🟨 Sarı Odalar, 🅿️ Gri Otopark, 🔧 Borular, 🏊 Havuz Odaları, 🌃 Gece Ofisi (sonra yine baştan, seviye numarası artmaya devam eder).
