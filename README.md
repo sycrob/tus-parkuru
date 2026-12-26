@@ -168,3 +168,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 📱 iPhone düzeni
 - Telefonda oyun tam ekran; üstte sadece Kupa/Hız ve ☰ menü düğmesi var. Bütün düğmeler (Ayarlar, VR'a geç, Kamera, Sesle bas…) ☰ menünün içinde. Joystick ve düğmeler telefona göre küçük, yatay ve dikey ekranda çalışır.
+- VR'dayken telefonun arka kamerası ellerini görür: elini nereye götürürsen oyundaki elin oraya gider, parmaklarını bükünce (yumruk) oyundaki parmaklar da bükülür. Yerinde yürüyünce/koşunca ilerlersin, zıplayınca zıplarsın (telefonun hareket sensörü).
