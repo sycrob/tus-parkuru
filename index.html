@@ -3212,7 +3212,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-26-0025';
+const VER='2026-12-26-2330';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5598,6 +5598,24 @@ function brApply(lv){const R=GIL.brR;if(!R)return;const T=BRL[lv%BRL.length];GIL
 {const _u=upd;upd=function(dt){_u(dt);if(!GIL.on||GIL.map!=='b'||!GIL.brDoor)return;const t=performance.now()/1000;if(GIL.brP)GIL.brP.material.opacity=.6+Math.sin(t*4)*.25;
   const x=P.x-GIL.ox,z=P.z-GLZ,D=GIL.brDoor.position;if(Math.hypot(x-D.x,z-D.z)<1.5&&!GIL.brT){GIL.brT=1;const nl=GIL.brL+1,T=BRL[nl%BRL.length];$('fd').style.background='#000';$('fd').style.opacity=1;fdIn=1;
     setTimeout(()=>{brApply(nl);P.x=GIL.ox;P.z=GLZ+6;P.y=0;GIL.vx=GIL.vz=GIL.vy=0;GIL.msg&&GIL.msg('🚪 SEVİYE '+nl+': '+T.e+' '+T.n+'! Yeşil ÇIKIŞ kapısını bul!',4);if(ac)[0,3,7,10].forEach((k,j)=>setTimeout(()=>tick(220*Math.pow(2,k/12),'sawtooth',.25,.04),j*140));GIL.brT=0},350)}}}
+
+// ---------- 🥽 VR'A GEÇ: telefonu kartondan VR gözlüğe tak, başını çevirince oyun da döner (ekran ikiye bölünmez) ----------
+var VRG={on:false,q:null,off:null,has:false};
+{const b=document.createElement('button');b.id='vrgb';b.textContent="🥽 VR'a geç";const c=$('ayb')||$('tpb');c.parentNode.insertBefore(b,c.nextSibling);b.onclick=()=>{b.blur();VRG.on?vrgStop():vrgStart()}}
+const _vq0=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),_vz=new THREE.Vector3(0,0,1),_ve=new THREE.Euler(),_vqs=new THREE.Quaternion(),_vf=new THREE.Vector3();
+function vrgOri(e){if(e.alpha===null&&e.beta===null)return;VRG.has=true;const d=Math.PI/180,or=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*d;
+  _ve.set((e.beta||0)*d,(e.alpha||0)*d,-(e.gamma||0)*d,'YXZ');const q=new THREE.Quaternion().setFromEuler(_ve);q.multiply(_vq0);q.multiply(_vqs.setFromAxisAngle(_vz,-or));VRG.q=q}
+async function vrgStart(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){say('🚫 Hareket izni verilmedi. VR için "İzin Ver"e basman lazım.');return}}}catch(e){say('🚫 Hareket izni alınamadı. Oyunu https (GitHub) bağlantısından açman lazım.');return}
+  window.addEventListener('deviceorientation',vrgOri,true);VRG.on=true;VRG.off=null;VRG.has=false;$('vrgb').textContent='🥽 VR\'dan çık';$('vrgb').style.background='#7c3aed';$('vrgb').style.color='#fff';try{document.exitPointerLock()}catch(e){}
+  try{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}catch(e){}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+  say('🥽 VR açık! Telefonu yatay tutup kartondan gözlüğe tak. Başını çevirince etrafına bakarsın. Yürümek için ekrandaki joystick ya da kamera hareketlerini kullan.');
+  setTimeout(()=>{if(VRG.on&&!VRG.has)say('⚠️ Telefonun hareket sensörü bilgisi gelmiyor. Oyunu internetten (https bağlantısıyla) açtığından emin ol.')},2500)}
+function vrgStop(){VRG.on=false;window.removeEventListener('deviceorientation',vrgOri,true);$('vrgb').textContent="🥽 VR'a geç";$('vrgb').style.background='';$('vrgb').style.color='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}say('🥽 VR kapandı.')}
+{const _u=upd;upd=function(dt){let ys=null;if(VRG.on&&VRG.q){_vf.set(0,0,-1).applyQuaternion(VRG.q);const dy=Math.atan2(-_vf.x,-_vf.z),dp=Math.asin(clamp(_vf.y,-1,1));if(VRG.off===null)VRG.off=yaw-dy;
+    yaw=dy+VRG.off;pitch=clamp(dp,-1.4,1.4);ys=yaw}
+  _u(dt);
+  // joystick/tuşla dönersen fark kaydedilir, böylece ikisi birlikte çalışır
+  if(ys!==null&&Math.abs(yaw-ys)>1e-6)VRG.off+=yaw-ys}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;

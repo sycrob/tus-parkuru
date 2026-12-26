@@ -162,3 +162,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Karakterinin kıyafeti, elleri ve bacakları piksel piksel (yüzü ve saçı normal). Kamera elindeyken görünmez. Shorts'ta zıplama yok; gözlerini kapatınca karakterin gözleri >< olur (internet lazım: yüz algılayıcı); çok bağırınca da gözlerini sıkıca kapatır. Video çekerken zıplama olmaz.
 
 - 🟨 Backrooms seviyeli: yeşil ÇIKIŞ kapısından geçince yeni seviye — 🟨 Sarı Odalar, 🅿️ Gri Otopark, 🔧 Borular, 🏊 Havuz Odaları, 🌃 Gece Ofisi (sonra yine baştan, seviye numarası artmaya devam eder).
+
+### 🥽 VR'a geç (kartondan VR gözlük)
+- Üstteki "🥽 VR'a geç" düğmesine bas, telefonda "İzin Ver" de (hareket sensörü). Ekran ikiye bölünmez; telefonu kartondan gözlüğe tak, başını çevirince oyun da döner, yukarı/aşağı bakınca da bakar. Joystick ile yürümeye devam edebilirsin. Hareket sensörü için oyunu https bağlantısından (GitHub sayfası) açman lazım.
