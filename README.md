@@ -165,3 +165,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 🥽 VR'a geç (kartondan VR gözlük)
 - Üstteki "🥽 VR'a geç" düğmesine bas, telefonda "İzin Ver" de (hareket sensörü). Ekran ikiye bölünmez; telefonu kartondan gözlüğe tak, başını çevirince oyun da döner, yukarı/aşağı bakınca da bakar. Joystick ile yürümeye devam edebilirsin. Hareket sensörü için oyunu https bağlantısından (GitHub sayfası) açman lazım.
+
+### 📱 iPhone düzeni
+- Telefonda oyun tam ekran; üstte sadece Kupa/Hız ve ☰ menü düğmesi var. Bütün düğmeler (Ayarlar, VR'a geç, Kamera, Sesle bas…) ☰ menünün içinde. Joystick ve düğmeler telefona göre küçük, yatay ve dikey ekranda çalışır.

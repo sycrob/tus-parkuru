@@ -44,6 +44,27 @@ canvas{width:100%;display:block;border-radius:12px;background:#1d1b2e;touch-acti
 #eb{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:none;padding:14px 22px;border-radius:14px;background:rgba(255,193,7,.85);color:#222;font-weight:800;touch-action:none;user-select:none;cursor:pointer}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:6px 0;font-weight:600}
 button{font:inherit;border:2px solid transparent;background:var(--card);color:var(--fg);padding:8px 12px;border-radius:10px;cursor:pointer}
+
+/* 📱 iPhone / telefon düzeni */
+.mob body{max-width:none!important;padding:0!important;margin:0!important}
+.mob #w{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
+.mob #w>canvas#c{width:100vw;height:100vh;height:100dvh;border-radius:0}
+.mob #lens,.mob #vro,.mob #ld,.mob #oe,.mob #ck,.mob #h{border-radius:0!important}
+.mob body>.bar:first-of-type{position:fixed;top:calc(env(safe-area-inset-top) + 4px);right:calc(env(safe-area-inset-right) + 6px);left:auto;z-index:40;margin:0;gap:6px;font-size:12px;background:rgba(10,10,25,.55);color:#fff;padding:3px 4px 3px 10px;border-radius:12px;flex-wrap:nowrap}
+.mob body>.bar:first-of-type>span:nth-child(3){display:none!important;position:fixed;top:calc(env(safe-area-inset-top) + 40px);right:8px;left:8px;max-height:70vh;overflow:auto;background:rgba(15,15,30,.94);padding:10px;border-radius:16px;gap:8px;z-index:41;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.mob.mnu body>.bar:first-of-type>span:nth-child(3){display:grid!important;grid-template-columns:1fr 1fr}
+.mob body>.bar:first-of-type>span:nth-child(3) button{font-size:14px;padding:10px 8px;width:100%;margin:0}
+#mnub{display:none}.mob #mnub{display:inline-block;font-size:16px;padding:5px 11px;margin:0;background:#7c3aed;color:#fff;border-radius:10px}
+.mob #hud{font-size:11px;line-height:1.4;padding:5px 8px;max-width:55%;max-height:42vh;overflow:hidden;left:calc(env(safe-area-inset-left) + 6px);top:calc(env(safe-area-inset-top) + 6px)}
+.mob #js{width:108px;height:108px;left:calc(env(safe-area-inset-left) + 14px);bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.mob #jb{width:76px;height:76px;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 18px);font-size:14px}
+.mob #ab,.mob #eb{font-size:13px;padding:10px 14px;bottom:calc(env(safe-area-inset-bottom) + 18px);max-width:52%}
+.mob #tb{font-size:13px;padding:9px 14px;bottom:calc(env(safe-area-inset-bottom) + 72px)}
+.mob #cb,.mob #pb{font-size:13px;padding:9px 12px;bottom:calc(env(safe-area-inset-bottom) + 104px);right:calc(env(safe-area-inset-right) + 12px)}
+.mob #msg{font-size:12px!important;max-width:70%!important}
+.mob #h{font-size:14px;line-height:1.45;padding:12px;flex-direction:column;gap:4px}
+.mob #cmw{top:calc(env(safe-area-inset-top) + 40px)!important;width:110px!important}.mob #cmv{width:100px!important}
+.mob #bxui button{font-size:15px!important;padding:11px 13px!important}
 </style><style>#fb,#avb{display:none!important}.sho #ab,.sho #cb,.sho #vcui{display:none!important}.shr #cmw,.shr #shhelp,.shr #msg{display:none!important}.bxm #ab,.bxm #cb,.bxm #jb{display:none!important}</style>
 </head><body>
 <div class="bar"><span>🏆 Kupa: <b id="tr">0</b></span><span>⚡ Hız: <b id="sp"></b></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="lb">🏠 Lobiye dön (L)</button><button id="qb">🚪 Oyundan Çık</button><button id="fb">🌲 Orman</button><button id="gxb">🎨 Gerçekçi: Açık</button><button id="rfb">🔄 Yenile</button><button id="avb">👕 Karakterim</button><button id="tpb">🎥 Kamera: Gözden</button></span></div>
@@ -129,7 +150,8 @@ const say=t=>{if(typeof SHO!=='undefined'&&SHO.rec)return;$('msg').textContent=t
 {const LB=THREE.MeshLambertMaterial;THREE.MeshLambertMaterial=function(p){return new THREE.MeshStandardMaterial(Object.assign({roughness:.82,metalness:.03},p||{}))};THREE.MeshLambertMaterial.prototype=LB.prototype}
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,16/9,.1,600);cam.rotation.order='YXZ';
-function size(){R.setSize(cv.clientWidth,cv.clientWidth*9/16,false)}addEventListener('resize',size);size();
+const MOB=(()=>{try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=520}catch(e){return false}})();if(MOB)document.documentElement.classList.add('mob');
+function size(){if(MOB){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();return}R.setSize(cv.clientWidth,cv.clientWidth*9/16,false);if(cam.aspect!==16/9){cam.aspect=16/9;cam.updateProjectionMatrix()}}addEventListener('resize',()=>setTimeout(size,60));addEventListener('orientationchange',()=>setTimeout(size,300));size();
 S.add(new THREE.HemisphereLight(0xffffff,0x665588,.95));
 const sun=new THREE.DirectionalLight(0xfff1dc,.6);sun.position.set(5,12,6);S.add(sun);
 S.background=new THREE.Color(0x1a1530);S.fog=new THREE.Fog(0x1a1530,60,190);
@@ -3212,7 +3234,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-26-2330';
+const VER='2026-12-26-2350';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5519,6 +5541,10 @@ HTC.x=clnSpot(HOUSES[0]).x;HTC.z=clnSpot(HOUSES[0]).z;
 // ---------- ⚙️ AYARLAR (sesler) + 💬 mesajlar artık oyunun içinde, yarım kalmadan ----------
 function avFingers(b){if(!b||b.fing)return;b.fing=1;b.arms.forEach(a=>{const sk=new THREE.MeshLambertMaterial({color:(AVC&&AVC.skin)||0xf1c27d});[-.075,0,.075].forEach((x,j)=>{const f=new THREE.Mesh(new THREE.BoxGeometry(.065,.16,.07),sk);f.position.set(x,-.86-(j===1?.02:0),-.02);a.add(f)});const th=new THREE.Mesh(new THREE.BoxGeometry(.06,.12,.06),sk);th.position.set(.13,-.76,-.06);th.rotation.z=-.5})}
 {const _ar=avRefresh;avRefresh=function(){_ar();avFingers(AV.b)};avFingers(AV.b)}
+{const b=document.createElement('button');b.id='mnub';b.textContent='☰';const bar=document.querySelector('body>.bar');if(bar)bar.appendChild(b);b.addEventListener('click',e=>{e.stopPropagation();b.blur();document.documentElement.classList.toggle('mnu')});
+ const sp=bar&&bar.children[2];if(sp)sp.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')setTimeout(()=>document.documentElement.classList.remove('mnu'),150)});
+ document.addEventListener('pointerdown',e=>{if(document.documentElement.classList.contains('mnu')&&!e.target.closest('body>.bar'))document.documentElement.classList.remove('mnu')},true);
+ if(MOB){const h=$('h');if(h)h.innerHTML='👆 Oynamak için dokun (sesi aç 🔊)<br><small>Soldaki daireyle yürü · ZIPLA ile zıpla · ☰ menü</small>'}}
 var AYR=(()=>{try{return Object.assign({ana:90,sarki:85,konusma:95,sessiz:0},JSON.parse(localStorage.getItem('tusAyar')||'{}'))}catch(e){return{ana:90,sarki:85,konusma:95,sessiz:0}}})();
 function ayrSave(){try{localStorage.setItem('tusAyar',JSON.stringify(AYR))}catch(e){}}
 function ayrApply(){if(ac&&ac.mg)ac.mg.gain.setTargetAtTime(AYR.sessiz?0:AYR.ana/100*.9,ac.currentTime,.05);if(AYR.sessiz||AYR.konusma===0){try{speechSynthesis.cancel()}catch(e){}}}
