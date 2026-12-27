@@ -168,7 +168,7 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 
 ### 📱 iPhone düzeni
 - Telefonda oyun tam ekran; üstte sadece Kupa/Hız ve ☰ menü düğmesi var. Bütün düğmeler (Ayarlar, VR'a geç, Kamera, Sesle bas…) ☰ menünün içinde. Joystick ve düğmeler telefona göre küçük, yatay ve dikey ekranda çalışır.
-- VR'dayken telefonun arka kamerası ellerini görür: elini nereye götürürsen oyundaki elin oraya gider, parmaklarını bükünce (yumruk) oyundaki parmaklar da bükülür. Yerinde yürüyünce/koşunca ilerlersin, zıplayınca zıplarsın (telefonun hareket sensörü).
+- VR'dayken (joystick ve ZIPLA gizlenir, telefon sensörüyle yürüme/zıplama yok) telefonun arka kamerası ellerini ve kollarını görür: elini nereye götürürsen oyundaki elin oraya gider, parmaklarını bükünce (yumruk) oyundaki parmaklar da bükülür.
 
 ### 📡 Tablet + telefon birlikte · 👉 elle basma · 🎵 ayarlar müziği
 - Tablette ☰ → "📡 Tablet kamerası ol" → ekranda 4 haneli kod çıkar. Telefonda ☰ → "📲 Tablete bağlan" → kodu yaz. Tabletin kamerası bütün vücudunu görür: yerinde yürüme/koşma, zıplama, kollar telefona gelir (ikisi de internete bağlı olmalı; aynı Wi-Fi'da daha hızlı).
