@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1940';
+const VER='2026-12-27-1950';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -4710,11 +4710,19 @@ function slmUpd(dt,px,pz){const t=performance.now()/1000,d=Math.hypot(px-SLM.x,p
  {const n=nameSpr('🥽 GILLA için VR gözlüğü lazım!');n.position.set(X,4.4,Z+4.3);TWN.add(n)}}
 const GLZ=-300000,GIL={on:false,built:false,g:new THREE.Group(),bots:[],col:[],t:0,ph:''};GIL.g.position.z=GLZ;GIL.g.visible=false;S.add(GIL.g);
 const GCOL=[0x8b5a2b,0x2563eb,0x16a34a,0xeab308,0xdb2777,0x7c3aed,0x0891b2,0xf97316];
-function gilApe(col,big){const g=new THREE.Group(),L=c=>new THREE.MeshStandardMaterial({color:c,roughness:.95,flatShading:true});const fur=L(col),face=L(0x3f3f46);
-  const body=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,0),fur);body.scale.set(1,1.15,.85);body.position.y=.75;g.add(body);
-  const hd=new THREE.Group();hd.position.set(0,1.45,-.05);g.add(hd);const hm=new THREE.Mesh(new THREE.IcosahedronGeometry(.36,0),fur);hd.add(hm);const fc=new THREE.Mesh(new THREE.BoxGeometry(.42,.3,.12),face);fc.position.set(0,-.02,-.3);hd.add(fc);
-  [-1,1].forEach(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.055,6,5),new THREE.MeshBasicMaterial({color:0x000000}));e.position.set(s*.1,.04,-.37);hd.add(e)});
-  const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.55,1.05,0);g.add(a);const u=new THREE.Mesh(new THREE.BoxGeometry(.2,.95,.2),fur);u.position.y=-.45;a.add(u);const h=new THREE.Mesh(new THREE.BoxGeometry(.28,.18,.3),face);h.position.y=-.95;a.add(h);return a});
+function gilApe(col,big){const g=new THREE.Group(),L=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.95:r});const fur=L(col),skin=L(0xf5c9a0,.8),W=new THREE.MeshBasicMaterial({color:0xffffff}),K=new THREE.MeshBasicMaterial({color:0x111111});
+  // 🐵 Pofuduk maymun (Tuş Parkuru'nun kendi tasarımı): yuvarlak gövde, şeftali renkli kalp yüz, kocaman gözler, saç perçemi, boynunda fular
+  const body=new THREE.Mesh(new THREE.SphereGeometry(.5,16,12),fur);body.scale.set(1,1.2,.9);body.position.y=.72;g.add(body);
+  const sc=new THREE.Mesh(new THREE.TorusGeometry(.3,.07,8,18),L(0xfacc15,.6));sc.rotation.x=Math.PI/2;sc.position.y=1.18;g.add(sc);const kn=new THREE.Mesh(new THREE.ConeGeometry(.09,.22,6),L(0xfacc15,.6));kn.position.set(.12,1.08,-.27);kn.rotation.x=Math.PI;g.add(kn);
+  const hd=new THREE.Group();hd.position.set(0,1.5,-.03);g.add(hd);const hm=new THREE.Mesh(new THREE.SphereGeometry(.37,16,12),fur);hd.add(hm);
+  [-1,1].forEach(s=>{const fz=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),skin);fz.scale.set(1,1.05,.5);fz.position.set(s*.1,.06,-.27);hd.add(fz);
+    const e=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),W);e.position.set(s*.105,.08,-.34);hd.add(e);const pu=new THREE.Mesh(new THREE.SphereGeometry(.042,10,8),K);pu.position.set(s*.105,.07,-.405);hd.add(pu);const sh=new THREE.Mesh(new THREE.SphereGeometry(.014,6,4),W);sh.position.set(s*.105+.015,.09,-.44);hd.add(sh);
+    const ear=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),fur);ear.scale.set(.6,1,1);ear.position.set(s*.37,.05,0);hd.add(ear);const ei=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),skin);ei.scale.set(.4,.8,.8);ei.position.set(s*.4,.05,-.02);hd.add(ei)});
+  const mz=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skin);mz.scale.set(1.25,.75,.6);mz.position.set(0,-.12,-.29);hd.add(mz);const sm=new THREE.Mesh(new THREE.TorusGeometry(.06,.012,6,14,Math.PI),K);sm.rotation.z=Math.PI;sm.position.set(0,-.13,-.38);hd.add(sm);
+  [-.025,.025].forEach(x=>{const n=new THREE.Mesh(new THREE.SphereGeometry(.013,6,4),K);n.position.set(x,-.06,-.39);hd.add(n)});
+  [[-.08,.38,.2],[0,.42,0],[.08,.38,-.2]].forEach(([x,y,r])=>{const t=new THREE.Mesh(new THREE.ConeGeometry(.06,.18,6),fur);t.position.set(x,y,-.05);t.rotation.z=r;hd.add(t)});
+  const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.5,1.05,0);g.add(a);const u=new THREE.Mesh(new THREE.CylinderGeometry(.1,.085,.95,10),fur);u.position.y=-.45;a.add(u);const h=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),skin);h.scale.set(1,.75,1.15);h.position.y=-.95;a.add(h);return a});
+  const tl=new THREE.Mesh(new THREE.TorusGeometry(.22,.045,6,16,Math.PI*1.3),fur);tl.position.set(0,.5,.45);tl.rotation.y=Math.PI/2;g.add(tl);
   return{g,hd,arms,body,fur}}
 function gilBuild(){if(GIL.built)return;GIL.built=true;const g=GIL.g,L=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,flatShading:true});
   const gr=new THREE.Mesh(new THREE.CircleGeometry(46,40),L(0x3f6212));gr.rotation.x=-Math.PI/2;g.add(gr);
