@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1915';
+const VER='2026-12-27-1940';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5896,6 +5896,23 @@ function gbkUnball(msg){const b=GBK.who;if(!b)return;const p=GBK.b.position;b.x=
 {const _u=upd;upd=function(dt){_u(dt);if(!GIL.on){return}const y=$('gbky');if(y)y.style.display=!GBK.held&&!GBK.who&&gbkNear()?'block':'none';
   if(GBK.who&&!GBK.held){const v=GBK.v.length();GBK.rest=v<.6?(GBK.rest||0)+dt:0;if(GBK.rest>1.2){GBK.rest=0;gbkUnball()}}if(GBK.who&&GBK.b){GBK.b.rotation.y+=dt*(GBK.held?0:6)}}}
 {const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(GIL.on&&/ (yakala|tut) /.test(t)&&!GBK.held){gbkCatch();return true}return _vh(raw,fin)}}
+
+// ---------- 🤲 GORİLİ TUT (kucağında taşı) → "top yap" → at → düşünce eski haline döner ----------
+GBK.car=null;
+{const add=()=>{const u=$('gilui');if(u&&!$('gbkt')){const d=document.createElement('button');d.id='gbkt';d.textContent='🏀 Top yap';d.style.cssText='pointer-events:auto;position:absolute;right:14px;top:280px;width:auto;margin:0;padding:12px 16px;border-radius:14px;border:0;background:#ea580c;color:#fff;font-weight:900;font-size:16px;display:none';u.appendChild(d);
+   d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gbkMakeBall()});d.onclick=e=>e.stopPropagation()}};setInterval(add,1000)}
+// "Yakala" artık önce gorili kucağına alır
+gbkCatch=function(){if(!GIL.on||GBK.held||GBK.who||GBK.car)return;const b=gbkNear();if(!b){GIL.msg('🤲 Tutmak için bir gorile yaklaş!',1.4);return}
+  GBK.car=b;b.balled=true;b.sv0=b.stun;b.stun=9999;GIL.msg('🤲 '+b.n+'\'ı tuttun! "Top yap" de ya da 🏀 Top yap\'a bas',2);if(ac)tick(420,'triangle',.1,.06)};
+function gbkMakeBall(){const b=GBK.car;if(!b)return;GBK.car=null;b.balled=false;b.stun=0;b.g.scale.setScalar(1);
+  // yakala kodunu kullanarak topa çevir (gorile yakınlık kontrolü olmadan)
+  gbkBuild();GBK.who=b;b.balled=true;b.stun=9999;b.x+=3000;b.g.visible=false;const m=GBK.b.material;GBK.c0=GBK.c0||m.color.getHex();m.color.set(b.col);
+  if(!GBK.eyes){GBK.eyes=new THREE.Group();[-.06,.06].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:0xffffff}));e.position.set(x,.04,-.15);GBK.eyes.add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.018,6,4),new THREE.MeshBasicMaterial({color:0x111111}));p.position.set(x,.04,-.18);GBK.eyes.add(p)});GBK.b.add(GBK.eyes)}GBK.eyes.visible=true;
+  GBK.held=true;GBK.v.set(0,0,0);$('gbkb').style.display='block';GIL.msg('🦍➡️🏀 '+b.n+' yumak gibi top oldu! Şimdi at!',2);if(ac){tick(500,'triangle',.1,.06);setTimeout(()=>tick(800,'triangle',.1,.06),100)}}
+{const _u=upd;upd=function(dt){_u(dt);if(!GIL.on)return;const t=$('gbkt'),y=$('gbky');if(t)t.style.display=GBK.car?'block':'none';if(GBK.car&&y)y.style.display='none';
+  const b=GBK.car;if(b){const x=P.x-GIL.ox,z=P.z-GLZ,fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.x=x+fx*1.35-fz*.35;b.z=z+fz*1.35+fx*.35;b.y=Math.max(0,P.y+.25)+Math.sin(performance.now()/180)*.05;b.vy=0;b.g.position.set(b.x,b.y,b.z);b.g.rotation.y=yaw+Math.PI;b.g.scale.setScalar(.55);b.g.visible=true}}}
+{const _ge=gilEnd;gilEnd=function(){if(GBK.car){GBK.car.balled=false;GBK.car.stun=0;GBK.car=null}_ge()}}
+{const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(GIL.on&&GBK.car&&/ top (yap|ol)/.test(t)){gbkMakeBall();return true}if(GIL.on&&GBK.car&&/ (birak|indir) /.test(t)){const b=GBK.car;GBK.car=null;b.balled=false;b.stun=1;b.y=0;b.g.scale.setScalar(1);GIL.msg('🦍 '+b.n+'\'ı yere bıraktın',1.2);return true}return _vh(raw,fin)}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
