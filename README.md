@@ -171,6 +171,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - VR'dayken (joystick ve ZIPLA gizlenir, telefon sensörüyle yürüme/zıplama yok) telefonun arka kamerası ellerini ve kollarını görür: elini nereye götürürsen oyundaki elin oraya gider, parmaklarını bükünce (yumruk) oyundaki parmaklar da bükülür.
 
 ### 📡 Tablet + telefon birlikte · 👉 elle basma · 🎵 ayarlar müziği
-- Tablette ☰ → "📡 Tablet kamerası ol" → ekranda 4 haneli kod çıkar. Telefonda ☰ → "📲 Tablete bağlan" → kodu yaz. Oyun telefonda oynanır, tablette de aynı oyunun görüntüsü çıkar. Tabletin kamerası bütün vücudunu görür: yerinde yürüme/koşma, zıplama, kollar telefona gelir (ikisi de internete bağlı olmalı; aynı Wi-Fi'da daha hızlı).
+- Tablette ☰ → "📡 Tablet kamerası ol" → ekranda 4 haneli kod çıkar. Telefonda ☰ → "📲 Tablete bağlan" → kodu yaz. Oyun telefonda oynanır; tablette sadece "✅ Telefona bağlı" yazar. Bütün vücut kontrolü tabletin kamerasıyla: yerinde yürüme/koşma, zıplama, kolların ve ellerin telefondaki oyunda görünür (telefonun üstünde tabletin gördüğü hareketler yazar). Kafa hareketleri (sağa/sola dönme, yukarı/aşağı bakma) telefonun sensöründen (ikisi de internete bağlı olmalı; aynı Wi-Fi'da daha hızlı).
 - VR'dayken elini ekrandaki bir düğmenin üstüne götür: mor halka büyür, 1 saniye tutunca (ya da yumruk yapınca) basılır. Ayarlar elle açılmaz: "ayarlar" de.
 - Ayarlar açıkken: "sesi kıs/aç", "şarkıları kapat", "konuşmaları 50", "bütün sesleri kapat", "müziği kapat", "tamam". Ayarlar açıkken senin şarkın (ayarlar müziği) çalar.

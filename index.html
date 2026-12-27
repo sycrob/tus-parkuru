@@ -3235,7 +3235,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1245';
+const VER='2026-12-27-1300';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5635,7 +5635,7 @@ function vrgOri(e){if(e.alpha===null&&e.beta===null)return;VRG.has=true;const d=
 async function vrgStart(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){say('🚫 Hareket izni verilmedi. VR için "İzin Ver"e basman lazım.');return}}}catch(e){say('🚫 Hareket izni alınamadı. Oyunu https (GitHub) bağlantısından açman lazım.');return}
   window.addEventListener('deviceorientation',vrgOri,true);VRG.on=true;VRG.off=null;VRG.has=false;$('vrgb').textContent='🥽 VR\'dan çık';$('vrgb').style.background='#7c3aed';$('vrgb').style.color='#fff';try{document.exitPointerLock()}catch(e){}
   try{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}catch(e){}try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
-  say('🥽 VR açık! Telefonu yatay tutup kartondan gözlüğe tak. Başını çevirince etrafına bakarsın. Arka kamera ellerini görür. Yürümek ve zıplamak için tablete bağlanabilirsin (☰ → 📲 Tablete bağlan).');
+  say('🥽 VR açık! Telefonu yatay tutup kartondan gözlüğe tak. Başını çevirince etrafına bakarsın. Başını çevirince etrafa bakarsın. Vücudun için tablete bağlan (☰ → 📲 Tablete bağlan): tablet kolların, yürüme ve zıplamayı görür.');
   setTimeout(()=>{if(VRG.on&&!VRG.has)say('⚠️ Telefonun hareket sensörü bilgisi gelmiyor. Oyunu internetten (https bağlantısıyla) açtığından emin ol.')},2500)}
 function vrgStop(){VRG.on=false;window.removeEventListener('deviceorientation',vrgOri,true);$('vrgb').textContent="🥽 VR'a geç";$('vrgb').style.background='';$('vrgb').style.color='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}say('🥽 VR kapandı.')}
 {const _u=upd;upd=function(dt){let ys=null;if(VRG.on&&VRG.q){_vf.set(0,0,-1).applyQuaternion(VRG.q);const dy=Math.atan2(-_vf.x,-_vf.z),dp=Math.asin(clamp(_vf.y,-1,1));if(VRG.off===null)VRG.off=yaw-dy;
@@ -5666,16 +5666,17 @@ function vrhLoop(){if(!VRG.on||!VRG.hl)return;requestAnimationFrame(vrhLoop);con
     const sz=Math.max(.04,d(0,9)),cx=(L[0].x+L[9].x)/2,cy=(L[0].y+L[9].y)/2,z=clamp(-.5*(.17/sz),-1.1,-.32),a=cam.aspect||1.6,th=Math.tan(cam.fov*Math.PI/360)*-z;
     u.tx=(cx-.5)*2*th*a*.9;u.ty=-(cy-.5)*2*th*.9;u.tz=z;u.rz=-Math.atan2(L[9].x-L[0].x,-(L[9].y-L[0].y));
     const curl=(m,t)=>clamp((1.85-d(t,0)/Math.max(.001,d(m,0)))/.85,0,1);u.c=[curl(5,8),curl(9,12),(curl(13,16)+curl(17,20))/2];u.ct=clamp((1.5-d(4,17)/Math.max(.001,d(2,17)))/.6,0,1);u.t=now});}
-{const _u=upd;upd=function(dt){_u(dt);const now=performance.now();VRG.hands.forEach(h=>{const u=h.userData,vis=VRG.on&&now-u.t<350&&u.tx!==undefined;h.visible=vis;if(!vis)return;const k=Math.min(1,dt*18);
-   h.position.x+=(u.tx-h.position.x)*k;h.position.y+=(u.ty-h.position.y)*k;h.position.z+=(u.tz-h.position.z)*k;h.rotation.z+=(u.rz-h.rotation.z)*k;h.rotation.x=-.25;
+{const _u=upd;upd=function(dt){_u(dt);const now=performance.now();VRG.hands.forEach(h=>{const u=h.userData,vis=VRG.on&&now-u.t<1500&&u.tx!==undefined;h.visible=vis;if(!vis)return;const k=Math.min(1,dt*18);
+   h.position.x+=(u.tx-h.position.x)*k;h.position.y+=(u.ty-h.position.y)*k;h.position.z+=(u.tz-h.position.z)*k;if(u.q)h.quaternion.slerp(u.q,k);else{h.rotation.z+=(u.rz-h.rotation.z)*k;h.rotation.x=-.25}
    u.fs.forEach((f,i)=>f.rotation.x+=(-(u.c?u.c[i]:0)*1.9-f.rotation.x)*k);u.th.rotation.x=-(u.ct||0)*1.2});
+  vrTabHands(now);
   if(VRG.on&&GIL.on&&GIL.hands)GIL.hands.forEach((g,i)=>{if(VRG.hands[i].visible)g.visible=false;else g.visible=true})}}
 // 📳 telefon sensörü: zıplayınca (havada kısa süre hafiflik) zıpla, yerinde yürüyünce/koşunca ilerle
 function vrmMot(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;const m=Math.hypot(a.x,a.y,a.z),t=performance.now()/1000;VRG.mh=VRG.mh||[];
   if(m<3.2){if(!VRG.ff)VRG.ff=t;else if(t-VRG.ff>.09&&t>(VRG.jc||0)){VRG.jc=t+.8;K.Space=1;setTimeout(()=>K.Space=0,170);VRG.ff=null}}else VRG.ff=null;
   const g=VRG.mg=(VRG.mg===undefined?m:VRG.mg*.96+m*.04),dv=m-g;if(dv>2.6&&!VRG.pk&&t-(VRG.lst||0)>.24){VRG.pk=1;VRG.lst=t;VRG.mh.push(t)}else if(dv<.8)VRG.pk=0;
   while(VRG.mh.length&&t-VRG.mh[0]>1.6)VRG.mh.shift();const rate=VRG.mh.length/1.6,last=VRG.mh.length?t-VRG.mh[VRG.mh.length-1]:9,tg=last>.9?0:rate>=2.8?1:rate>=1.1?.55:0;VRG.f+=(tg-VRG.f)*.25;if(VRG.f<.05)VRG.f=0}
-{const _s=vrgStart;vrgStart=async function(){try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')await DeviceMotionEvent.requestPermission()}catch(e){}await _s();if(!VRG.on)return;document.documentElement.classList.add('vrm');try{R.setPixelRatio(1);size()}catch(e){}if(AV.tp)camToggle();vrhStart()}}
+{const _s=vrgStart;vrgStart=async function(){try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')await DeviceMotionEvent.requestPermission()}catch(e){}await _s();if(!VRG.on)return;document.documentElement.classList.add('vrm');try{R.setPixelRatio(1);size()}catch(e){}if(AV.tp)camToggle()}}
 {const _x=vrgStop;vrgStop=function(){_x();document.documentElement.classList.remove('vrm');try{R.setPixelRatio(Math.min(devicePixelRatio,2));size()}catch(e){}VRG.f=0;vrhStop()}}
 
 // ---------- 🎵 AYARLAR MÜZİĞİ + 🗣️ ayarları sesle seçme ----------
@@ -5717,18 +5718,33 @@ function tblLib(){return new Promise((ok,no)=>{if(window.Peer)return ok();const 
  const bg=document.createElement('button');bg.id='tblbg';bg.textContent='📡 Telefondaki oyun · Kapat';bg.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:86;display:none;padding:6px 12px;border-radius:10px;font-size:13px;opacity:.85';document.body.appendChild(bg);bg.onclick=()=>tblStop()}
 async function tblHost(){try{await tblLib()}catch(e){say('📡 Bağlantı aracı yüklenemedi. İnternet lazım.');return}tblStop(1);TBL.role='tab';TBL.code=String(1000+Math.floor(Math.random()*9000));$('tblcd').textContent=TBL.code;$('tblov').style.display='flex';$('tblst').textContent='Bağlantı bekleniyor…';
   if(!CMV.on)cmvStart();const pr=new Peer('benneyim-tus-'+TBL.code);TBL.peer=pr;pr.on('error',e=>{$('tblst').textContent='⚠️ '+(e.type==='unavailable-id'?'Kod kullanımda, tekrar dene':'Bağlantı hatası: '+e.type)});
-  pr.on('call',cl=>{cl.answer();cl.on('stream',st=>{const v=$('tblvid');v.srcObject=st;v.play().catch(()=>{});v.style.display='block';$('tblov').style.display='none';$('tblbg').style.display='block'})});
-  pr.on('connection',c=>{TBL.conn=c;c.on('open',()=>{$('tblst').textContent='✅ Telefon bağlandı! Hareketlerin gönderiliyor.';if(ac)tick(880,'triangle',.15,.07)});c.on('close',()=>{$('tblst').textContent='Bağlantı koptu, telefon tekrar bağlanabilir.';TBL.conn=null;$('tblvid').style.display='none';$('tblbg').style.display='none';$('tblov').style.display='flex'})});
+  pr.on('call',cl=>{try{cl.close()}catch(e){}});
+  pr.on('connection',c=>{TBL.conn=c;c.on('open',()=>{$('tblst').innerHTML='<span style="font-size:26px">✅ Telefona bağlı</span><br>Hareketlerin telefona gönderiliyor.';$('tblcd').style.opacity=.35;if(ac)tick(880,'triangle',.15,.07)});c.on('close',()=>{$('tblst').textContent='❌ Bağlantı koptu, telefon tekrar bağlanabilir.';$('tblcd').style.opacity=1;TBL.conn=null})});
   clearInterval(TBL.iv);TBL.iv=setInterval(()=>{const c=TBL.conn;if(!c||!c.open)return;const L=CMV.L;let back=0;if(L){const v=i=>L[i].visibility===undefined?1:L[i].visibility;back=(L[11].x<L[12].x-.02||(v(0)<.35&&v(11)>.5&&v(12)>.5))?1:0}
-    try{c.send({f:+(CMV.f||0).toFixed(2),j:TBL.jn,b:back,u:CMV.up||[0,0],t:CMV.turn||0})}catch(e){}},70)}
+    const pp=L?[0,11,12,13,14,15,16,19,20,23,24].map(i=>[+L[i].x.toFixed(3),+L[i].y.toFixed(3),+(L[i].z||0).toFixed(3),+(L[i].visibility===undefined?1:L[i].visibility).toFixed(2)]):null;
+    try{c.send({f:+(CMV.f||0).toFixed(2),j:TBL.jn,b:back,u:CMV.up||[0,0],t:CMV.turn||0,p:pp})}catch(e){}},70)}
 async function tblJoin(){const code=(prompt('📲 Tabletteki 4 haneli kodu yaz:')||'').replace(/\D/g,'');if(code.length!==4)return;try{await tblLib()}catch(e){say('📡 Bağlantı aracı yüklenemedi. İnternet lazım.');return}tblStop(1);TBL.role='tel';
-  const pr=new Peer();TBL.peer=pr;pr.on('open',()=>{const c=pr.connect('benneyim-tus-'+code,{reliable:false});TBL.conn=c;c.on('open',()=>{say('📡 Tablete bağlandın! Oyun telefonda; tablette de aynı oyun görünüyor. Tablet seni görünce yürüme, zıplama ve kollar telefona gelir.');$('tlnb').textContent='📲 Tablet bağlı (kopar)';try{const st=cv.captureStream(15);TBL.call=pr.call('benneyim-tus-'+code,st)}catch(e){}});
-    c.on('data',d=>{TBL.rx=d;TBL.rt=performance.now();if(d.j>(TBL.lj===undefined?d.j:TBL.lj)&&!VCM.rec&&!SHO.on){K.Space=1;setTimeout(()=>K.Space=0,170)}TBL.lj=d.j});c.on('close',()=>{say('📡 Tablet bağlantısı koptu.');$('tlnb').textContent='📲 Tablete bağlan';TBL.conn=null})});
+  const pr=new Peer();TBL.peer=pr;pr.on('open',()=>{const c=pr.connect('benneyim-tus-'+code,{reliable:false});TBL.conn=c;c.on('open',()=>{say('📡 Tablete bağlandın! Tablet bütün vücudunu görüyor: yürüme, zıplama, kolların ve ellerin telefona geliyor. Başını çevirince telefon etrafa bakar.');$('tlnb').textContent='📲 Tablet bağlı (kopar)';$('tblhud').style.display='block'});
+    c.on('data',d=>{TBL.rx=d;TBL.rt=performance.now();if(d.j>(TBL.lj===undefined?d.j:TBL.lj)){TBL.jt=performance.now();if(!VCM.rec&&!SHO.on){K.Space=1;setTimeout(()=>K.Space=0,170)}}TBL.lj=d.j});c.on('close',()=>{say('📡 Tablet bağlantısı koptu.');$('tlnb').textContent='📲 Tablete bağlan';TBL.conn=null;$('tblhud').style.display='none'})});
   pr.on('error',e=>say('📡 Tablete bağlanılamadı ('+e.type+'). Kod doğru mu? Tablet açık mı?'))}
-function tblStop(q){clearInterval(TBL.iv);try{TBL.call&&TBL.call.close()}catch(e){}TBL.call=null;try{$('tblvid').style.display='none';$('tblbg').style.display='none'}catch(e){}try{TBL.conn&&TBL.conn.close()}catch(e){}try{TBL.peer&&TBL.peer.destroy()}catch(e){}TBL.peer=TBL.conn=null;TBL.role=null;$('tblov').style.display='none';$('tlnb').textContent='📲 Tablete bağlan';if(!q)say('📡 Tablet bağlantısı kapandı.')}
-{const _u=upd;upd=function(dt){const rx=TBL.role==='tel'&&TBL.rx&&performance.now()-TBL.rt<600?TBL.rx:null;
+function tblStop(q){clearInterval(TBL.iv);try{$('tblhud').style.display='none'}catch(e){}try{TBL.call&&TBL.call.close()}catch(e){}TBL.call=null;try{$('tblvid').style.display='none';$('tblbg').style.display='none'}catch(e){}try{TBL.conn&&TBL.conn.close()}catch(e){}try{TBL.peer&&TBL.peer.destroy()}catch(e){}TBL.peer=TBL.conn=null;TBL.role=null;$('tblov').style.display='none';$('tlnb').textContent='📲 Tablete bağlan';if(!q)say('📡 Tablet bağlantısı kapandı.')}
+{const _u=upd;upd=function(dt){const rx=TBL.role==='tel'&&TBL.rx&&performance.now()-TBL.rt<1500?TBL.rx:null;
   if(rx&&!CMV.on&&AV.b&&AV.tp)AV.b.arms.forEach((a,i)=>{if(rx.u&&rx.u[i])a.rotation.x=Math.PI-.15});
   TBL.f=rx?rx.f||0:0;_u(dt)}}
+
+
+// 📡 tabletten gelen kol/el hareketleri → VR kolları (vücuda bağlı: başını çevirince kollar savrulmaz)
+const VRB=new THREE.Group();S.add(VRB);VRG.hands.forEach(h=>{cam.remove(h);VRB.add(h);h.children.forEach(c=>{if(c.rotation&&Math.abs(c.rotation.x-.55)<.01)c.rotation.x=0})});
+const _q1=new THREE.Quaternion(),_vY=new THREE.Vector3(0,1,0),_vd=new THREE.Vector3();
+function vrTabHands(now){cam.updateMatrixWorld();VRB.position.setFromMatrixPosition(cam.matrixWorld);VRB.rotation.set(0,yaw,0);
+  const rx=TBL.role==='tel'&&TBL.rx&&now-TBL.rt<1500?TBL.rx:null;const hb=$('tblhud');
+  if(hb&&TBL.role==='tel'){hb.textContent=rx?'📡 Tablet: '+(rx.f>=1?'🏃 koşuyor':rx.f>0?'🚶 yürüyor':'🧍 duruyor')+(rx.u&&(rx.u[0]||rx.u[1])?' · 🙌 kollar havada':'')+(now-(TBL.jt||0)<700?' · ⬆️ zıpladı':'')+(rx.b?' · 🔄 arkası dönük':''):'📡 Tablet: seni göremiyor…'}
+  if(!rx||!rx.p||!VRG.on)return;const P2=rx.p,g=i=>P2[[0,11,12,13,14,15,16,19,20,23,24].indexOf(i)],sL=g(11),sR=g(12),u=Math.max(.04,Math.hypot(sL[0]-sR[0],sL[1]-sR[1])),SW=.38;
+  const loc=(a,sh,ox)=>new THREE.Vector3(ox-(a[0]-sh[0])/u*SW,-.3-(a[1]-sh[1])/u*SW,-(sh[2]-a[2])/u*SW*.9);
+  [[0,11,13,15,19,-.19],[1,12,14,16,20,.19]].forEach(([hi,si,ei,wi,fi,ox])=>{const h=VRG.hands[hi],U=h.userData,w=g(wi),e=g(ei),sh=g(si);if(!w||w[3]<.4)return;
+    const wp=loc(w,sh,ox),ep=loc(e,sh,ox);U.tx=wp.x;U.ty=wp.y;U.tz=wp.z;_vd.copy(wp).sub(ep).normalize();U.q=(U.q||new THREE.Quaternion()).setFromUnitVectors(_vY,_vd);
+    const fi2=g(fi),fl=Math.hypot(fi2[0]-w[0],fi2[1]-w[1])/u,cl=clamp((.42-fl)/.25,0,1);U.c=[cl,cl,cl];U.ct=cl*.8;U.t=now})}
+{const hb=document.createElement('div');hb.id='tblhud';hb.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translateX(-50%);z-index:42;display:none;background:rgba(15,10,40,.78);color:#fff;font:700 12px system-ui;padding:5px 12px;border-radius:12px;pointer-events:none;white-space:nowrap';document.body.appendChild(hb)}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
