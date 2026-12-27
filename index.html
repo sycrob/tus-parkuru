@@ -81,6 +81,7 @@ button{font:inherit;border:2px solid transparent;background:var(--card);color:va
 .mob #mnub,.mob #mayb{min-width:52px;min-height:46px;font-size:22px!important;padding:6px 12px!important;border-radius:14px!important;touch-action:none}
 .mob body>.bar:first-of-type{padding:4px 5px 4px 12px}
 .mob body>.bar:first-of-type>span:nth-child(3) button{min-height:52px}
+.mob #ab,.mob #eb{min-height:48px;padding:12px 18px!important}.mob #cb,.mob #pb,.mob #tb{min-height:46px}.mob #jb{width:84px!important;height:84px!important}
 </style><style>#fb,#avb{display:none!important}.sho #ab,.sho #cb,.sho #vcui{display:none!important}.shr #cmw,.shr #shhelp,.shr #msg{display:none!important}.bxm #ab,.bxm #cb,.bxm #jb{display:none!important}</style>
 </head><body>
 <div class="bar"><span>🏆 Kupa: <b id="tr">0</b></span><span>⚡ Hız: <b id="sp"></b></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="lb">🏠 Lobiye dön (L)</button><button id="qb">🚪 Oyundan Çık</button><button id="fb">🌲 Orman</button><button id="gxb">🎨 Gerçekçi: Açık</button><button id="rfb">🔄 Yenile</button><button id="avb">👕 Karakterim</button><button id="tpb">🎥 Kamera: Gözden</button></span></div>
@@ -3250,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1405';
+const VER='2026-12-27-1830';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5236,7 +5237,7 @@ var VOX={on:false,r:null,done:{}};
 const vxN=t=>(t||'').toLocaleLowerCase('tr').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,' ').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/â/g,'a').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const VXK={a:'KeyA',be:'KeyB',ce:'KeyC',c:'KeyC',de:'KeyD',e:'KeyE',ef:'KeyF',f:'KeyF',ge:'KeyG',g:'KeyG',he:'KeyH',h:'KeyH',i:'KeyI',je:'KeyJ',ke:'KeyK',k:'KeyK',le:'KeyL',l:'KeyL',me:'KeyM',m:'KeyM',ne:'KeyN',n:'KeyN',o:'KeyO',pe:'KeyP',p:'KeyP',ku:'KeyQ',q:'KeyQ',re:'KeyR',r:'KeyR',se:'KeyS',s:'KeyS',te:'KeyT',t:'KeyT',u:'KeyU',ve:'KeyV',v:'KeyV',ye:'KeyY',y:'KeyY',ze:'KeyZ',z:'KeyZ',x:'KeyX',iks:'KeyX',w:'KeyW',bosluk:'Space',space:'Space',escape:'Escape',esc:'Escape',bir:'Digit1',iki:'Digit2',uc:'Digit3',dort:'Digit4',bes:'Digit5'};
 function voxKey(code){const o={code,key:code.replace(/^Key|^Digit/,'').toLowerCase(),bubbles:true};dispatchEvent(new KeyboardEvent('keydown',o));K[code]=1;setTimeout(()=>{K[code]=0;dispatchEvent(new KeyboardEvent('keyup',o))},260)}
-function voxPress(el){if(el.id==='jb'){voxKey('Space');return}if(el.dataset.c||el.id==='cb'){const o={bubbles:true,cancelable:true,pointerId:77,isPrimary:true};el.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>el.dispatchEvent(new PointerEvent('pointerup',o)),220)}else el.click()}
+function voxPress(el){if(el.id==='jb'){voxKey('Space');return}if(el.dataset.c||['cb','ab','eb','tb','pb','mb'].includes(el.id)){const o={bubbles:true,cancelable:true,pointerId:77,isPrimary:true};el.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>el.dispatchEvent(new PointerEvent('pointerup',o)),220)}else el.click()}
 function voxCands(){const out=[];document.querySelectorAll('button,[data-c],#ab,#cb,#jb,[onclick]').forEach(el=>{if(el.id==='vxb')return;const r=el.getBoundingClientRect();if(r.width<4||r.height<4||r.bottom<0||r.top>innerHeight)return;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0||el.disabled)return;
   let w=vxN(el.textContent).split(' ').filter(Boolean);if(w.length>1&&w[0].length===1)w=w.slice(1);if(w.length)out.push({el,w})});return out}
 function voxHeard(raw,fin){const t=' '+vxN(raw)+' ';if(t.trim()==='')return false;const ws=t.trim().split(' ');
@@ -5953,4 +5954,12 @@ ui();requestAnimationFrame(loop);
  addEventListener('blur',()=>{rel();Object.keys(K).forEach(k=>K[k]=0)});document.addEventListener('visibilitychange',()=>{if(document.hidden){rel();Object.keys(K).forEach(k=>K[k]=0)}});
  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;e.stopImmediatePropagation();wake();dr=[e.clientX,e.clientY]},true);
  [jb,eb].forEach(b=>b&&b.addEventListener('lostpointercapture',()=>{if(b===jb)K.Space=0;else K.KeyF=0}))}
+
+// 👆 kolay dokunma: telefonda bir düğmenin yakınına dokunsan da (tam üstüne değil) o düğmeye basılır
+if(MOB){let st=null;const SEL='button,[data-c],#ab,#eb,#cb,#tb,#pb,#mb';
+ addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;st={x:e.clientX,y:e.clientY,t:performance.now(),hit:!!e.target.closest(SEL+',input,label,#js,#jb')}},true);
+ addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||!st)return;const s0=st;st=null;if(s0.hit||Math.hypot(e.clientX-s0.x,e.clientY-s0.y)>14||performance.now()-s0.t>700)return;
+   let best=null,bd=44;document.querySelectorAll(SEL).forEach(el=>{if(el.id==='js')return;const r=el.getBoundingClientRect();if(r.width<4||r.height<4)return;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.1)return;
+     const dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=el}});
+   if(best){if(best.id==='mnub'){document.documentElement.classList.toggle('mnu')}else voxPress(best);if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}}},true)}
 </script></body></html>
