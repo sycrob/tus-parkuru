@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1905';
+const VER='2026-12-27-1915';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5879,6 +5879,23 @@ function zooUpd(dt,px,pz){const t=performance.now()/1000,d0=Math.hypot(px-ZOO.x,
     if(a.hd&&!a.trunk&&!a.neck)a.hd.rotation.y=Math.sin(t*.9+a.ph)*.3;
     if(!a.sx)a.sx=6+Math.random()*12;a.sx-=dt;if(a.sx<=0){a.sx=10+Math.random()*14;if(Math.hypot(px-a.x,pz-a.z)<14)zooSnd(a.snd)}})}
 {const _tu=townUpd;townUpd=function(dt){_tu(dt);if(TOWN.on&&!HOME.on&&!BLD.on&&!LIB.on&&!DGN.on&&!SCH.on)zooUpd(dt,P.x,P.z-TZ)}}
+
+// ---------- 🦍➡️🏀 GORİL TOPU: bir gorili yakala → yumak gibi top olur, potaya at → yine goril olur (kimse incinmez) ----------
+GBK.who=null;
+{const d=document.createElement('button');d.id='gbky';d.textContent='🤲 Yakala';d.style.cssText='pointer-events:auto;position:absolute;right:14px;top:225px;width:auto;margin:0;padding:12px 16px;border-radius:14px;border:0;background:#7c3aed;color:#fff;font-weight:900;font-size:16px;display:none';
+ const add=()=>{const u=$('gilui');if(u&&!$('gbky')){u.appendChild(d);d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gbkCatch()});d.onclick=e=>e.stopPropagation()}};setInterval(add,1000)}
+function gbkNear(){if(!GIL.on||!GIL.bots)return null;const x=P.x-GIL.ox,z=P.z-GLZ;let b=null,bd=1.9;GIL.bots.forEach(q=>{if(q.balled)return;const d=Math.hypot(q.x-x,q.z-z);if(d<bd){bd=d;b=q}});return b}
+function gbkCatch(){if(!GIL.on||GBK.held||GBK.who)return;const b=gbkNear();if(!b){GIL.msg('🤲 Yakalamak için bir gorile yaklaş!',1.4);return}gbkBuild();
+  GBK.who=b;b.balled=true;b.sv={stun:b.stun};b.stun=9999;b.ox2=b.x;b.x+=3000;b.g.visible=false;const m=GBK.b.material;GBK.c0=GBK.c0||m.color.getHex();m.color.set(b.col);
+  if(!GBK.eyes){GBK.eyes=new THREE.Group();[-.06,.06].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:0xffffff}));e.position.set(x,.04,-.15);GBK.eyes.add(e);const p=new THREE.Mesh(new THREE.SphereGeometry(.018,6,4),new THREE.MeshBasicMaterial({color:0x111111}));p.position.set(x,.04,-.18);GBK.eyes.add(p)});GBK.b.add(GBK.eyes)}GBK.eyes.visible=true;
+  GBK.held=true;GBK.v.set(0,0,0);$('gbkb').style.display='block';GIL.msg('🦍➡️🏀 '+b.n+' yumak gibi top oldu! Potaya at!',2);if(ac){tick(500,'triangle',.1,.06);setTimeout(()=>tick(800,'triangle',.1,.06),100)}}
+function gbkUnball(msg){const b=GBK.who;if(!b)return;const p=GBK.b.position;b.x=p.x-GIL.ox;b.z=p.z-GLZ;b.y=0;b.vy=0;b.stun=1.6;b.balled=false;b.g.visible=true;GBK.who=null;GBK.b.material.color.set(GBK.c0);if(GBK.eyes)GBK.eyes.visible=false;
+  if(b.st)b.st.visible=true;GIL.msg(msg||('😵‍💫 '+b.n+' yine goril oldu!'),1.8);if(ac)[0,5,9].forEach((k,j)=>setTimeout(()=>tick(600*Math.pow(2,k/12),'square',.07,.05),j*80));gbkReset()}
+{const _sg=gbkSign;gbkSign=function(){_sg();if(GBK.who)setTimeout(()=>gbkUnball('🏀 BASKET! '+GBK.who.n+' potadan düştü ve yine goril oldu! 😵‍💫'),450)}}
+{const _ge=gilEnd;gilEnd=function(){if(GBK.who)gbkUnball('');_ge()}}
+{const _u=upd;upd=function(dt){_u(dt);if(!GIL.on){return}const y=$('gbky');if(y)y.style.display=!GBK.held&&!GBK.who&&gbkNear()?'block':'none';
+  if(GBK.who&&!GBK.held){const v=GBK.v.length();GBK.rest=v<.6?(GBK.rest||0)+dt:0;if(GBK.rest>1.2){GBK.rest=0;gbkUnball()}}if(GBK.who&&GBK.b){GBK.b.rotation.y+=dt*(GBK.held?0:6)}}}
+{const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(GIL.on&&/ (yakala|tut) /.test(t)&&!GBK.held){gbkCatch();return true}return _vh(raw,fin)}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
