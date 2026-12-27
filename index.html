@@ -3250,7 +3250,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1345';
+const VER='2026-12-27-1405';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5212,7 +5212,7 @@ function cmvLoop(){if(!CMV.on)return;requestAnimationFrame(cmvLoop);const v=$('c
   const sg3=(k,v,th)=>{const o=CMV.sg[k];const g=v>th?1:v<-th?-1:0;if(g&&g!==o.l){o.l=g;o.c.push(t)}while(o.c.length&&t-o.c[0]>1.6)o.c.shift();return o.c};
   CMV.my=CMV.my===undefined?by:CMV.my*.88+by*.12;
   const cK=vis(25)&&vis(26)&&p(25).y<.98&&p(26).y<.98?sg3('k',(p(25).y-p(26).y)/u,.12):sg3('k',0,1),cW=!(CMV.up[0]||CMV.up[1])&&vis(15)&&vis(16)?sg3('w',(p(15).y-p(16).y)/u,.18):sg3('w',0,1),cB=sg3('b',(by-CMV.my)/u,.035);
-  const allC=cK.concat(cW,cB),rate=Math.max(cK.length,cW.length,cB.length/2)/1.6,last=allC.length?t-Math.max(...allC):9;
+  const tabM=typeof TBL!=='undefined'&&TBL.role==='tab',allC=tabM?cK:cK.concat(cW,cB),rate=(tabM?cK.length:Math.max(cK.length,cW.length,cB.length/2))/1.6,last=allC.length?t-Math.max(...allC):9;
   const tgt=last>1?0:rate>=2.6?1:rate>=.9?.5:0;CMV.f+=(tgt-CMV.f)*.35;if(Math.abs(CMV.f)<.05)CMV.f=0;
   // dönme: sağa/sola DÖN ve koş → karakter o yöne gider (sağa dönünce burun resmin soluna kayar, sağ omuz uzaklaşır)
   const sw=Math.max(.03,Math.abs(p(11).x-p(12).x)),bt=(sh.x-p(0).x)/sw+((p(12).z||0)-(p(11).z||0))/sw*.5;CMV.bt=Math.abs(bt)>.35?Math.sign(bt):0;
@@ -5716,7 +5716,7 @@ function aySet(k,v){AYR[k]=clamp(v,0,100);const el=$('ay_'+k);if(el){el.value=AY
 const _vrv=new THREE.Vector3();
 {const _u=upd;upd=function(dt){_u(dt);const cu=VRG.cu;let h=null;if(VRG.on)VRG.hands.forEach(q=>{if(q.visible&&(!h||q.position.y>h.position.y))h=q});
   if(!h){cu.style.display='none';if(VRG.hov)VRG.hov.style.outline='';VRG.hov=null;return}cam.updateMatrixWorld();h.getWorldPosition(_vrv);_vrv.project(cam);const r=cv.getBoundingClientRect(),sx=r.left+(_vrv.x+1)/2*r.width,sy=r.top+(1-_vrv.y)/2*r.height;
-  cu.style.display='block';cu.style.left=sx+'px';cu.style.top=sy+'px';let el=document.elementFromPoint(sx,sy);el=el&&el.closest('button,[data-c],#ab,#cb,#jb,#tb,#eb,#mb,#pb');
+  cu.style.display='block';cu.style.left=sx+'px';cu.style.top=sy+'px';let el=null;for(const [ox,oy] of [[0,0],[-28,0],[28,0],[0,-28],[0,28],[-20,-20],[20,20],[20,-20],[-20,20]]){const q=document.elementFromPoint(sx+ox,sy+oy),c=q&&q.closest('button,[data-c],#ab,#cb,#jb,#tb,#eb,#mb,#pb');if(c){el=c;break}}
   if(el&&(el.id==='ayb'||el.closest('#aypn')))el=null;const now=performance.now(),fist=h.userData.c&&(h.userData.c[0]+h.userData.c[1])/2>.7;
   if(el!==VRG.lock)VRG.lock=null;if(el&&el===VRG.lock){cu.style.transform='scale(1)';VRG.fz=fist;return}
   if(el!==VRG.hov){if(VRG.hov)VRG.hov.style.outline='';VRG.hov=el;VRG.hovT=now;if(el)el.style.outline='4px solid #a855f7'}
@@ -5941,4 +5941,16 @@ function upd(dt){
 }
 function loop(n){const dt=Math.max(0,Math.min(.033,(n-last)/1000));last=n;upd(dt);gfxTick(dt);lensUpd(dt);R.render(S,cam);if(SHO.on)shoCap();requestAnimationFrame(loop)}
 ui();requestAnimationFrame(loop);
+
+// 📱 dokunmatik düzeltmesi: parmak kalkınca joystick/tuşlar her zaman bırakılsın, tuval dokunuşu yakalamasın (iPhone'da her yere basılabilsin, karakter kendi kendine yürümesin)
+{const js=$('js'),kn=$('kn'),jb=$('jb'),eb=$('eb');let jid=null;
+ const rel=()=>{J.x=0;J.y=0;if(kn)kn.style.transform='';jid=null};
+ js.addEventListener('pointerdown',e=>{jid=e.pointerId},true);['lostpointercapture','pointercancel','pointerleave'].forEach(ev=>js.addEventListener(ev,e=>{if(ev!=='pointerleave'||e.pointerType==='touch')rel()}));
+ const up=e=>{if(e.pointerId===jid)rel();try{cv.hasPointerCapture&&cv.hasPointerCapture(e.pointerId)&&cv.releasePointerCapture(e.pointerId)}catch(_){}};
+ addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
+ addEventListener('touchend',e=>{if(!e.touches||e.touches.length===0){rel();K.Space=0;K.KeyF=0}},{capture:true,passive:true});
+ addEventListener('touchcancel',()=>{rel();K.Space=0;K.KeyF=0},{capture:true,passive:true});
+ addEventListener('blur',()=>{rel();Object.keys(K).forEach(k=>K[k]=0)});document.addEventListener('visibilitychange',()=>{if(document.hidden){rel();Object.keys(K).forEach(k=>K[k]=0)}});
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;e.stopImmediatePropagation();wake();dr=[e.clientX,e.clientY]},true);
+ [jb,eb].forEach(b=>b&&b.addEventListener('lostpointercapture',()=>{if(b===jb)K.Space=0;else K.KeyF=0}))}
 </script></body></html>
