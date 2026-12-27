@@ -3235,7 +3235,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1300';
+const VER='2026-12-27-1315';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5669,7 +5669,7 @@ function vrhLoop(){if(!VRG.on||!VRG.hl)return;requestAnimationFrame(vrhLoop);con
 {const _u=upd;upd=function(dt){_u(dt);const now=performance.now();VRG.hands.forEach(h=>{const u=h.userData,vis=VRG.on&&now-u.t<1500&&u.tx!==undefined;h.visible=vis;if(!vis)return;const k=Math.min(1,dt*18);
    h.position.x+=(u.tx-h.position.x)*k;h.position.y+=(u.ty-h.position.y)*k;h.position.z+=(u.tz-h.position.z)*k;if(u.q)h.quaternion.slerp(u.q,k);else{h.rotation.z+=(u.rz-h.rotation.z)*k;h.rotation.x=-.25}
    u.fs.forEach((f,i)=>f.rotation.x+=(-(u.c?u.c[i]:0)*1.9-f.rotation.x)*k);u.th.rotation.x=-(u.ct||0)*1.2});
-  vrTabHands(now);
+  vrTabHands(now);vrBody(now);
   if(VRG.on&&GIL.on&&GIL.hands)GIL.hands.forEach((g,i)=>{if(VRG.hands[i].visible)g.visible=false;else g.visible=true})}}
 // 📳 telefon sensörü: zıplayınca (havada kısa süre hafiflik) zıpla, yerinde yürüyünce/koşunca ilerle
 function vrmMot(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;const m=Math.hypot(a.x,a.y,a.z),t=performance.now()/1000;VRG.mh=VRG.mh||[];
@@ -5721,7 +5721,7 @@ async function tblHost(){try{await tblLib()}catch(e){say('📡 Bağlantı aracı
   pr.on('call',cl=>{try{cl.close()}catch(e){}});
   pr.on('connection',c=>{TBL.conn=c;c.on('open',()=>{$('tblst').innerHTML='<span style="font-size:26px">✅ Telefona bağlı</span><br>Hareketlerin telefona gönderiliyor.';$('tblcd').style.opacity=.35;if(ac)tick(880,'triangle',.15,.07)});c.on('close',()=>{$('tblst').textContent='❌ Bağlantı koptu, telefon tekrar bağlanabilir.';$('tblcd').style.opacity=1;TBL.conn=null})});
   clearInterval(TBL.iv);TBL.iv=setInterval(()=>{const c=TBL.conn;if(!c||!c.open)return;const L=CMV.L;let back=0;if(L){const v=i=>L[i].visibility===undefined?1:L[i].visibility;back=(L[11].x<L[12].x-.02||(v(0)<.35&&v(11)>.5&&v(12)>.5))?1:0}
-    const pp=L?[0,11,12,13,14,15,16,19,20,23,24].map(i=>[+L[i].x.toFixed(3),+L[i].y.toFixed(3),+(L[i].z||0).toFixed(3),+(L[i].visibility===undefined?1:L[i].visibility).toFixed(2)]):null;
+    const pp=L?[0,11,12,13,14,15,16,19,20,23,24,25,26,27,28,31,32].map(i=>[+L[i].x.toFixed(3),+L[i].y.toFixed(3),+(L[i].z||0).toFixed(3),+(L[i].visibility===undefined?1:L[i].visibility).toFixed(2)]):null;
     try{c.send({f:+(CMV.f||0).toFixed(2),j:TBL.jn,b:back,u:CMV.up||[0,0],t:CMV.turn||0,p:pp})}catch(e){}},70)}
 async function tblJoin(){const code=(prompt('📲 Tabletteki 4 haneli kodu yaz:')||'').replace(/\D/g,'');if(code.length!==4)return;try{await tblLib()}catch(e){say('📡 Bağlantı aracı yüklenemedi. İnternet lazım.');return}tblStop(1);TBL.role='tel';
   const pr=new Peer();TBL.peer=pr;pr.on('open',()=>{const c=pr.connect('benneyim-tus-'+code,{reliable:false});TBL.conn=c;c.on('open',()=>{say('📡 Tablete bağlandın! Tablet bütün vücudunu görüyor: yürüme, zıplama, kolların ve ellerin telefona geliyor. Başını çevirince telefon etrafa bakar.');$('tlnb').textContent='📲 Tablet bağlı (kopar)';$('tblhud').style.display='block'});
@@ -5739,12 +5739,32 @@ const _q1=new THREE.Quaternion(),_vY=new THREE.Vector3(0,1,0),_vd=new THREE.Vect
 function vrTabHands(now){cam.updateMatrixWorld();VRB.position.setFromMatrixPosition(cam.matrixWorld);VRB.rotation.set(0,yaw,0);
   const rx=TBL.role==='tel'&&TBL.rx&&now-TBL.rt<1500?TBL.rx:null;const hb=$('tblhud');
   if(hb&&TBL.role==='tel'){hb.textContent=rx?'📡 Tablet: '+(rx.f>=1?'🏃 koşuyor':rx.f>0?'🚶 yürüyor':'🧍 duruyor')+(rx.u&&(rx.u[0]||rx.u[1])?' · 🙌 kollar havada':'')+(now-(TBL.jt||0)<700?' · ⬆️ zıpladı':'')+(rx.b?' · 🔄 arkası dönük':''):'📡 Tablet: seni göremiyor…'}
-  if(!rx||!rx.p||!VRG.on)return;const P2=rx.p,g=i=>P2[[0,11,12,13,14,15,16,19,20,23,24].indexOf(i)],sL=g(11),sR=g(12),u=Math.max(.04,Math.hypot(sL[0]-sR[0],sL[1]-sR[1])),SW=.38;
+  if(!rx||!rx.p||!VRG.on)return;const P2=rx.p,g=i=>P2[[0,11,12,13,14,15,16,19,20,23,24,25,26,27,28,31,32].indexOf(i)],sL=g(11),sR=g(12),u=Math.max(.04,Math.hypot(sL[0]-sR[0],sL[1]-sR[1])),SW=.38;
   const loc=(a,sh,ox)=>new THREE.Vector3(ox-(a[0]-sh[0])/u*SW,-.3-(a[1]-sh[1])/u*SW,-(sh[2]-a[2])/u*SW*.9);
   [[0,11,13,15,19,-.19],[1,12,14,16,20,.19]].forEach(([hi,si,ei,wi,fi,ox])=>{const h=VRG.hands[hi],U=h.userData,w=g(wi),e=g(ei),sh=g(si);if(!w||w[3]<.4)return;
     const wp=loc(w,sh,ox),ep=loc(e,sh,ox);U.tx=wp.x;U.ty=wp.y;U.tz=wp.z;_vd.copy(wp).sub(ep).normalize();U.q=(U.q||new THREE.Quaternion()).setFromUnitVectors(_vY,_vd);
     const fi2=g(fi),fl=Math.hypot(fi2[0]-w[0],fi2[1]-w[1])/u,cl=clamp((.42-fl)/.25,0,1);U.c=[cl,cl,cl];U.ct=cl*.8;U.t=now})}
 {const hb=document.createElement('div');hb.id='tblhud';hb.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translateX(-50%);z-index:42;display:none;background:rgba(15,10,40,.78);color:#fff;font:700 12px system-ui;padding:5px 12px;border-radius:12px;pointer-events:none;white-space:nowrap';document.body.appendChild(hb)}
+
+
+// 🦵 VR'da aşağı bakınca: gövde, kollar, bacaklar ve ayakkabılar (tabletin kamerasından; tablet yoksa duruş)
+const VBD={};{const sh=new THREE.MeshLambertMaterial({color:(typeof AVC!=='undefined'&&AVC.topC)||0x2563eb}),pa=new THREE.MeshLambertMaterial({color:(typeof AVC!=='undefined'&&AVC.pantsC)||0x1e293b}),so=new THREE.MeshLambertMaterial({color:0xf8fafc}),sk=new THREE.MeshLambertMaterial({color:(typeof AVC!=='undefined'&&AVC.skin)||0xf1c27d});
+ const bone=(w,d,m)=>{const g=new THREE.Group(),k=new THREE.Mesh(new THREE.BoxGeometry(w,1,d),m);k.position.y=-.5;g.add(k);g.visible=false;VRB.add(g);return g};
+ VBD.torso=bone(.34,.16,sh);VBD.ua=[bone(.12,.12,sh),bone(.12,.12,sh)];VBD.th=[bone(.16,.16,pa),bone(.16,.16,pa)];VBD.sn=[bone(.13,.13,pa),bone(.13,.13,pa)];
+ VBD.shoe=[0,1].map(()=>{const g=new THREE.Group(),k=new THREE.Mesh(new THREE.BoxGeometry(.14,.1,.3),so);k.position.set(0,-.05,-.08);g.add(k);g.visible=false;VRB.add(g);return g})}
+const _vA=new THREE.Vector3(),_vB=new THREE.Vector3(),_vN=new THREE.Vector3(0,-1,0);
+function vbSet(g,a,b){_vA.copy(b).sub(a);const l=_vA.length();if(l<.01){g.visible=false;return}g.visible=true;g.position.copy(a);g.quaternion.setFromUnitVectors(_vN,_vA.multiplyScalar(1/l));g.scale.set(1,l,1)}
+function vrBody(now){const on=VRG.on&&!GIL.on;Object.values(VBD).flat().forEach(g=>{if(!on)g.visible=false});if(!on)return;
+  const eye=Math.max(1.2,cam.position.y-(P.y||0)),rx=TBL.role==='tel'&&TBL.rx&&now-TBL.rt<1500?TBL.rx:null;let J={};
+  const IX=[0,11,12,13,14,15,16,19,20,23,24,25,26,27,28,31,32];
+  if(rx&&rx.p&&rx.p.length>=17){const g=i=>rx.p[IX.indexOf(i)],sL=g(11),sR=g(12),u=Math.max(.04,Math.hypot(sL[0]-sR[0],sL[1]-sR[1])),SW=.38,mx=(sL[0]+sR[0])/2,my=(sL[1]+sR[1])/2,mz=(sL[2]+sR[2])/2;
+    const V=i=>{const a=g(i);return new THREE.Vector3(-(a[0]-mx)/u*SW,-.3-(a[1]-my)/u*SW,-(mz-a[2])/u*SW*.6)};[11,12,13,14,15,16,23,24,25,26,27,28,31,32].forEach(i=>J[i]=V(i));
+    const fl=-eye+.06;[27,28,31,32].forEach(i=>{if(J[i].y<fl)J[i].y=fl});J.ok=[25,26,27,28].map(i=>g(i)[3]>.35)}
+  else{const L=(x,y,z)=>new THREE.Vector3(x,y,z),hy=-eye+.95,ky=-eye+.5,ay=-eye+.08;J={11:L(-.19,-.3,0),12:L(.19,-.3,0),13:L(-.22,-.58,.02),14:L(.22,-.58,.02),15:L(-.22,-.85,-.05),16:L(.22,-.85,-.05),23:L(-.1,hy,0),24:L(.1,hy,0),25:L(-.11,ky,-.04),26:L(.11,ky,-.04),27:L(-.11,ay,0),28:L(.11,ay,0),31:L(-.11,ay,-.18),32:L(.11,ay,-.18),ok:[1,1,1,1]}}
+  const ZO={11:.17,12:.17,13:.12,14:.12,23:.1,24:.1,25:-.02,26:-.02,27:-.08,28:-.08,31:-.16,32:-.16};Object.keys(ZO).forEach(k=>{if(J[k])J[k].z+=ZO[k]});
+  const mS=J[11].clone().add(J[12]).multiplyScalar(.5),mH=J[23].clone().add(J[24]).multiplyScalar(.5);mS.y-=.12;vbSet(VBD.torso,mS,mH);
+  [[11,13],[12,14]].forEach(([a,b],i)=>vbSet(VBD.ua[i],J[a],J[b]));[[23,25],[24,26]].forEach(([a,b],i)=>vbSet(VBD.th[i],J[a],J[b]));[[25,27],[26,28]].forEach(([a,b],i)=>vbSet(VBD.sn[i],J[a],J[b]));
+  [[27,31],[28,32]].forEach(([a,b],i)=>{const sh=VBD.shoe[i];sh.visible=true;sh.position.copy(J[a]);const d=J[b].clone().sub(J[a]);sh.rotation.set(0,Math.atan2(-d.x,-d.z)||0,0)})}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
