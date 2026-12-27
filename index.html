@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1850';
+const VER='2026-12-27-1905';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5828,6 +5828,57 @@ function gbkSign(){const s=GBK.sg,n=signSpr('🏀 GILLA BASKETİ · '+GBK.sc,3,.
   if(Math.hypot(p.x-rx,p.z-rz)>40||p.y<-20)gbkReset()}}
 {const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(GIL.on&&GBK.held&&/ (at|firlat|sut|basket) /.test(t)){gbkThrow();return true}return _vh(raw,fin)}}
 addEventListener('keydown',e=>{if(e.code==='KeyB'&&GIL.on)gbkThrow()});
+
+// ---------- 🦁 HAYVANAT BAHÇESİ: aslan, fil, zürafa, maymun, zebra, penguen ----------
+const ZOO={x:-42,z:97,pens:[],an:[]};
+{const X=ZOO.x,Z=ZOO.z,Lm=c=>new THREE.MeshLambertMaterial({color:c});
+ bx(TWN,58,.06,22,Lm(0x65a30d),X,.03,Z+1);
+ // giriş kapısı
+ [-1,1].forEach(s=>bx(TWN,.8,4.2,.8,Lm(0x92400e),X+s*3.2,2.1,Z-10));bx(TWN,7.4,1.1,.9,Lm(0x92400e),X,4.6,Z-10);const gs=signSpr('🦁 TUŞKENT HAYVANAT BAHÇESİ 🐘',7,1.4,'#15803d');gs.position.set(X,4.6,Z-10.6);TWN.add(gs);
+ const stripe=(c1,c2,n,dir)=>cvTex(64,64,(x,w,h)=>{x.fillStyle=c1;x.fillRect(0,0,w,h);x.fillStyle=c2;for(let i=0;i<n;i++){if(dir)x.fillRect(i*w/n,0,w/n/2,h);else{x.beginPath();x.arc(Math.random()*w,Math.random()*h,4+Math.random()*5,0,7);x.fill()}}});
+ const q=(pa,w,h,d,m,x,y,z)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m.isMaterial?m:Lm(m));k.position.set(x,y,z);pa.add(k);return k};
+ const leg=(pa,x,y,z,len,w,m)=>{const g=new THREE.Group();g.position.set(x,y,z);q(g,w,len,w,m,0,-len/2,0);pa.add(g);return g};
+ const mk={
+  aslan(){const g=new THREE.Group(),c=0xd4a24c;q(g,1.6,.8,.7,c,0,1,0);const hd=new THREE.Group();hd.position.set(0,1.35,-.95);g.add(hd);q(hd,.95,.95,.55,0x7c2d12,0,0,.1);q(hd,.6,.55,.5,c,0,-.02,-.2);q(hd,.3,.15,.2,0x3f1d0b,0,-.08,-.48);
+    [-.15,.15].forEach(x=>q(hd,.08,.08,.05,0x111111,x,.1,-.46));const tl=q(g,.08,.08,.8,c,0,1.15,.75);tl.rotation.x=.6;const legs=[[-.55,-.25],[.55,-.25],[-.55,.25],[.55,.25]].map(([x,z])=>leg(g,x,.65,z*1.2,.65,.22,c));return{g,legs,hd,tail:tl,sp:1.2,n:'🦁 Aslan Kral',snd:'roar',fact:'Aslanlar günde 20 saat uyuyabilir! Kükremesi 8 km uzaktan duyulur.'}},
+  fil(){const g=new THREE.Group(),c=0x9ca3af;q(g,2,1.5,1.3,c,0,1.9,0);const hd=new THREE.Group();hd.position.set(0,2.2,-1.1);g.add(hd);q(hd,1,1,.8,c,0,0,0);[-1,1].forEach(s=>{const e=q(hd,.12,1,.9,0x8b929c,s*.58,0,.15);e.rotation.y=s*.3});
+    [-.2,.2].forEach(x=>q(hd,.08,.08,.05,0x111111,x,.2,-.42));const tr=new THREE.Group();tr.position.set(0,-.2,-.42);hd.add(tr);let p=tr;const trs=[];for(let i=0;i<4;i++){const s2=new THREE.Group();s2.position.y=i?-.28:0;p.add(s2);q(s2,.22-i*.03,.3,.22-i*.03,c,0,-.15,0);trs.push(s2);p=s2}
+    [-.15,.15].forEach(x=>{const t=q(hd,.07,.07,.4,0xfffbeb,x*2,-.35,-.45);t.rotation.x=-.6});const legs=[[-.65,-.4],[.65,-.4],[-.65,.4],[.65,.4]].map(([x,z])=>leg(g,x,1.25,z,1.25,.38,c));return{g,legs,hd,trunk:trs,sp:.7,n:'🐘 Fil Fındık',snd:'trumpet',fact:'Filler hortumuyla bir seferde 8 litre su çekebilir! Karada yaşayan en büyük hayvan.'}},
+  zurafa(){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({map:stripe('#f2c14e','#8b5a2b',14,0)});q(g,1.3,.8,.6,m,0,1.9,0);const nk=new THREE.Group();nk.position.set(0,2.2,-.5);g.add(nk);q(nk,.28,2,.28,m,0,1,0);nk.rotation.x=-.25;
+    const hd=new THREE.Group();hd.position.set(0,2.05,-.12);nk.add(hd);q(hd,.3,.3,.6,m,0,0,-.15);[-.08,.08].forEach(x=>q(hd,.05,.2,.05,0x8b5a2b,x,.22,0));const legs=[[-.45,-.2],[.45,-.2],[-.45,.2],[.45,.2]].map(([x,z])=>leg(g,x,1.5,z,1.5,.16,m));return{g,legs,hd,neck:nk,sp:.9,n:'🦒 Zürafa Zeyno',snd:'hum',fact:'Zürafanın dili 50 cm uzunluğunda ve mor renklidir! Boyu 5-6 metreyi bulur.'}},
+  zebra(){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({map:stripe('#f8fafc','#111827',8,1)});q(g,1.4,.7,.6,m,0,1.1,0);const hd=new THREE.Group();hd.position.set(0,1.55,-.85);g.add(hd);q(hd,.3,.5,.6,m,0,0,-.1);q(hd,.08,.35,.3,0x111827,0,.3,.1);
+    const legs=[[-.5,-.22],[.5,-.22],[-.5,.22],[.5,.22]].map(([x,z])=>leg(g,x,.8,z,.8,.15,m));return{g,legs,hd,sp:1.4,n:'🦓 Zebra Zıpzıp',snd:'neigh',fact:'Her zebranın çizgileri farklıdır, tıpkı parmak izi gibi!'}},
+  maymun(){const g=new THREE.Group(),c=0x7c4a21;q(g,.5,.6,.35,c,0,.85,0);const hd=new THREE.Group();hd.position.set(0,1.35,-.02);g.add(hd);q(hd,.42,.4,.36,c,0,0,0);q(hd,.3,.24,.06,0xe0b48a,0,-.04,-.2);[-.08,.08].forEach(x=>q(hd,.06,.06,.04,0x111111,x,.04,-.23));[-1,1].forEach(s=>q(hd,.1,.14,.08,0xe0b48a,s*.25,.02,0));
+    const arms=[-1,1].map(s=>leg(g,s*.32,1.05,0,.6,.12,c));const legs=[-1,1].map(s=>leg(g,s*.14,.55,0,.45,.13,c));const tl=q(g,.06,.06,.6,c,0,.7,.35);tl.rotation.x=-.8;return{g,legs,arms,hd,sp:2,jump:1,n:'🐒 Maymun Muzo',snd:'ooh',fact:'Maymunlar birbirlerinin tüylerini temizleyerek arkadaşlık kurar! 🍌'}},
+  penguen(){const g=new THREE.Group();q(g,.45,.7,.4,0x111827,0,.5,0);q(g,.32,.55,.05,0xf8fafc,0,.48,-.2);const hd=new THREE.Group();hd.position.set(0,1,0);g.add(hd);q(hd,.34,.3,.32,0x111827,0,0,0);q(hd,.12,.07,.16,0xf97316,0,-.03,-.22);
+    [-.08,.08].forEach(x=>q(hd,.05,.05,.03,0xffffff,x,.06,-.17));const legs=[-1,1].map(s=>leg(g,s*.12,.15,-.05,.15,.12,0xf97316));const arms=[-1,1].map(s=>{const a=leg(g,s*.26,.75,0,.45,.07,0x111827);return a});return{g,legs,arms,hd,sp:.8,wad:1,n:'🐧 Penguen Pıtı',snd:'squeak',fact:'Penguenler uçamaz ama suda saatte 35 km hızla yüzer! 🐟'}}};
+ const pens=[['aslan',1,-62],['fil',1,-50],['zurafa',2,-38],['zebra',2,-28],['maymun',3,-18],['penguen',3,-8]];
+ pens.forEach(([k,n,px],i)=>{const cx=X+(px-X)*.88-2,cz=Z+2,W=4.6,D=7,fm=Lm(k==='penguen'?0xbae6fd:0x8b5a2b);
+   [[0,-D,W*2,.18],[0,D,W*2,.18],[-W,0,.18,D*2],[W,0,.18,D*2]].forEach(([x,z,w,d],j)=>{if(j===0){[-1,1].forEach(s=>{bx(TWN,W-1.2,1.1,.18,fm,cx+s*(W+1.2)/2,.55,cz+z)})}else bx(TWN,w,1.1,d,fm,cx+x,.55,cz+z)});
+   TBOX.push({x:cx,z:cz-D,w:W,d:.3},{x:cx,z:cz+D,w:W,d:.3},{x:cx-W,z:cz,w:.3,d:D},{x:cx+W,z:cz,w:.3,d:D});
+   if(k==='penguen'){const pl=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshLambertMaterial({color:0x38bdf8,transparent:true,opacity:.85}));pl.rotation.x=-Math.PI/2;pl.position.set(cx,.07,cz+2.5);TWN.add(pl);bx(TWN,2.5,.5,2,Lm(0xf1f5f9),cx-2,.25,cz-3)}
+   if(k==='maymun'){bx(TWN,.25,3.4,.25,Lm(0x6b4423),cx-2.5,1.7,cz);bx(TWN,.25,3.4,.25,Lm(0x6b4423),cx+2.5,1.7,cz);bx(TWN,5.2,.15,.15,Lm(0x6b4423),cx,3.3,cz)}
+   if(k==='fil'){const w=new THREE.Mesh(new THREE.CircleGeometry(1.6,20),Lm(0x0ea5e9));w.rotation.x=-Math.PI/2;w.position.set(cx+2,.07,cz+4);TWN.add(w)}
+   for(let j=0;j<n;j++){const a=mk[k]();a.k=k;a.cx=cx;a.cz=cz;a.x=cx+(Math.random()-.5)*W;a.z=cz+(Math.random()-.5)*D;a.tx=a.x;a.tz=a.z;a.wt=Math.random()*3;a.ph=Math.random()*9;a.g.position.set(a.x,0,a.z);TWN.add(a.g);
+     const ns=nameSpr(a.n);ns.position.y=k==='zurafa'?5:k==='fil'?3.7:k==='penguen'||k==='maymun'?1.9:2.4;a.g.add(ns);ZOO.an.push(a)}
+   const sg=signSpr(mk[k]().n,1.8,.42,'#15803d');sg.position.set(cx+W-1,1.35,cz-D-.25);TWN.add(sg);
+   TINT.push({x:cx,z:cz-D-1.2,r:2.6,lab:()=>'🍎 F · '+ZOO.an.find(a=>a.k===k).n+' · besle / bilgi al',act:()=>zooFeed(k)});ZOO.pens.push({k,cx,cz})});
+ ZOO.keep=mkT({n:'👩‍🌾 Bakıcı Ayşe',col:0x15803d,leg:0x78350f,hat:0xfacc15,x:X+2,z:Z-8,face:Math.PI,voice:320,lines:()=>['Hayvanat bahçemize hoş geldin! 🦁🐘🦒','Hayvanları besleyebilirsin ama parmaklıklara tırmanma! 🍎','En sevdiğin hayvan hangisi? Benimki penguenler! 🐧']})}
+function zooSnd(s){if(!ac)return;const t=ac.currentTime;if(s==='roar'){nz(t,300,1.5,1.1,.14,'lowpass');tick(70,'sawtooth',.9,.06)}else if(s==='trumpet'){[0,.1,.2].forEach((d,i)=>setTimeout(()=>tick(440+i*60,'sawtooth',.35,.05),d*1000))}else if(s==='ooh'){[0,1,2,3].forEach(i=>setTimeout(()=>tick(500+i*120,'triangle',.12,.06),i*120))}else if(s==='squeak'){tick(1200,'square',.08,.04);setTimeout(()=>tick(1500,'square',.08,.04),110)}else if(s==='neigh'){[0,1,2].forEach(i=>setTimeout(()=>tick(700-i*80,'sawtooth',.12,.04),i*90))}else tick(200,'sine',.4,.06)}
+function zooFeed(k){const as=ZOO.an.filter(a=>a.k===k),a=as[0],food={aslan:'🍖 et',fil:'🥜 fıstık',zurafa:'🌿 yaprak',zebra:'🌾 ot',maymun:'🍌 muz',penguen:'🐟 balık'}[k];as.forEach(x=>{x.happy=3;x.tx=x.cx;x.tz=x.cz-5;x.wt=0});zooSnd(a.snd);
+  say(a.n+' '+food+' yedi, çok mutlu! 😍 · 📚 '+a.fact);speak('Bakıcı Ayşe',a.fact)}
+function zooUpd(dt,px,pz){const t=performance.now()/1000,d0=Math.hypot(px-ZOO.x,pz-ZOO.z);if(d0>70)return;
+  ZOO.an.forEach(a=>{const g=a.g;a.wt-=dt;a.happy=Math.max(0,(a.happy||0)-dt);
+    if(a.wt<=0&&Math.hypot(a.tx-a.x,a.tz-a.z)<.2){a.tx=a.cx+(Math.random()-.5)*7;a.tz=a.cz+(Math.random()-.5)*11;a.wt=2+Math.random()*4}
+    const dx=a.tx-a.x,dz=a.tz-a.z,dd=Math.hypot(dx,dz),mv=a.wt<=0&&dd>.2;
+    if(mv){const s=Math.min(dd,a.sp*dt);a.x+=dx/dd*s;a.z+=dz/dd*s;const ry=Math.atan2(-dx,-dz);g.rotation.y+=((ry-g.rotation.y+Math.PI*3)%(Math.PI*2)-Math.PI)*Math.min(1,dt*5)}
+    const w=mv?Math.sin(t*a.sp*6+a.ph):0;a.legs.forEach((l,i)=>l.rotation.x=w*.5*(i%2?1:-1)*(i>1&&a.legs.length>2?-1:1));
+    let y=0;if(a.jump&&(mv||a.happy>0))y=Math.abs(Math.sin(t*5+a.ph))*.5;if(a.wad&&mv)g.rotation.z=Math.sin(t*8+a.ph)*.15;if(a.happy>0&&!a.jump)y=Math.abs(Math.sin(t*9))*.15;g.position.set(a.x,y,a.z);
+    if(a.arms)a.arms.forEach((r,i)=>r.rotation.x=a.k==='maymun'?(a.happy>0?Math.PI-.2:Math.sin(t*4+i)*.6):(mv?Math.sin(t*8+i*Math.PI)*.4:0)+(a.k==='penguen'?0:0));if(a.k==='penguen'&&a.arms)a.arms.forEach((r,i)=>r.rotation.z=(i?-1:1)*(.2+(mv?Math.abs(Math.sin(t*8))*.4:0)));
+    if(a.trunk)a.trunk.forEach((s,i)=>s.rotation.x=Math.sin(t*1.6+i*.6+a.ph)*(a.happy>0?.6:.25));if(a.neck)a.neck.rotation.x=-.25+Math.sin(t*.8+a.ph)*.12;if(a.tail)a.tail.rotation.y=Math.sin(t*3+a.ph)*.5;
+    if(a.hd&&!a.trunk&&!a.neck)a.hd.rotation.y=Math.sin(t*.9+a.ph)*.3;
+    if(!a.sx)a.sx=6+Math.random()*12;a.sx-=dt;if(a.sx<=0){a.sx=10+Math.random()*14;if(Math.hypot(px-a.x,pz-a.z)<14)zooSnd(a.snd)}})}
+{const _tu=townUpd;townUpd=function(dt){_tu(dt);if(TOWN.on&&!HOME.on&&!BLD.on&&!LIB.on&&!DGN.on&&!SCH.on)zooUpd(dt,P.x,P.z-TZ)}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;

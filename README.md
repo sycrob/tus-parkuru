@@ -177,3 +177,6 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - VR'da aşağı bakınca kendi gövdeni, kollarını, bacaklarını ve ayakkabılarını görürsün; tablet bağlıysa bacakların ve kolların senin hareketlerine göre oynar.
 - Telefonda ayarlar: üstte ayrı ⚙️ düğmesi; kocaman kaydırıcılar, her birinin yanında − / + düğmeleri, büyük onay kutuları.
 - 🏀 GILLA'da (orman ve Backrooms) basket potası var: topun üstüne yürü → topu alırsın; "at" de ya da 🏀 At'a bas (klavyede B) → potaya at. VR'da top sağ elinde durur.
+
+### 🦁 Hayvanat bahçesi
+- Kasabanın kuzeyinde: 🦁 Aslan, 🐘 Fil, 🦒 Zürafalar, 🦓 Zebralar, 🐒 Maymunlar, 🐧 Penguenler (havuzlu). Her bölmenin önünde F → hayvanı besle (et, fıstık, yaprak, ot, muz, balık) ve ilginç bir bilgi öğren. Hayvanlar dolaşır, ses çıkarır; Bakıcı Ayşe kapıda.
