@@ -176,3 +176,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - Ayarlar açıkken: "sesi kıs/aç", "şarkıları kapat", "konuşmaları 50", "bütün sesleri kapat", "müziği kapat", "tamam". Ayarlar açıkken senin şarkın (ayarlar müziği) çalar.
 - VR'da aşağı bakınca kendi gövdeni, kollarını, bacaklarını ve ayakkabılarını görürsün; tablet bağlıysa bacakların ve kolların senin hareketlerine göre oynar.
 - Telefonda ayarlar: üstte ayrı ⚙️ düğmesi; kocaman kaydırıcılar, her birinin yanında − / + düğmeleri, büyük onay kutuları.
+- 🏀 GILLA'da (orman ve Backrooms) basket potası var: topun üstüne yürü → topu alırsın; "at" de ya da 🏀 At'a bas (klavyede B) → potaya at. VR'da top sağ elinde durur.

@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1835';
+const VER='2026-12-27-1850';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5796,6 +5796,38 @@ if(MOB){const bar=document.querySelector('body>.bar');if(bar){
   bar.addEventListener('touchstart',e=>{if(e.target.closest('button'))e.stopPropagation()},{capture:true,passive:true});
   bar.addEventListener('pointerup',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();const n=performance.now();if(n-(b._pu||0)<400)return;b._pu=n;b.click()},true);
   bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.isTrusted&&(b._pu||0)>=(b._pd||0)&&performance.now()-(b._pu||0)<2500){e.preventDefault();e.stopImmediatePropagation()}},true)}}
+
+// ---------- 🏀 GILLA BASKETİ: topu al, potaya at (VR'da da) ----------
+const GBK={g:null,b:null,held:false,v:new THREE.Vector3(),sc:0,hx:0,hz:-3};
+function gbkBuild(){if(GBK.g)return;const g=new THREE.Group(),W=new THREE.MeshLambertMaterial({color:0xf8fafc}),O=new THREE.MeshLambertMaterial({color:0xea580c}),D=new THREE.MeshLambertMaterial({color:0x374151});
+  const pole=new THREE.Mesh(new THREE.BoxGeometry(.18,3.6,.18),D);pole.position.set(0,1.8,-.75);g.add(pole);const bd=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.1,.08),W);bd.position.set(0,3.4,-.6);g.add(bd);
+  const sq=new THREE.Mesh(new THREE.BoxGeometry(.6,.45,.02),new THREE.MeshBasicMaterial({color:0xdc2626,wireframe:true}));sq.position.set(0,3.3,-.55);g.add(sq);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.26,.025,8,24),O);ring.rotation.x=Math.PI/2;ring.position.set(0,3.05,-.25);g.add(ring);
+  const net=new THREE.Mesh(new THREE.CylinderGeometry(.26,.16,.4,12,1,true),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true}));net.position.set(0,2.85,-.25);g.add(net);GBK.net=net;
+  const sg=signSpr('🏀 GILLA BASKETİ · 0',3,.7,'#ea580c');sg.position.set(0,4.4,-.6);g.add(sg);GBK.sg=sg;g.visible=false;S.add(g);GBK.g=g;
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.17,16,12),new THREE.MeshLambertMaterial({color:0xea580c}));b.visible=false;S.add(b);GBK.b=b;
+  {const d=document.createElement('button');d.id='gbkb';d.textContent='🏀 At';d.style.cssText='pointer-events:auto;position:absolute;right:14px;top:170px;width:auto;margin:0;padding:12px 16px;border-radius:14px;border:0;background:#ea580c;color:#fff;font-weight:900;font-size:16px;display:none';$('gilui').appendChild(d);
+   d.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();gbkThrow()});d.onclick=e=>e.stopPropagation()}}
+function gbkReset(){const b=GBK.b;GBK.held=false;GBK.v.set(0,0,0);b.position.set(GIL.ox+GBK.hx+1.2,.17,GLZ+GBK.hz+3.2)}
+function gbkThrow(){if(!GBK.held)return;GBK.held=false;const fx=-Math.sin(yaw)*Math.cos(pitch),fz=-Math.cos(yaw)*Math.cos(pitch),fy=Math.sin(pitch);
+  // potaya yakınsa biraz yardım et
+  const hp=new THREE.Vector3(GIL.ox+GBK.hx,3.05,GLZ+GBK.hz-.25),b=GBK.b.position,to=hp.clone().sub(b),dist=Math.hypot(to.x,to.z);
+  GBK.v.set(fx*7,5.2+fy*6,fz*7);const ang=Math.atan2(to.x,to.z),my=Math.atan2(fx,fz);if(dist<9&&Math.abs(((ang-my+Math.PI*3)%(Math.PI*2))-Math.PI)<.45){const T=.9;GBK.v.set(to.x/T,(to.y+4.9*T*T)/T,to.z/T)}
+  if(ac)tick(330,'triangle',.08,.06);$('gbkb').style.display='none'}
+function gbkFree(){const ok=(x,z)=>!(GIL.col||[]).some(c=>c.k==='c'?Math.hypot(x-c.x,z-c.z)<c.r+2.2:Math.abs(x-c.x)<c.w+2.2&&Math.abs(z-c.z)<c.d+2.2);
+  for(let r=0;r<30;r+=1.5)for(let a=0;a<6.28;a+=.5){const x=Math.sin(a)*r,z=-3-Math.cos(a)*r;if(ok(x,z)&&ok(x+1.2,z+3.2)&&ok(x,z+4))return[x,z]}return[0,-3]}
+{const _gs=gilStart;gilStart=function(mp){_gs(mp);if(!GIL.on)return;gbkBuild();const fp=gbkFree();GBK.hx=fp[0];GBK.hz=fp[1];GBK.g.visible=true;GBK.b.visible=true;GBK.g.position.set(GIL.ox+GBK.hx,0,GLZ+GBK.hz);gbkReset();GBK.sc=0;gbkSign()}}
+{const _ge=gilEnd;gilEnd=function(){_ge();if(GBK.g){GBK.g.visible=false;GBK.b.visible=false;GBK.held=false}const d=$('gbkb');if(d)d.style.display='none'}}
+function gbkSign(){const s=GBK.sg,n=signSpr('🏀 GILLA BASKETİ · '+GBK.sc,3,.7,'#ea580c');n.position.copy(s.position);GBK.g.remove(s);GBK.g.add(n);GBK.sg=n}
+{const _u=upd;upd=function(dt){_u(dt);if(!GIL.on||!GBK.b)return;const b=GBK.b,p=b.position;
+  if(GBK.held){const h=VRG.on&&VRG.hands&&VRG.hands[1].visible?VRG.hands[1]:null;if(h){h.getWorldPosition(p);p.y+=.12}else{const fx=-Math.sin(yaw),fz=-Math.cos(yaw);p.set(P.x+fx*.9-fz*.38,P.y+1.05+Math.sin(pitch)*.5,P.z+fz*.9+fx*.38)}return}
+  const py=p.y;GBK.v.y-=9.8*dt;p.addScaledVector(GBK.v,dt);const lx=p.x-GIL.ox,lz=p.z-GLZ,gy=(gilGround(lx,lz,p.y).gy||0)+.17;
+  if(p.y<gy){p.y=gy;if(GBK.v.y<-1.5){GBK.v.y*=-.55;if(ac)tick(90,'sine',.05,.06)}else GBK.v.y=0;GBK.v.x*=.8;GBK.v.z*=.8}
+  const rx=GIL.ox+GBK.hx,rz=GLZ+GBK.hz-.25;if(py>3.05&&p.y<=3.05&&Math.hypot(p.x-rx,p.z-rz)<.24){GBK.sc++;gbkSign();GIL.msg('🏀 BASKET! '+GBK.sc,1.6);if(ac){nz(ac.currentTime,2500,.6,.3,.08,'highpass');[0,4,7].forEach((k,j)=>setTimeout(()=>tick(523*Math.pow(2,k/12),'triangle',.2,.07),j*110))}GBK.v.x*=.2;GBK.v.z*=.2;GBK.net.scale.y=1.4;setTimeout(()=>GBK.net.scale.y=1,300)}
+  if(Math.hypot(p.x-P.x,p.z-P.z)<1.1&&Math.abs(p.y-(P.y+.8))<1.4&&GBK.v.length()<6){GBK.held=true;$('gbkb').style.display='block';GIL.msg('🏀 Topu aldın! "At" de ya da 🏀 At\'a bas',1.6)}
+  if(Math.hypot(p.x-rx,p.z-rz)>40||p.y<-20)gbkReset()}}
+{const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(GIL.on&&GBK.held&&/ (at|firlat|sut|basket) /.test(t)){gbkThrow();return true}return _vh(raw,fin)}}
+addEventListener('keydown',e=>{if(e.code==='KeyB'&&GIL.on)gbkThrow()});
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
