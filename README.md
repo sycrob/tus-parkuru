@@ -175,3 +175,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - VR'dayken elini ekrandaki bir düğmenin üstüne götür: mor halka büyür, 1 saniye tutunca (ya da yumruk yapınca) basılır. Ayarlar elle açılmaz: "ayarlar" de.
 - Ayarlar açıkken: "sesi kıs/aç", "şarkıları kapat", "konuşmaları 50", "bütün sesleri kapat", "müziği kapat", "tamam". Ayarlar açıkken senin şarkın (ayarlar müziği) çalar.
 - VR'da aşağı bakınca kendi gövdeni, kollarını, bacaklarını ve ayakkabılarını görürsün; tablet bağlıysa bacakların ve kolların senin hareketlerine göre oynar.
+- Telefonda ayarlar: üstte ayrı ⚙️ düğmesi; kocaman kaydırıcılar, her birinin yanında − / + düğmeleri, büyük onay kutuları.

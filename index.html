@@ -66,6 +66,17 @@ button{font:inherit;border:2px solid transparent;background:var(--card);color:va
 .mob #cmw{top:calc(env(safe-area-inset-top) + 40px)!important;width:110px!important}.mob #cmv{width:100px!important}
 .mob #bxui button{font-size:15px!important;padding:11px 13px!important}
 .vrm #js,.vrm #jb{display:none!important}
+
+/* ⚙️ ayarlar: parmakla kolay basılsın */
+#aypn>div{max-height:88vh;overflow:auto}
+#aypn input[type=range]{-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;background:#ddd6fe;margin:6px 0}
+#aypn input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#7c3aed;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#aypn input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#7c3aed;border:3px solid #fff}
+#aypn label:has(input[type=checkbox]){padding:12px 10px;border-radius:14px;background:#f3f0ff;cursor:pointer}
+#aypn input[type=checkbox]{width:28px!important;height:28px!important;accent-color:#7c3aed}
+.aypm{display:flex;align-items:center;gap:8px}.aypm button{flex:0 0 46px;height:46px;font:900 24px system-ui;border-radius:14px;background:#ede9fe;color:#4c1d95;padding:0;margin:0}.aypm input{flex:1}
+#mayb{display:none}.mob #mayb{display:inline-block;font-size:16px;padding:5px 10px;margin:0;border-radius:10px}
+@media (max-width:520px){.mob #hud{top:calc(env(safe-area-inset-top) + 52px)}}
 </style><style>#fb,#avb{display:none!important}.sho #ab,.sho #cb,.sho #vcui{display:none!important}.shr #cmw,.shr #shhelp,.shr #msg{display:none!important}.bxm #ab,.bxm #cb,.bxm #jb{display:none!important}</style>
 </head><body>
 <div class="bar"><span>🏆 Kupa: <b id="tr">0</b></span><span>⚡ Hız: <b id="sp"></b></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="lb">🏠 Lobiye dön (L)</button><button id="qb">🚪 Oyundan Çık</button><button id="fb">🌲 Orman</button><button id="gxb">🎨 Gerçekçi: Açık</button><button id="rfb">🔄 Yenile</button><button id="avb">👕 Karakterim</button><button id="tpb">🎥 Kamera: Gözden</button></span></div>
@@ -3235,7 +3246,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1315';
+const VER='2026-12-27-1335';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5765,6 +5776,13 @@ function vrBody(now){const on=VRG.on&&!GIL.on;Object.values(VBD).flat().forEach(
   const mS=J[11].clone().add(J[12]).multiplyScalar(.5),mH=J[23].clone().add(J[24]).multiplyScalar(.5);mS.y-=.12;vbSet(VBD.torso,mS,mH);
   [[11,13],[12,14]].forEach(([a,b],i)=>vbSet(VBD.ua[i],J[a],J[b]));[[23,25],[24,26]].forEach(([a,b],i)=>vbSet(VBD.th[i],J[a],J[b]));[[25,27],[26,28]].forEach(([a,b],i)=>vbSet(VBD.sn[i],J[a],J[b]));
   [[27,31],[28,32]].forEach(([a,b],i)=>{const sh=VBD.shoe[i];sh.visible=true;sh.position.copy(J[a]);const d=J[b].clone().sub(J[a]);sh.rotation.set(0,Math.atan2(-d.x,-d.z)||0,0)})}
+
+
+// ⚙️ ayarlar: her çubuğun yanına − / + düğmeleri, telefonda üstte ayrı ⚙️ düğmesi
+{['ana','sarki','konusma'].forEach(k=>{const r=$('ay_'+k);if(!r)return;const w=document.createElement('div');w.className='aypm';r.parentNode.insertBefore(w,r);const m=document.createElement('button'),p=document.createElement('button');m.textContent='−';p.textContent='+';w.appendChild(m);w.appendChild(r);w.appendChild(p);
+   m.onclick=e=>{e.preventDefault();aySet(k,AYR[k]-10)};p.onclick=e=>{e.preventDefault();aySet(k,AYR[k]+10);if(k==='ana'&&AYR.sessiz){AYR.sessiz=0;$('ay_sessiz').checked=false;ayrSave();ayrApply()}}});
+ const bar=document.querySelector('body>.bar'),mb=$('mnub');if(bar&&mb){const b=document.createElement('button');b.id='mayb';b.textContent='⚙️';bar.insertBefore(b,mb);b.addEventListener('click',e=>{e.stopPropagation();b.blur();document.documentElement.classList.remove('mnu');$('ayb').click()})}
+ $('ayok').style.padding='16px';$('ayok').style.fontSize='18px'}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
