@@ -183,3 +183,4 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 - 🦍➡️🏀 GILLA'da bir gorile yaklaş, "yakala" de (ya da 🤲 Yakala): gorili kucağına alırsın ("bırak" ile yere koy). "Top yap" de: goril yumak gibi top olur. Potaya at → basket olunca (ya da top yere düşüp durunca) yine goril olur, biraz başı döner 😵‍💫.
 
 - ✨ **PBR (gerçekçi malzemeler):** ⚙️ Ayarlar → "✨ PBR" kutusu ya da sesle "pbr aç / pbr kapat". Çevre ışığı yansıması, metal/pürüzlülük ve film tonlaması (ACES) ekler. Telefonda biraz daha ağır olabilir, varsayılan kapalı.
+- 🌫️ **Hava perspektifi (Aerial Perspective):** Blender'daki gibi uzaktaki binalar ve ağaçlar maviye çalar, solar ve havaya karışır. ⚙️ Ayarlar → "🌫️ Hava perspektifi" ya da sesle "hava perspektifi aç / kapat". Varsayılan açık.

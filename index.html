@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-30-1830';
+const VER='2026-12-30-1825';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5933,6 +5933,22 @@ setInterval(()=>{if(PBR.on)pbrScan()},2500);
 {const pn=$('aypn').firstElementChild,ok=$('ayok');const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;gap:10px;margin:8px 0 6px;font-weight:800';l.innerHTML='<input id="ay_pbr" type="checkbox" style="width:22px;height:22px"> ✨ PBR (gerçekçi malzemeler)';pn.insertBefore(l,ok);$('ay_pbr').onchange=e=>pbrSet(e.target.checked)}
 {const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(/ pbr /.test(t)||/ pi bi ar /.test(t)){pbrSet(!/ kapat /.test(t));return true}return _vh(raw,fin)}}
 if(AYR.pbr)setTimeout(()=>pbrSet(1),1500);
+
+// ---------- 🌫️ Hava Perspektifi (Aerial Perspective, Blender'daki gibi): uzaktaki şeyler maviye çalar, solar ve havaya karışır ----------
+const AP={u:{value:new THREE.Vector3(0,0,0)},k:.0045};if(AYR.ap===undefined)AYR.ap=1;
+const apHook=function(sh){sh.uniforms.apK=AP.u;sh.fragmentShader=sh.fragmentShader.replace('#include <fog_fragment>',
+ `#ifdef USE_FOG
+  if(apK.x>0.0){float d=fogDepth;vec3 ext=exp(-d*apK.x*vec3(.55,.85,1.35));
+   vec3 hz=fogColor*vec3(.88,.96,1.08)+vec3(.02,.03,.06)*apK.y;
+   float lum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(lum),clamp(d*apK.x*.6,0.,.5));
+   gl_FragColor.rgb=gl_FragColor.rgb*ext+hz*(1.0-ext);}
+  #include <fog_fragment>
+ #endif`).replace('#include <fog_pars_fragment>','#include <fog_pars_fragment>\nuniform vec3 apK;')};
+function apScan(){S.traverse(o=>{if(!o.material)return;[].concat(o.material).forEach(m=>{if(m.onBeforeCompile===apHook||!m.fog||m.isShaderMaterial||m.isRawShaderMaterial)return;if(m.onBeforeCompile.toString()!==THREE.Material.prototype.onBeforeCompile.toString())return;m.onBeforeCompile=apHook;m.needsUpdate=true})})}
+function apSet(on,q){AYR.ap=on?1:0;ayrSave();AP.u.value.set(on?AP.k:0,on?1:0,0);const c=$('ay_ap');if(c)c.checked=!!on;if(!q)say(on?'🌫️ Hava perspektifi açık: uzaklar maviye çalıp havaya karışıyor!':'Hava perspektifi kapalı.')}
+apScan();setInterval(apScan,2000);apSet(AYR.ap,1);
+{const pn=$('aypn').firstElementChild,ok=$('ayok');const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;gap:10px;margin:6px 0;font-weight:800';l.innerHTML='<input id="ay_ap" type="checkbox" style="width:22px;height:22px"> 🌫️ Hava perspektifi';pn.insertBefore(l,ok);$('ay_ap').checked=!!AYR.ap;$('ay_ap').onchange=e=>apSet(e.target.checked)}
+{const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(/ hava perspektif/.test(t)||/ aerial /.test(t)||/ sis /.test(t)&&/ (ac|kapat) /.test(t)){apSet(!/ kapat /.test(t));return true}return _vh(raw,fin)}}
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;
