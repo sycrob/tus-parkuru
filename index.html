@@ -3251,7 +3251,7 @@ function tabShow(scr){let t=$('tab');if(OT.run&&scr!=='otv'&&scr!=='ots')otStop(
       '<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list='+c.pl+'&autoplay=1&playsinline=1&rel=0&modestbranding=1" style="width:100%;height:calc(100% - 44px);border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="'+c.n+'"></iframe>'}}
 
 // yenile butonu + yeni sürüm kontrolü
-const VER='2026-12-27-1955';
+const VER='2026-12-30-1830';
 function hardReload(){try{SS&&SS.cancel()}catch(e){}const u=location.href.split('#')[0].replace(/([?&])v=[^&]*/,'').replace(/[?&]$/,'');location.replace(u+(u.indexOf('?')<0?'?':'&')+'v='+Date.now())}
 $('rfb').onclick=()=>{$('rfb').blur();$('rfb').textContent='⏳ Yenileniyor…';setTimeout(hardReload,150)};
 function verCheck(){if(!/^https?:/.test(location.protocol))return;fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER='([^']+)'/);
@@ -5913,6 +5913,26 @@ function gbkMakeBall(){const b=GBK.car;if(!b)return;GBK.car=null;b.balled=false;
   const b=GBK.car;if(b){const x=P.x-GIL.ox,z=P.z-GLZ,fx=-Math.sin(yaw),fz=-Math.cos(yaw);b.x=x+fx*1.35-fz*.35;b.z=z+fz*1.35+fx*.35;b.y=Math.max(0,P.y+.25)+Math.sin(performance.now()/180)*.05;b.vy=0;b.g.position.set(b.x,b.y,b.z);b.g.rotation.y=yaw+Math.PI;b.g.scale.setScalar(.55);b.g.visible=true}}}
 {const _ge=gilEnd;gilEnd=function(){if(GBK.car){GBK.car.balled=false;GBK.car.stun=0;GBK.car=null}_ge()}}
 {const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(GIL.on&&GBK.car&&/ top (yap|ol)/.test(t)){gbkMakeBall();return true}if(GIL.on&&GBK.car&&/ (birak|indir) /.test(t)){const b=GBK.car;GBK.car=null;b.balled=false;b.stun=1;b.y=0;b.g.scale.setScalar(1);GIL.msg('🦍 '+b.n+'\'ı yere bıraktın',1.2);return true}return _vh(raw,fin)}}
+
+// ---------- ✨ PBR: gerçekçi malzemeler (ışık yansıması, pürüzlülük, metal parlaklığı) + çevre ışığı + film tonlaması ----------
+const PBR={on:false,env:null};AYR.pbr=AYR.pbr||0;
+function pbrEnv(){if(PBR.env)return PBR.env;const es=new THREE.Scene(),geo=new THREE.SphereGeometry(50,32,16),cols=[];const top=new THREE.Color(0x8ec5ff),hor=new THREE.Color(0xfff1d6),bot=new THREE.Color(0x4a5a3a);
+  for(let i=0;i<geo.attributes.position.count;i++){const y=geo.attributes.position.getY(i)/50,c=y>0?hor.clone().lerp(top,Math.pow(y,.6)):hor.clone().lerp(bot,Math.min(1,-y*2.5));cols.push(c.r,c.g,c.b)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));es.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+  const sun=new THREE.Mesh(new THREE.SphereGeometry(5,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));sun.material.color.multiplyScalar(6);sun.position.set(20,30,-15);es.add(sun);
+  const pm=new THREE.PMREMGenerator(R);PBR.env=pm.fromScene(es,.04).texture;pm.dispose();return PBR.env}
+function pbrTune(m){if(m.map&&!(m.transparent&&m.opacity<.75))return{r:.9,m:0,e:.15};const c=m.color||{r:1,g:1,b:1},tr=m.transparent&&m.opacity<.75,sum=c.r+c.g+c.b,mx=Math.max(c.r,c.g,c.b),mn=Math.min(c.r,c.g,c.b),gray=mx-mn<.06;
+  return tr?{r:.06,m:.1,e:1.2}:(gray&&sum<.35)?{r:.35,m:.5,e:.8}:(gray&&mn>.55&&mn<.8)?{r:.3,m:.7,e:.9}:(mx>.85&&mn>.8)?{r:.5,m:0,e:.3}:{r:.88,m:0,e:.18}}
+function pbrScan(){S.traverse(o=>{if(o.isSprite){if(o.material)o.material.toneMapped=false;return}if(!o.material)return;[].concat(o.material).forEach(m=>{
+  if(m.isMeshBasicMaterial||m.isPointsMaterial||m.isLineBasicMaterial){m.toneMapped=!PBR.on;return}if(!m.isMeshStandardMaterial)return;const u=m.userData;
+  if(PBR.on){if(u.pb0)return;if(m.map&&m.map.image&&m.map.image.tagName==='CANVAS'&&!u.nz)return;u.pb0={r:m.roughness,m:m.metalness,e:m.envMapIntensity};const t=pbrTune(m);m.roughness=t.r;m.metalness=t.m;m.envMapIntensity=t.e;m.needsUpdate=true}
+  else if(u.pb0){m.roughness=u.pb0.r;m.metalness=u.pb0.m;m.envMapIntensity=u.pb0.e;u.pb0=null;m.needsUpdate=true}})})}
+function pbrSet(on){PBR.on=!!on;AYR.pbr=on?1:0;ayrSave();if(on){S.environment=pbrEnv();R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;if(GFX.hemi){PBR.h0=PBR.h0||GFX.hemi.intensity;GFX.hemi.intensity=PBR.h0*.7}}else{S.environment=null;R.toneMapping=THREE.NoToneMapping;if(GFX.hemi&&PBR.h0){GFX.hemi.intensity=PBR.h0;PBR.h0=0}}
+  pbrScan();const c=$('ay_pbr');if(c)c.checked=PBR.on;say(on?'✨ PBR açık: malzemeler gerçekçi ışık yansıtıyor!':'PBR kapalı.')}
+setInterval(()=>{if(PBR.on)pbrScan()},2500);
+{const pn=$('aypn').firstElementChild,ok=$('ayok');const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;gap:10px;margin:8px 0 6px;font-weight:800';l.innerHTML='<input id="ay_pbr" type="checkbox" style="width:22px;height:22px"> ✨ PBR (gerçekçi malzemeler)';pn.insertBefore(l,ok);$('ay_pbr').onchange=e=>pbrSet(e.target.checked)}
+{const _vh=voxHeard;voxHeard=function(raw,fin){const t=' '+vxN(raw)+' ';if(/ pbr /.test(t)||/ pi bi ar /.test(t)){pbrSet(!/ kapat /.test(t));return true}return _vh(raw,fin)}}
+if(AYR.pbr)setTimeout(()=>pbrSet(1),1500);
 
 // ---------- GİRDİ ----------
 const costA=()=>lvA+1,costB=()=>lvB+1;

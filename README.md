@@ -181,3 +181,5 @@ ile uygulama gibi tam ekran açılır. Tabletteki YouTube videoları için inter
 ### 🦁 Hayvanat bahçesi
 - Kasabanın kuzeyinde: 🦁 Aslan, 🐘 Fil, 🦒 Zürafalar, 🦓 Zebralar, 🐒 Maymunlar, 🐧 Penguenler (havuzlu). Her bölmenin önünde F → hayvanı besle (et, fıstık, yaprak, ot, muz, balık) ve ilginç bir bilgi öğren. Hayvanlar dolaşır, ses çıkarır; Bakıcı Ayşe kapıda.
 - 🦍➡️🏀 GILLA'da bir gorile yaklaş, "yakala" de (ya da 🤲 Yakala): gorili kucağına alırsın ("bırak" ile yere koy). "Top yap" de: goril yumak gibi top olur. Potaya at → basket olunca (ya da top yere düşüp durunca) yine goril olur, biraz başı döner 😵‍💫.
+
+- ✨ **PBR (gerçekçi malzemeler):** ⚙️ Ayarlar → "✨ PBR" kutusu ya da sesle "pbr aç / pbr kapat". Çevre ışığı yansıması, metal/pürüzlülük ve film tonlaması (ACES) ekler. Telefonda biraz daha ağır olabilir, varsayılan kapalı.
